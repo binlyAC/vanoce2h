@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2549">
+  <title>Vánoce 2H – Adventní kalendář</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sněžení, efekty, výzdoba -->
+  <canvas id="snow"></canvas>
+  <canvas id="fxCanvas"></canvas>
+  <div class="moon"></div>
+  <ul class="lights" id="lights"></ul>
+  <div class="deco-tree" id="decoTree"></div>
+  <div class="deco-char" id="decoChar"></div>
+
+  <!-- Horní lišta -->
+  <header class="topbar">
+    <div class="brand"><span class="brand-star">★</span><span>Vánoce 2H</span></div>
+    <div class="user-box hidden" id="userBox">
+      <div class="score-pill" id="scorePill"><span>🎁</span><span id="scoreValue">0</span><small>bodů</small></div>
+      <button class="btn-icon" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Úvod -->
+  <section class="hero" id="hero">
+    <p class="hero-kicker">Adventní kalendář 2026</p>
+    <h1>Otevři okénko<br><span>a sbírej body</span></h1>
+    <p class="hero-text" id="greeting"></p>
+    <div class="test-badge hidden" id="testBadge">NÁHLED · všechna okénka jsou odemčená</div>
+    <div class="legenda hidden" id="legenda">
+      <p class="legenda-title">Co ještě chybí</p>
+      <p>🎨 Vzhled okének, pozadí a obrázky ve hrách jsou zatím náhradní. Čeká se na grafiku.</p>
+      <ul>
+        <li><span class="status-sticker st-quiz">❓</span> kvíz čeká na otázky</li>
+        <li><span class="status-sticker st-build">🚧</span> hra se připravuje</li>
+        <li><span class="status-sticker st-idea">💡</span> zatím nevymyšleno</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kalendář -->
+  <main class="calendar-wrap" id="calendarWrap">
+    <section class="calendar" id="calendar"></section>
+    <p class="footer">Vánoce 2H · adventní kalendář</p>
+  </main>
+
+  <!-- Stupně vítězů (od 25. prosince) -->
+  <section class="podium hidden" id="podium">
+    <p class="hero-kicker">Advent 2026 skončil</p>
+    <h1 class="podium-title">Stupně vítězů</h1>
+    <div class="podium-stage" id="podiumStage"></div>
+    <p class="podium-note" id="podiumNote">Děkujeme všem, kteří hráli! Výherce budeme kontaktovat e-mailem.</p>
+    <button class="btn btn-ghost hidden" id="podiumBack">← Zpět do kalendáře (test)</button>
+  </section>
+
+  <!-- Zasněžené kopce -->
+  <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 115 Q 240 55 480 105 T 960 95 T 1440 85 V200 H0Z" fill="#9db7dc" opacity=".28"/>
+    <g fill="#0f3a2b" opacity=".55">
+      <path d="M190 92 l-13 26 h26z"/><path d="M215 98 l-10 20 h20z"/>
+      <path d="M1010 88 l-14 28 h28z"/><path d="M1038 95 l-10 21 h20z"/>
+      <path d="M640 100 l-11 22 h22z"/>
+    </g>
+    <path d="M0 150 Q 300 100 620 145 T 1440 128 V200 H0Z" fill="#eef4ff" opacity=".95"/>
+  </svg>
+
+  <!-- Registrace / přihlášení -->
+  <div class="overlay" id="authOverlay">
+    <form class="card" id="authForm" novalidate>
+      <div class="card-deco">🎄</div>
+      <h2 id="authTitle">Vítej v adventu!</h2>
+      <p class="muted" id="authSub"></p>
+      <div class="field-row jen-registrace">
+        <label class="field">Jméno
+          <input type="text" id="regJmeno" autocomplete="given-name" maxlength="40" placeholder="Jana">
+        </label>
+        <label class="field">Příjmení
+          <input type="text" id="regPrijmeni" autocomplete="family-name" maxlength="60" placeholder="Nováková">
+        </label>
+      </div>
+      <label class="field">E-mail
+        <input type="email" id="regEmail" autocomplete="email" inputmode="email" maxlength="120" placeholder="jana@email.cz">
+      </label>
+      <label class="field">Heslo <small class="jen-registrace">(aspoň 6 znaků)</small>
+        <input type="password" id="regHeslo" autocomplete="new-password" maxlength="72">
+      </label>
+      <label class="check jen-registrace">
+        <input type="checkbox" id="regSouhlas">
+        <span>Souhlasím se zpracováním jména a e-mailu pro účely soutěže. Jméno se může objevit na stupních vítězů.</span>
+      </label>
+      <p class="form-error" id="authError" role="alert"></p>
+      <button class="btn btn-gold btn-block" type="submit" id="authSubmit">Zaregistrovat a hrát ✨</button>
+      <button class="link-btn" type="button" id="authSwitch"></button>
+    </form>
+  </div>
+
+  <!-- Okno s hrou -->
+  <div class="overlay" id="gameOverlay">
+    <div class="card game-card">
+      <button class="btn-close" id="closeGame" aria-label="Zavřít">✕</button>
+      <div class="game-head">
+        <span class="day-badge" id="gameDay">1</span>
+        <div>
+          <p class="game-type" id="gameType"></p>
+          <h2 id="gameTitle"></h2>
+        </div>
+      </div>
+      <div class="game-body" id="gameBody"></div>
+      <div class="leave-confirm" id="leaveConfirm" role="dialog" aria-modal="true">
+        <div class="leave-box">
+          <p class="leave-title">Opravdu odejít?</p>
+          <p>Máš jen jeden pokus. Když hru teď ukončíš, uloží se s <b>0 body</b>.</p>
+          <div class="result-actions">
+            <button class="btn btn-gold" id="leaveStay">Hrát dál</button>
+            <button class="btn btn-ghost" id="leaveGo">Odejít</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu hráče -->
+  <div class="overlay" id="menuOverlay">
+    <div class="card">
+      <button class="btn-close" data-close="menuOverlay" aria-label="Zavřít">✕</button>
+      <div class="card-deco">⛄</div>
+      <h2 id="menuName"></h2>
+      <p class="muted" id="menuEmail"></p>
+      <div class="stats">
+        <div class="stat"><b id="statScore">0</b><span>bodů celkem</span></div>
+        <div class="stat"><b id="statDays">0/24</b><span>odehraných okének</span></div>
+      </div>
+      <button class="btn btn-ghost btn-block" id="logoutBtn">Odhlásit se</button>
+      <div class="test-tools" id="testTools">
+        <p class="tiny">Nástroje pro test</p>
+        <button class="btn btn-ghost btn-block btn-sm" id="podiumPreviewBtn">Náhled stupňů vítězů</button>
+        <button class="btn btn-ghost btn-block btn-sm" id="resetBtn">Smazat testovací data</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/nastaveni.js"></script>
+  <script src="js/obsah.js"></script>
+  <script src="js/databaze.js"></script>
+  <script src="js/hry.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

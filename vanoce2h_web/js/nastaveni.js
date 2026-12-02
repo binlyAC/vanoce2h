@@ -1,0 +1,47 @@
+/* =========================================================
+   NASTAVENÍ – tady se přepíná test / ostrá verze
+   Měň jen hodnoty za dvojtečkou.
+   ========================================================= */
+window.NASTAVENI = {
+
+  // true  = TEST: všechna okénka jsou otevřená hned (bez ohledu na datum)
+  // false = OSTRÁ VERZE: okénka se otevírají postupně podle data
+  TESTOVACI_REZIM: false,
+
+  // false = každé okénko jde zahrát jen JEDNOU (jako naostro)
+  // true  = hry jdou hrát pořád dokola (jen pro ladění)
+  HRAT_ZNOVU: false,
+
+  ROK: 2026,
+
+  // Náhled: na okénkách a v oknech her označí, co ještě chybí (otázky, hry, grafika)
+  OZNACIT_CO_CHYBI: true,
+
+  // Od tohoto dne se místo kalendáře ukážou jen stupně vítězů
+  VYSLEDKY_OD: '2026-12-25',
+
+  // ---- DATABÁZE (Supabase) ----
+  // Dokud jsou tyhle dvě hodnoty prázdné, ukládá se všechno jen do prohlížeče (test).
+  // Hodnoty najdeš v Supabase: Project Settings → API (Project URL a "anon public" klíč).
+  SUPABASE_URL: 'https://aavdjnngybcesuteblhm.supabase.co',
+  SUPABASE_KLIC: 'sb_publishable_Uk27yT1AEwG29HogbpqTcw_RQenyiXw',
+
+  // Jak se ukáže jméno na stupních vítězů:
+  // false = "Jana N."   true = "Jana Nováková"
+  CELA_PRIJMENI: true,
+
+  // V testu bez databáze přidá do výsledků pár vymyšlených hráčů, ať je co vidět
+  UKAZKOVI_HRACI: true,
+
+  // ---- HOTOVÁ GRAFIKA ----
+  // Až grafici dodají obrázky, nahraj je do složky assets a přepni tady na true.
+  // Když obrázek chybí, zůstane náhradní vzhled.
+  GRAFIKA: {
+    pozadi: false,        // assets/pozadi/pozadi_mobil.webp + pozadi_pc.webp
+    postavicky: false,    // assets/pozadi/stromecek.png + postavicka.png
+    policka: false,       // assets/policka/den01_dvirka.webp, den01_vnitrek.webp …
+    den01_pexeso: false,  // assets/den01/rub.png, karta_01.png … karta_08.png
+    den03_darky: false,   // assets/den03/sane.png, darek.png, bonbon.png, pernicek.png, hvezda.png, uhli.png
+    den12_skritci: false  // assets/den12/skritek.png, snehulak.png, hvezda.png
+  }
+};

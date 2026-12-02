@@ -1,0 +1,63 @@
+VÁNOCE 2H – JAK TO FUNGUJE
+==========================
+
+CO JE V KTERÉ SLOŽCE
+--------------------
+index.html         – stránka (neměň, pokud nemusíš)
+css/style.css      – vzhled
+js/nastaveni.js    – PŘEPÍNAČE: test / ostrá verze, databáze, hotová grafika
+js/obsah.js        – CO JE ZA OKÉNKY: kvízové otázky, které hry jsou kde
+js/hry.js          – samotné hry
+js/databaze.js     – ukládání účtů a bodů
+js/app.js          – kalendář, přihlášení, stupně vítězů
+assets/            – obrázky od grafiků
+databaze.sql       – nastavení databáze (jednou vložit do Supabase)
+
+
+VYZKOUŠENÍ
+----------
+Otevři index.html dvojklikem. Všechno se zatím ukládá jen do tvého
+prohlížeče, takže si můžeš založit klidně víc testovacích účtů.
+Stupně vítězů uvidíš v menu (☰) → "Náhled stupňů vítězů".
+
+
+PŘIDÁNÍ KVÍZU
+-------------
+1. Otevři js/obsah.js a najdi den (např. "2:").
+2. Doplň za ikonu otazky ve tvaru:
+
+   2: { typ: 'kviz', nazev: 'Advent a adventní věnec', ikona: '🕯️', otazky: [
+         ['Otázka?', 'SPRÁVNÁ', 'špatná', 'špatná', 'špatná'],
+         ... celkem 5 otázek ...
+       ] },
+
+   Správná odpověď je vždy DRUHÁ. Hra je pak sama zamíchá.
+   Pozor na čárky a uvozovky – podívej se, jak je to udělané u dne 7.
+
+
+PŘIDÁNÍ GRAFIKY
+---------------
+1. Nahraj obrázky do správné složky se správným názvem:
+
+   assets/policka/den01_dvirka.webp, den01_vnitrek.webp … den24_…
+   assets/pozadi/pozadi_mobil.webp, pozadi_pc.webp
+   assets/pozadi/stromecek.png, postavicka.png  (průhledné pozadí)
+   assets/den01/rub.png, karta_01.png … karta_08.png   (pexeso)
+   assets/den03/sane.png, darek.png, bonbon.png, pernicek.png, hvezda.png, uhli.png
+   assets/den12/skritek.png, snehulak.png, hvezda.png
+
+   Funguje .webp i .png.
+
+2. V js/nastaveni.js přepni u té grafiky false na true.
+   Když nějaký obrázek chybí, zůstane tam původní náhradní vzhled.
+
+
+OSTRÉ SPUŠTĚNÍ
+--------------
+1. Supabase: založ projekt, otevři SQL Editor, vlož celý databaze.sql a dej Run.
+2. Supabase → Project Settings → API: zkopíruj "Project URL" a "anon public" klíč
+   do js/nastaveni.js (SUPABASE_URL a SUPABASE_KLIC).
+3. V js/nastaveni.js přepni TESTOVACI_REZIM na false.
+4. Nahraj celou složku na GitHub Pages.
+
+Od 25. prosince se místo kalendáře automaticky ukážou stupně vítězů.
