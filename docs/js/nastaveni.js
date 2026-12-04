@@ -14,6 +14,15 @@ window.NASTAVENI = {
 
   ROK: 2026,
 
+  // true  = web ještě NENÍ spuštěný: registrace je pozastavená, místo ní se ukáže
+  //         „Brzy otevíráme“ s polem na kód pro testery
+  // false = OSTRÉ SPUŠTĚNÍ: normální registrace a přihlášení
+  PRED_SPUSTENIM: true,
+
+  // Kód pro testery: pustí do testovací verze (vše odemčené, hry jdou hrát znovu,
+  // výsledky se ukládají jen v telefonu testera, ne do soutěže)
+  KOD_TESTERU: 'tester333',
+
   // Náhled: na okénkách a v oknech her označí, co ještě chybí (otázky, hry, grafika)
   OZNACIT_CO_CHYBI: true,
 
@@ -46,3 +55,14 @@ window.NASTAVENI = {
     den12_skritci: false  // assets/den12/skritek.png, snehulak.png, hvezda.png
   }
 };
+
+// Tester s platným kódem (uloženo v prohlížeči): vše odemčené a bez ostré databáze
+(function () {
+  let tester = false;
+  try { tester = localStorage.getItem('v2h_tester') === '1'; } catch (e) { /* nic */ }
+  NASTAVENI.TESTER = tester;
+  if (tester) {
+    NASTAVENI.TESTOVACI_REZIM = true;
+    NASTAVENI.HRAT_ZNOVU = true;
+  }
+})();

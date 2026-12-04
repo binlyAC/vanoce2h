@@ -385,6 +385,38 @@ function initMenu() {
   const jenTest = !NASTAVENI.TESTOVACI_REZIM;
   $('testTools').classList.toggle('hidden', jenTest);
   if (DB.typ !== 'lokalni') reset.classList.add('hidden');
+  if (NASTAVENI.TESTER) {
+    $('logoutBtn').classList.add('hidden');
+    const konec = $('testerKonecBtn');
+    konec.classList.remove('hidden');
+    konec.onclick = () => {
+      try { localStorage.removeItem('v2h_tester'); } catch (e) { /* nic */ }
+      location.reload();
+    };
+  }
+}
+
+/* ===== PŘED SPUŠTĚNÍM: ZÁMEK S KÓDEM PRO TESTERY ===== */
+function ukazZamek() {
+  showOverlay('zamekOverlay');
+  const form = $('zamekForm');
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const kod = $('zamekKod').value.trim().toLowerCase();
+    if (kod && kod === String(NASTAVENI.KOD_TESTERU).toLowerCase()) {
+      try { localStorage.setItem('v2h_tester', '1'); } catch (err) { /* nic */ }
+      location.reload();
+    } else {
+      $('zamekChyba').textContent = 'Tenhle kód neplatí.';
+      shakeEl(form);
+    }
+  };
+}
+
+async function prihlasTestera() {
+  // tester nemusí nic vyplňovat – v prohlížeči se mu založí účet „Tester“
+  const udaje = { jmeno: 'Tester', prijmeni: '', email: 'tester@vanoce2h.fun', heslo: 'tester' };
+  try { return await DB.registrace(udaje); } catch (e) { return DB.prihlaseni(udaje); }
 }
 
 /* ===== STUPNĚ VÍTĚZŮ ===== */
@@ -681,7 +713,18 @@ function confetti() {
 
   if (jeCasVysledku()) { ukazStupne(); return; }
 
+  // web ještě není spuštěný a návštěvník nemá kód testera → jen zamčený kalendář a pole na kód
+  if (NASTAVENI.PRED_SPUSTENIM && !NASTAVENI.TESTER) {
+    postavKalendar();
+    ukazZamek();
+    return;
+  }
+  if (NASTAVENI.TESTER && !uzivatel) {
+    try { uzivatel = await prihlasTestera(); } catch (e) { /* nic */ }
+  }
+
   $('testBadge').classList.toggle('hidden', !NASTAVENI.TESTOVACI_REZIM);
+  if (NASTAVENI.TESTER) $('testBadge').textContent = 'TESTOVACÍ VERZE · vše odemčené · výsledky se ukládají jen v tomto zařízení';
   $('legenda').classList.toggle('hidden', !NASTAVENI.OZNACIT_CO_CHYBI);
   initUcty();
   initMenu();

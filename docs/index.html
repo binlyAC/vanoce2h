@@ -72,6 +72,20 @@
     <path d="M0 150 Q 300 100 620 145 T 1440 128 V200 H0Z" fill="#eef4ff" opacity=".95"/>
   </svg>
 
+  <!-- Před spuštěním: zámek s kódem pro testery -->
+  <div class="overlay" id="zamekOverlay">
+    <form class="card" id="zamekForm" novalidate autocomplete="off">
+      <div class="card-deco"><img class="pix" src="assets/padani/darek3.png" alt=""></div>
+      <h2>Brzy otevíráme!</h2>
+      <p class="muted">Adventní kalendář Vánoce 2H se právě chystá. Spustíme ho už brzy, tak se sem vrať.</p>
+      <label class="field">Máš kód pro testery?
+        <input type="text" id="zamekKod" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="kód">
+      </label>
+      <p class="form-error" id="zamekChyba" role="alert"></p>
+      <button class="btn btn-gold btn-block" type="submit">Vstoupit</button>
+    </form>
+  </div>
+
   <!-- Registrace / přihlášení -->
   <div class="overlay" id="authOverlay">
     <form class="card" id="authForm" novalidate>
@@ -143,6 +157,7 @@
         <p class="tiny">Nástroje pro test</p>
         <button class="btn btn-ghost btn-block btn-sm" id="podiumPreviewBtn">Náhled stupňů vítězů</button>
         <button class="btn btn-ghost btn-block btn-sm" id="resetBtn">Smazat testovací data</button>
+        <button class="btn btn-ghost btn-block btn-sm hidden" id="testerKonecBtn">Ukončit testovací verzi</button>
       </div>
     </div>
   </div>

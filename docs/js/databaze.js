@@ -185,4 +185,5 @@ function supabaseDB() {
   };
 }
 
-window.DB = (NASTAVENI.SUPABASE_URL && NASTAVENI.SUPABASE_KLIC) ? supabaseDB() : lokalniDB();
+// tester s kódem hraje jen „naoko“ v prohlížeči, do ostré soutěže se nic neukládá
+window.DB = (!NASTAVENI.TESTER && NASTAVENI.SUPABASE_URL && NASTAVENI.SUPABASE_KLIC) ? supabaseDB() : lokalniDB();
