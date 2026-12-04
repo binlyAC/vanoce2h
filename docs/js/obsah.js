@@ -44,9 +44,17 @@ window.DNY = {
         ['Jak se jmenuje hlavní postava herní série Zaklínač (The Witcher)?', 'Geralt z Rivie', 'Arthur Morgan', 'Kratos', 'Ezio Auditore']
       ] },
 
-  10: { typ: 'pripravujeme', nazev: 'Najdi rozdíly', ikona: '🔍', popis: 'Dva skoro stejné obrázky vánočních trhů. Najdi 7 rozdílů.' },
+  10: { typ: 'hra', hra: 'rozdily', nazev: 'Najdi rozdíly', ikona: '🔍' },
 
-  11: { typ: 'kviz', nazev: 'Zima a sníh', ikona: '❄️' },
+  11: { typ: 'kviz', nazev: 'Zima a sníh', ikona: '❄️', otazky: [
+    ['Co je to sněhová vločka?', 'Zmrzlá voda ve tvaru hvězdičky', 'Kus ledu z lednice', 'Bílý cukr, který spadl z nebe', 'Plastová dekorace z IKEA', 'Věc, kterou si dáváš do nápoje v létě'],
+    ['Proč je sníh bílý?', 'Protože odráží skoro všechno světlo', 'Protože se tak cítí', 'Jen tak do baga', 'Protože ho Santa namaloval', 'Protože se stydí'],
+    ['Jaká teplota je obvykle potřeba, aby sněžilo?', 'Kolem 0 °C nebo méně', '100 °C (fakt ne)', '25 °C', 'Pokojová teplota', 'Taková ideální'],
+    ['Co se stane, když sníh roztaje?', 'Změní se na vodu', 'Změní se na cukrovou vatu', 'Vznikne z něj hnědá kobra', 'Stane se z něj navždy ledová tříšť', 'Promění se v humus'],
+    ['Jak se jmenuje slavná vánoční písnička o sněhu a saních?', 'Jingle Bells', 'Monday', 'Happy Birthday', 'Hannah Montana', 'Gangnam Style'],
+    { otazka: 'Co lidé často dělají, když napadne hodně sněhu?', spravna: 3, moznosti: ['Pečou perníčky', 'Zapnou topení a jdou spát', 'Hrají hry na PC a dělají, že venku nic není', 'Staví sněhuláka', 'Všechny výše uvedené možnosti'] },
+    ['Proč se říká „bílé Vánoce“?', 'Když na Vánoce leží sníh', 'Nefunguje lanovka', 'Když si Ježíšek oblékne bílé ponožky', 'Sněží uvnitř', 'Když se všichni obléknou do bílého']
+  ] },
 
   12: { typ: 'hra', hra: 'skritci', nazev: 'Chyť skřítka', ikona: '🧝', cekaGrafika: true },
 
@@ -65,7 +73,21 @@ window.DNY = {
 
   15: { typ: 'pripravujeme', nazev: 'Vánoční puzzle', ikona: '🧩', popis: 'Posuvné puzzle 3 × 3. Poskládej obrázek zimní vesnice.' },
 
-  16: { typ: 'kviz', nazev: 'Zimní světy ve hrách', ikona: '🏔️' },
+  16: { typ: 'kviz', nazev: 'Videoherní kvíz', ikona: '🎮', otazky: [
+    ['Která příšera v Minecraftu tiše syčí, než vybuchne?', 'Creeper', 'Enderman', 'Zombie', 'Skeleton'],
+    ['Jak se jmenuje bratr Maria, který nosí zelenou čepici?', 'Luigi', 'Wario', 'Yoshi', 'Toad'],
+    ['Jakého typu je Pokémon Pikachu?', 'Elektrický', 'Ohnivý', 'Vodní', 'Travní'],
+    ['Co musíš ve Fortnite hlídat, aby tě nepohltila bouře?', 'Bezpečnou zónu', 'Červenou zónu', 'Tajnou zónu', 'Startovní zónu'],
+    ['Kolik čtverečků tvoří jeden dílek v Tetrisu?', 'Čtyři', 'Tři', 'Pět', 'Šest'],
+    ['Jak se jmenuje červený duch, který v Pac-Manovi pronásleduje hráče?', 'Blinky', 'Pinky', 'Inky', 'Clyde'],
+    ['Ve kterém roce vznikla první verze hry Tetris?', '1984', '1982', '1986', '1988'],
+    ['Který předmět v Mario Kart pronásleduje hráče na prvním místě?', 'Modrý krunýř', 'Červený krunýř', 'Zlatá hvězda', 'Černá bomba'],
+    ['Ve které dimenzi Minecraftu najdeš Ender Dragona?', 'The End', 'Nether', 'Overworld', 'Deep Dark'],
+    ['Jaká slavná věta se objevuje ve hře Portal?', 'The cake is a lie', 'The cake is alive', 'The cake is missing', 'The cake is mine'],
+    ['Která role posádky v Among Us může lézt do ventilačních šachet?', 'Engineer', 'Scientist', 'Guardian Angel', 'Tracker'],
+    ['Kdo získá Triforce odvahy v sérii The Legend of Zelda?', 'Link', 'Zelda', 'Ganondorf', 'Impa'],
+    ['Kdo vytvořil původní hru Tetris?', 'Alexey Pajitnov', 'Shigeru Miyamoto', 'Hideo Kojima', 'Markus Persson']
+  ] },
 
   17: { typ: 'pripravujeme', nazev: 'Pečeme cukroví', ikona: '🥣', popis: 'Suroviny se rozsvěcují jedna po druhé a ty musíš zopakovat jejich pořadí.' },
 

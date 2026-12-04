@@ -161,8 +161,18 @@ function hraKviz(body, ctx, konec, den) {
   let i = 0, body_ = 0, locked = false;
 
   function render() {
-    const [text, spravna, ...spatne] = otazky[i];
-    const odpovedi = shuffle([{ t: spravna, ok: true }, ...spatne.map((t) => ({ t, ok: false }))]);
+    const o = otazky[i];
+    let text, odpovedi;
+    if (Array.isArray(o)) {
+      // ['Otázka', 'správná', 'špatná', …] – odpovědi se zamíchají
+      const [t, spravna, ...spatne] = o;
+      text = t;
+      odpovedi = shuffle([{ t: spravna, ok: true }, ...spatne.map((x) => ({ t: x, ok: false }))]);
+    } else {
+      // { otazka, moznosti: [...], spravna: index } – pořadí zůstane (např. „všechny výše uvedené“)
+      text = o.otazka;
+      odpovedi = o.moznosti.map((x, k) => ({ t: x, ok: k === o.spravna }));
+    }
     body.innerHTML = `
       ${ukazka ? '<p class="ukazka-badge">Ukázkové otázky – budou nahrazeny</p>' : ''}
       <div class="progress"><div style="width:${(i / otazky.length) * 100}%"></div></div>
@@ -171,7 +181,7 @@ function hraKviz(body, ctx, konec, den) {
       <div class="answers"></div>`;
     const wrap = body.querySelector('.answers');
     odpovedi.forEach((a, k) => {
-      const b = el('button', 'answer', `<span class="answer-key">${'ABCD'[k]}</span><span>${esc(a.t)}</span>`);
+      const b = el('button', 'answer', `<span class="answer-key">${'ABCDEF'[k]}</span><span>${esc(a.t)}</span>`);
       b.style.animationDelay = (k * 70) + 'ms';
       b.onclick = () => {
         if (locked) return;
@@ -723,6 +733,105 @@ function hraSkritci(body, ctx, konec) {
 
 
 /* =========================================================
+   DEN 10 – NAJDI ROZDÍLY
+   ========================================================= */
+// Rozdíly v souřadnicích obrázku 1254 × 1254 px (x0, y0, x1, y1)
+const ROZDILY = [
+  [0, 130, 335, 745],      // barvy ozdob na stromečku
+  [370, 215, 740, 390],    // punčochy na poličce
+  [915, 60, 1115, 285],    // mašle na věnci
+  [1135, 320, 1254, 540],  // šála sněhuláka
+  [955, 845, 1105, 985],   // hrnek
+  [825, 1020, 1105, 1190], // kočka
+  [0, 1030, 200, 1254]     // dárek vlevo dole
+];
+function hraRozdily(body, ctx, konec) {
+  const N = 1254, VSECH = ROZDILY.length;
+  body.innerHTML = `
+    <div class="hud"><span>Čas <b class="t">90</b> s</span><span>Nalezeno <b class="s">0</b> / ${VSECH}</span></div>
+    <div class="rz-wrap">
+      <div class="rz-pic"><img src="assets/rozdily_a.webp" alt="Obrázek 1" draggable="false"></div>
+      <div class="rz-pic"><img src="assets/rozdily_b.webp" alt="Obrázek 2" draggable="false"></div>
+      <div class="stage-msg"></div>
+    </div>
+    <p class="hint">Ťukni na rozdíl v kterémkoli obrázku. Špatné ťuknutí ubere 3 sekundy.</p>`;
+  const wrap = body.querySelector('.rz-wrap');
+  const msg = body.querySelector('.stage-msg');
+  const tEl = body.querySelector('.t');
+  const sEl = body.querySelector('.s');
+  const pics = [...body.querySelectorAll('.rz-pic')];
+  const nalezene = new Set();
+  let time = 90, running = false, tid = null;
+
+  function oznac(idx) {
+    const [x0, y0, x1, y1] = ROZDILY[idx];
+    pics.forEach((p) => {
+      const m = el('div', 'rz-mark');
+      m.style.left = (x0 / N * 100) + '%';
+      m.style.top = (y0 / N * 100) + '%';
+      m.style.width = ((x1 - x0) / N * 100) + '%';
+      m.style.height = ((y1 - y0) / N * 100) + '%';
+      p.appendChild(m);
+    });
+  }
+  function vedle(p, fx, fy) {
+    const x = el('span', 'rz-miss', '✗');
+    x.style.left = (fx * 100) + '%';
+    x.style.top = (fy * 100) + '%';
+    p.appendChild(x);
+    ctx.timeout(() => x.remove(), 700);
+  }
+  function hotovo() {
+    running = false;
+    if (tid) ctx.stopInterval(tid);
+    msg.innerHTML = `<span class="cd">${nalezene.size === VSECH ? 'Všechny!' : 'Konec!'}</span>`;
+    ctx.timeout(() => konec(Math.round(nalezene.size / VSECH * 100)), 1100);
+  }
+  pics.forEach((p) => {
+    p.addEventListener('pointerdown', (e) => {
+      if (!running) return;
+      const r = p.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      const px = fx * N, py = fy * N, pad = 18;
+      const idx = ROZDILY.findIndex(([x0, y0, x1, y1], k) =>
+        !nalezene.has(k) && px >= x0 - pad && px <= x1 + pad && py >= y0 - pad && py <= y1 + pad);
+      if (idx >= 0) {
+        nalezene.add(idx);
+        oznac(idx);
+        sEl.textContent = nalezene.size;
+        if (nalezene.size === VSECH) hotovo();
+      } else if (!ROZDILY.some(([x0, y0, x1, y1]) => px >= x0 && px <= x1 && py >= y0 && py <= y1)) {
+        // ťuknutí mimo všechny rozdíly (už nalezené se nepočítají jako chyba)
+        vedle(p, fx, fy);
+        time = Math.max(0, time - 3);
+        tEl.textContent = time;
+        shakeEl(p);
+        if (time <= 0) hotovo();
+      }
+    });
+  });
+
+  // počkat, až se načtou oba obrázky, pak odpočet
+  msg.innerHTML = '<span class="cd" style="font-size:1.2rem">Načítám obrázky…</span>';
+  const imgs = [...body.querySelectorAll('img')];
+  Promise.all(imgs.map((im) => im.complete && im.naturalWidth ? Promise.resolve(true)
+    : new Promise((ok) => { im.onload = () => ok(true); im.onerror = () => ok(false); })))
+    .then((v) => {
+      if (!ctx.alive) return;
+      if (v.includes(false)) { msg.innerHTML = '<span class="cd" style="font-size:1.1rem">Obrázky se nepodařilo načíst.</span>'; return; }
+      countdown(msg, ctx, () => {
+        running = true;
+        tid = ctx.interval(() => {
+          time--;
+          tEl.textContent = Math.max(0, time);
+          if (time <= 0 && running) hotovo();
+        }, 1000);
+      });
+    });
+}
+
+
+/* =========================================================
    PŘIPRAVUJEME – místo pro hry, které ještě nejsou hotové
    ========================================================= */
 function hraPripravujeme(body, ctx, konec, den) {
@@ -744,5 +853,6 @@ window.HRY = {
   darky: hraDarky,
   koulovacka: hraKoulovacka,
   skritci: hraSkritci,
+  rozdily: hraRozdily,
   pripravujeme: hraPripravujeme
 };

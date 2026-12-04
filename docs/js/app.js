@@ -131,7 +131,8 @@ const POPISY = {
   pexeso: 'Najdi všech 8 dvojic. Čím méně tahů, tím víc bodů.',
   darky: 'Pohybuj saněmi a chytej padající dárky. Pozor na uhlí! Máš 25 sekund.',
   koulovacka: 'Ťukej na dárky a trefuj je sněhovými koulemi. Zásah +10, prázdná rána −5. Máš 30 sekund.',
-  skritci: 'Ťukej na skřítky, kteří vykukují ze sněhu. Sněhuláky nech být! Máš 25 sekund.'
+  skritci: 'Ťukej na skřítky, kteří vykukují ze sněhu. Sněhuláky nech být! Máš 25 sekund.',
+  rozdily: 'Najdi 7 rozdílů mezi dvěma obrázky. Máš 90 sekund, každý nalezený rozdíl je za body.'
 };
 
 function poznamkaNahledu(info) {
