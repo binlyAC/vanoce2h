@@ -57,6 +57,17 @@ function zkusObrazek(zaklad) {
 }
 
 // vrátí HTML: emoji, které se samo nahradí obrázkem, pokud je grafika zapnutá a existuje
+/* ----- pixelové obrázky od grafika (dárky, cukrová hůl, ponožka, zámek) ----- */
+const PIX = {
+  darek1: 'assets/padani/darek1.png', darek2: 'assets/padani/darek2.png', darek3: 'assets/padani/darek3.png',
+  cukrovi_hul: 'assets/padani/cukrovi_hul.png', ponozka: 'assets/padani/ponozka.png', zamek: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAALCAYAAACtWacbAAAAXklEQVR4XmNkQALaUkL/Ydyrz94xIsuBAUjBycsP4BhZA4oCmARMA4zPhGEkFsCIYSwWwAISO70uAqeBpkErIIpgACQAA8gaiXITiiKYbnTrwdZdPn4ExU3ofKJ8BwBuWC6L7+1wlgAAAABJRU5ErkJggg=='
+};
+function pix(nazev, cls) {
+  return `<img class="pix ${cls || ''}" src="${PIX[nazev]}" alt="" draggable="false">`;
+}
+const PIX_DNY = ['darek1', 'cukrovi_hul', 'darek2', 'ponozka', 'darek3'];
+const pixDne = (den) => PIX_DNY[den % PIX_DNY.length];
+
 function sprite(zaklad, emoji, zapnuto) {
   return `<span class="sprite" ${zapnuto ? `data-src="${zaklad}"` : ''}>${emoji}</span>`;
 }
@@ -236,7 +247,7 @@ function hraPexeso(body, ctx, konec) {
    ========================================================= */
 function hraDarky(body, ctx, konec) {
   body.innerHTML = `
-    <div class="hud"><span>⏱ <b class="t">25</b> s</span><span>🎁 <b class="s">0</b></span></div>
+    <div class="hud"><span>Čas <b class="t">25</b> s</span><span>${pix('darek1')} <b class="s">0</b></span></div>
     <div class="stage"><canvas class="catch"></canvas><div class="stage-msg"></div></div>
     <p class="hint">Táhni prstem nebo myší. Na počítači můžeš použít i šipky.</p>`;
   const stage = body.querySelector('.stage');
@@ -262,6 +273,9 @@ function hraDarky(body, ctx, konec) {
     { e: '🪨', img: 'uhli', p: -2, w: 3 }
   ];
   const obrazky = {};
+  // dárky a bonbony z pixelové grafiky (padající dárky) – než přijde vlastní grafika ke dni 3
+  const varianty = { darek: ['darek1', 'darek2', 'darek3'], bonbon: ['cukrovi_hul'] };
+  Object.values(varianty).flat().forEach((n) => { const im = new Image(); im.src = PIX[n]; obrazky[n] = im; });
   if (NASTAVENI.GRAFIKA.den03_darky) {
     ['sane', ...TYPY.map((t) => t.img)].forEach(async (n) => {
       const src = await zkusObrazek('assets/den03/' + n);
@@ -296,6 +310,14 @@ function hraDarky(body, ctx, konec) {
 
   function kresli(nazev, emoji, x, y, size) {
     const im = obrazky[nazev];
+    if (im && im.complete && im.naturalWidth && /^(darek\d|cukrovi_hul)$/.test(nazev)) {
+      // pixel art: ostré pixely, výška podle velikosti
+      g.imageSmoothingEnabled = false;
+      const h = size * 1.25, w = h * im.naturalWidth / im.naturalHeight;
+      g.drawImage(im, Math.round(x - w / 2), Math.round(y - h / 2), Math.round(w), Math.round(h));
+      g.imageSmoothingEnabled = true;
+      return;
+    }
     if (im && im.complete && im.naturalWidth) {
       const s = size * 1.3;
       g.drawImage(im, x - s / 2, y - s / 2, s, s * im.naturalHeight / im.naturalWidth);
@@ -313,7 +335,8 @@ function hraDarky(body, ctx, konec) {
       spawnT -= dt;
       if (spawnT <= 0) {
         spawnT = rand(0.38, 0.7) * (time > 10 ? 1 : 0.8);
-        items.push({ t: pick(), x: rand(22, W - 22), y: -20, vy: rand(150, 220) + (25 - time) * 6, rot: rand(-0.3, 0.3), vr: rand(-1.5, 1.5) });
+        const t = pick(), v = varianty[t.img];
+        items.push({ t, n: v && !obrazky[t.img] ? v[randInt(0, v.length - 1)] : t.img, x: rand(22, W - 22), y: -20, vy: rand(150, 220) + (25 - time) * 6, rot: rand(-0.3, 0.3), vr: rand(-1.5, 1.5) });
       }
     }
     for (let i = items.length - 1; i >= 0; i--) {
@@ -352,7 +375,7 @@ function hraDarky(body, ctx, konec) {
     g.fill();
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    for (const it of items) { g.save(); g.translate(it.x, it.y); g.rotate(it.rot); kresli(it.t.img, it.t.e, 0, 0, 32); g.restore(); }
+    for (const it of items) { g.save(); g.translate(it.x, it.y); g.rotate(it.rot); kresli(it.n, it.t.e, 0, 0, 32); g.restore(); }
     kresli('sane', '🛷', player.x, player.y, 52);
     g.font = '900 22px Nunito, sans-serif';
     for (const f of floats) { g.globalAlpha = Math.max(0, f.life / 0.8); g.fillStyle = f.col; g.fillText(f.txt, f.x, f.y); }
@@ -617,7 +640,7 @@ function hraKoulovacka(body, ctx, konec) {
 function hraSkritci(body, ctx, konec) {
   const gr = NASTAVENI.GRAFIKA.den12_skritci;
   body.innerHTML = `
-    <div class="hud"><span>⏱ <b class="t">25</b> s</span><span>🧝 <b class="s">0</b></span></div>
+    <div class="hud"><span>Čas <b class="t">25</b> s</span><span>🧝 <b class="s">0</b></span></div>
     <div class="stage holes-stage"><div class="holes"></div><div class="stage-msg"></div></div>
     <p class="hint">Skřítek +1 · Hvězda +3 · Sněhulák −2</p>`;
   const stage = body.querySelector('.stage');

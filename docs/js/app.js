@@ -58,12 +58,12 @@ function postavKalendar() {
     cell.style.setProperty('--i', i);
     cell.setAttribute('aria-label', `Okénko ${den}`);
     cell.innerHTML = `
-      <div class="inside"><span class="inside-icon">${info.ikona}</span><span class="inside-label"></span></div>
+      <div class="inside"><span class="inside-icon">${pix(pixDne(den))}</span><span class="inside-label"></span></div>
       <div class="door">
         <span class="deco">${DEKORACE[den % DEKORACE.length]}</span>
         <span class="num">${den}</span>
-        ${den === 24 ? '<span class="bow">🎀</span>' : '<span class="knob"></span>'}
-        <span class="lock">🔒</span>
+        ${den === 24 ? `<span class="bow">${pix('darek2')}</span>` : '<span class="knob"></span>'}
+        <span class="lock">${pix('zamek')}</span>
         ${stavDne(den) ? `<span class="status-sticker ${stavDne(den).cls}" title="${stavDne(den).text}">${stavDne(den).znak}</span>` : ''}
       </div>`;
     cell.addEventListener('click', () => klikNaOkenko(den, cell));
@@ -107,7 +107,7 @@ function klikNaOkenko(den, cell) {
   if (busy) return;
   if (!jeOdemceno(den)) {
     shakeEl(cell);
-    toast(`🔒 Okénko ${den} se otevře ${den}. prosince`);
+    toast(`Okénko ${den} se otevře ${den}. prosince`);
     return;
   }
   busy = true;
@@ -155,7 +155,7 @@ function ukazUvod() {
   current.faze = 'uvod';
   $('gameBody').innerHTML = `
     <div class="intro">
-      <div class="intro-icon">${info.ikona}</div>
+      <div class="intro-icon">${pix(pixDne(den))}</div>
       <p class="intro-desc">${popis}</p>
       ${poznamkaNahledu(info)}
       ${rec ? `<p class="intro-best">Tvůj výsledek: <b>${rec.body} bodů</b></p>` : ''}
@@ -192,9 +192,11 @@ function zrusHru() {
 async function dokonciHru(body) {
   const { den } = current;
   current.faze = 'vysledek';
-  const zprava = body >= 90 ? 'Fantastické! 🌟' : body >= 60 ? 'Skvělá práce! 🎉' : body >= 30 ? 'Dobrý výkon! 👍' : 'Nevadí, příště to vyjde! ☃️';
+  const zprava = body >= 90 ? 'Fantastické!' : body >= 60 ? 'Skvělá práce!' : body >= 30 ? 'Dobrý výkon!' : 'Nevadí, příště to vyjde!';
+  const obrazek = body >= 90 ? 'darek2' : body >= 60 ? 'darek1' : body >= 30 ? 'cukrovi_hul' : 'ponozka';
   $('gameBody').innerHTML = `
     <div class="result">
+      <div class="result-pix">${pix(obrazek)}</div>
       <p class="result-msg">${zprava}</p>
       <div class="result-points"><span id="resultNum">0</span><small>bodů</small></div>
       <p class="result-total" id="resultTotal">Ukládám…</p>
@@ -288,7 +290,7 @@ function ukazPrihlaseni(rezim) {
   $('regPrijmeni').required = reg;
   $('regSouhlas').required = reg;
   $('regHeslo').autocomplete = reg ? 'new-password' : 'current-password';
-  $('authSubmit').textContent = reg ? 'Zaregistrovat a hrát ✨' : 'Přihlásit se';
+  $('authSubmit').textContent = reg ? 'Zaregistrovat a hrát' : 'Přihlásit se';
   $('authSwitch').innerHTML = reg ? 'Už máš účet? <b>Přihlas se</b>' : 'Ještě nemáš účet? <b>Zaregistruj se</b>';
   $('authError').textContent = '';
   showOverlay('authOverlay');
@@ -322,7 +324,7 @@ function initUcty() {
       $('authForm').reset();
       prihlasenUI();
       confetti();
-      toast(`Vítej, ${uzivatel.jmeno}! 🎄`);
+      toast(`Vítej, ${uzivatel.jmeno}!`);
     } catch (err) {
       if (err.kod === 'potvrd_email') ukazPrihlaseni('prihlaseni');
       $('authError').textContent = err.message || 'Něco se pokazilo.';
@@ -402,7 +404,7 @@ async function ukazStupne(nahled) {
     $('podiumNote').textContent = 'Výsledky se nepodařilo načíst. Zkus stránku obnovit.';
   }
   const poradi = [1, 0, 2]; // 2. vlevo, 1. uprostřed, 3. vpravo
-  const medaile = ['🥇', '🥈', '🥉'];
+  const medaile = [pix('darek2'), pix('darek1'), pix('darek3')];
   $('podiumStage').innerHTML = poradi.map((i) => {
     const h = hraci[i];
     return `
@@ -574,7 +576,7 @@ async function initPadani() {
   function novy() {
     const im = obrazky[randInt(0, obrazky.length - 1)];
     const meritko = w < 600 ? 1 : 1.5;  // malé, ať nezakrývají pozadí
-    return { im, s: meritko, x: rand(20, w - 40), y: -im.height * meritko - 5, vy: rand(26, 44), ph: rand(0, 6.28), sway: rand(0.6, 1.2), a: rand(0.75, 0.95) };
+    return { im, s: meritko, x: rand(20, w - 40), y: -im.height * meritko - 5, vy: rand(26, 44), ph: rand(0, 6.28), sway: rand(0.6, 1.2), a: rand(0.55, 0.75) };
   }
   let last = performance.now();
   function tick(t) {

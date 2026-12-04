@@ -590,3 +590,47 @@ body.rezim-vysledky .user-box { display: none !important; }
 .leave-box { width: 100%; max-width: 340px; padding: 22px 18px; border-radius: 18px; text-align: center; background: #fffaf0; box-shadow: 0 20px 50px rgba(0, 0, 0, .4); color: var(--ink); line-height: 1.5; }
 .leave-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: 1.4rem; color: #8f1c26; margin-bottom: 6px; }
 .leave-box .result-actions { margin-top: 16px; }
+
+/* =========================================================
+   PIXELOVÉ OBRÁZKY MÍSTO EMOJI
+   ========================================================= */
+.pix { display: inline-block; height: 1.2em; width: auto; image-rendering: pixelated; vertical-align: -0.2em; -webkit-user-drag: none; user-select: none; }
+.score-pill { align-items: center; }
+.score-pill .pix { height: 22px; vertical-align: middle; }
+.hud .pix { height: 22px; vertical-align: -5px; }
+.inside-icon .pix { height: calc(var(--cell) * .42); vertical-align: middle; }
+.big .inside-icon .pix { height: calc(var(--cell) * .62); }
+.intro-icon .pix { height: 62px; vertical-align: middle; }
+.bow .pix { height: calc(var(--cell) * .3); vertical-align: top; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .3)); }
+.lock .pix { height: 18px; vertical-align: middle; }
+.card-deco .pix { height: 56px; }
+.podium-medal .pix { height: 40px; vertical-align: middle; }
+.p1 .podium-medal .pix { height: 54px; }
+.result-pix { animation: floaty 3s ease-in-out infinite; margin-bottom: 4px; }
+.result-pix .pix { height: 58px; }
+
+/* =========================================================
+   ČITELNOST NAD POZADÍM OD GRAFIKA
+   ========================================================= */
+/* text úvodu je nad sněžením a má jemný tmavý podklad, ať se v hvězdách neztrácí */
+body.ma-pozadi .hero { z-index: 4; }
+body.ma-pozadi .hero::before {
+  content: ''; position: absolute; inset: -10px 0 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 60% 58% at 50% 46%, rgba(8, 16, 38, .72), rgba(8, 16, 38, .35) 60%, transparent 82%);
+}
+body.ma-pozadi .hero-kicker { text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+body.ma-pozadi .hero h1 { text-shadow: 0 2px 14px rgba(0, 0, 0, .75); }
+body.ma-pozadi .hero h1 span { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .7)); }
+body.ma-pozadi .hero-text { color: #e8ecf6; font-weight: 600; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+body.ma-pozadi .test-badge { background: rgba(10, 20, 45, .75); }
+body.ma-pozadi .legenda {
+  background: rgba(10, 20, 45, .72); color: #d9dfee;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+/* velký rám kolem okének: lehce rozmaže pozadí za sebou */
+body.ma-pozadi .calendar {
+  background: linear-gradient(180deg, rgba(14, 28, 60, .42), rgba(14, 28, 60, .28));
+  backdrop-filter: blur(7px) saturate(1.1); -webkit-backdrop-filter: blur(7px) saturate(1.1);
+}
+/* patička nad postavičkami */
+body.ma-pozadi footer, body.ma-pozadi .footer { text-shadow: 0 1px 6px rgba(0, 0, 0, .9); }
