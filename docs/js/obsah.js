@@ -107,7 +107,13 @@ window.DNY = {
 
   22: { typ: 'pripravujeme', nazev: 'Sáňkování', ikona: '🛷', popis: 'Jedeš na saních z kopce, ťuknutím skáčeš přes překážky a sbíráš hvězdy.' },
 
-  23: { typ: 'kviz', nazev: 'Velký finálový kvíz', ikona: '🏆' },
+  23: { typ: 'kviz', nazev: 'Velký finálový kvíz', ikona: '🏆', otazky: [
+    ['Které postavičky jezdí na snowboardu na zasněžené trati Mount Wario v Mario Kart 8 Deluxe?', 'Shy Guy', 'Luigi', 'Toad', 'Yoshi', 'Bowser'],
+    ['Které jídlo se tradičně podává k české štědrovečerní večeři?', 'Smažený kapr s bramborovým salátem', 'Svíčková na smetaně', 'Vepřo knedlo zelo', 'Guláš s chlebem', 'Rajská omáčka'],
+    ['Jaký předmět nebo blok v Minecraftu obvykle nenajdeš v iglú?', 'Obsidian', 'Golden apple', 'Redstone torch', 'Cactus', 'Stone axe'],
+    ['Která herní konzole vyšla v roce 1989 a stala se jedním z nejznámějších vánočních dárků své doby?', 'Game Boy', 'PlayStation', 'Nintendo Switch', 'Xbox', 'Nintendo DS'],
+    ['Které zvíře si dělá zásoby potravy na zimu a ukládá je do dutin nebo pod zem?', 'Veverka', 'Ježek', 'Liška', 'Srnec', 'Zajíc']
+  ] },
 
   24: { typ: 'pripravujeme', nazev: 'Štědrý den', ikona: '🎄', velky: true, nevymysleno: true }
 };
