@@ -52,7 +52,16 @@ window.DNY = {
 
   13: { typ: 'pripravujeme', nazev: '3. adventní neděle', ikona: '🕯️', velky: true, nevymysleno: true },
 
-  14: { typ: 'kviz', nazev: 'Cukroví a vánoční jídlo', ikona: '🍪' },
+  14: { typ: 'kviz', nazev: 'Cukroví a vánoční jídlo', ikona: '🍪', otazky: [
+    ['Po kterém městě je pojmenované linecké cukroví?', 'Linec (Rakousko)', 'Lindava (Česko)', 'Lipsko (Německo)', 'Lince (Itálie)'],
+    ['V čem se obalují ještě teplé vanilkové rohlíčky?', 'Ve směsi moučkového a vanilkového cukru', 'V kokosu', 'V mletých oříšcích', 'Ve skořicovém cukru'],
+    ['Kolik pramenů se tradičně plete do vánočky?', '9', '5', '7', '12'],
+    ['Z čeho se připravuje tradiční štědrovečerní „kuba“?', 'Z krup a sušených hub', 'Z rýže a hrášku', 'Z čočky a cibule', 'Z brambor a zelí'],
+    ['Proč se dává kapří šupina pod talíř nebo do peněženky?', 'Aby celý rok nechyběly peníze', 'Pro zdraví', 'Pro lásku', 'Aby se příští rok dobře rybařilo'],
+    ['Kdo vydrží na Štědrý den celý den nejíst, uvidí podle pověry…', 'Zlaté prasátko', 'Betlémskou hvězdu', 'Svou budoucí lásku', 'Ježíška'],
+    ['Které cukroví se připravuje hlavně z bílků, cukru a strouhaného kokosu?', 'Kokosky', 'Pracny', 'Vosí hnízda', 'Išelské dortíčky'],
+    ['Který český region je nejvíce proslulý chovem vánočních kaprů?', 'Třeboňsko', 'Valašsko', 'Krkonoše', 'Chodsko']
+  ] },
 
   15: { typ: 'pripravujeme', nazev: 'Vánoční puzzle', ikona: '🧩', popis: 'Posuvné puzzle 3 × 3. Poskládej obrázek zimní vesnice.' },
 

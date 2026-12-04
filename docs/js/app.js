@@ -431,9 +431,12 @@ async function nactiPozadi() {
   if (NASTAVENI.GRAFIKA.pozadi) {
     const [mobil, pc] = await Promise.all([zkusObrazek('assets/pozadi/pozadi_mobil'), zkusObrazek('assets/pozadi/pozadi_pc')]);
     if (mobil || pc) {
-      document.documentElement.style.setProperty('--bg-mobil', `url("${mobil || pc}")`);
-      document.documentElement.style.setProperty('--bg-pc', `url("${pc || mobil}")`);
+      // celá adresa – jinak by se cesta v CSS proměnné brala relativně ke složce css/
+      const abs = (u) => new URL(u, location.href).href;
+      document.documentElement.style.setProperty('--bg-mobil', `url("${abs(mobil || pc)}")`);
+      if (pc) document.documentElement.style.setProperty('--bg-pc', `url("${abs(pc)}")`);
       document.body.classList.add('ma-pozadi');
+      document.body.classList.toggle('ma-pozadi-pc', !!pc);
     }
   }
   if (NASTAVENI.GRAFIKA.postavicky) {
@@ -543,6 +546,61 @@ function initSnih() {
   requestAnimationFrame(tick);
 }
 
+/* ===== PADAJÍCÍ DÁRKY (pixelové obrázky od grafika) ===== */
+async function initPadani() {
+  if (!NASTAVENI.GRAFIKA.padani) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const nazvy = ['cukrovi_hul', 'darek1', 'darek2', 'darek3', 'ponozka'];
+  const cesty = (await Promise.all(nazvy.map((n) => zkusObrazek('assets/padani/' + n + '.png')))).filter(Boolean);
+  if (!cesty.length) return;
+  const obrazky = await Promise.all(cesty.map((src) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.src = src; })));
+
+  const c = document.createElement('canvas');
+  c.id = 'padani';
+  document.body.insertBefore(c, $('snow'));
+  const x = c.getContext('2d');
+  let w = 0, h = 0, dpr = 1;
+  const MAX = 4;            // nejvíc kousků najednou
+  const kusy = [];
+  let dalsi = 1.2;          // za kolik sekund spadne další
+
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    w = window.innerWidth; h = window.innerHeight;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.imageSmoothingEnabled = false;
+  }
+  function novy() {
+    const im = obrazky[randInt(0, obrazky.length - 1)];
+    const meritko = w < 600 ? 1 : 1.5;  // malé, ať nezakrývají pozadí
+    return { im, s: meritko, x: rand(20, w - 40), y: -im.height * meritko - 5, vy: rand(26, 44), ph: rand(0, 6.28), sway: rand(0.6, 1.2), a: rand(0.75, 0.95) };
+  }
+  let last = performance.now();
+  function tick(t) {
+    const dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    dalsi -= dt;
+    if (dalsi <= 0 && kusy.length < MAX) { kusy.push(novy()); dalsi = rand(2, 4); }
+    x.clearRect(0, 0, w, h);
+    for (let i = kusy.length - 1; i >= 0; i--) {
+      const k = kusy[i];
+      k.ph += dt * k.sway;
+      k.y += k.vy * dt;
+      const px = Math.round(k.x + Math.sin(k.ph) * 14);
+      x.globalAlpha = k.a;
+      x.drawImage(k.im, px, Math.round(k.y), Math.round(k.im.width * k.s), Math.round(k.im.height * k.s));
+      if (k.y > h + 10) kusy.splice(i, 1);
+    }
+    x.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  let rt;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+  resize();
+  requestAnimationFrame(tick);
+}
+
 /* ===== SVĚTÝLKA ===== */
 function initSvetylka() {
   const ul = $('lights');
@@ -610,6 +668,7 @@ function confetti() {
   initSnih();
   initSvetylka();
   nactiPozadi();
+  initPadani();
 
   try {
     uzivatel = await DB.start();

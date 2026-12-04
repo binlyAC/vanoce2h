@@ -144,7 +144,8 @@ function hraKviz(body, ctx, konec, den) {
     const start = (den * 3) % zdroj.length;
     zdroj = [...zdroj.slice(start), ...zdroj.slice(0, start)];
   }
-  const otazky = zdroj.slice(0, 5);
+  // víc než 5 otázek = každý hráč dostane náhodnou pětici (hůř se opisuje)
+  const otazky = (!ukazka && zdroj.length > 5 ? shuffle([...zdroj]) : zdroj).slice(0, 5);
   const zaOtazku = 100 / otazky.length;
   let i = 0, body_ = 0, locked = false;
 

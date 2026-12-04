@@ -35,8 +35,8 @@ body.modal-open { overflow: hidden; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
 .hidden { display: none !important; }
 
-#snow { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
-#fxCanvas { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+#fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 80; pointer-events: none; }
 
 /* ---------- Měsíc ---------- */
 .moon {
@@ -457,9 +457,21 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .inside.has-img .inside-icon { display: none; }
 .inside.has-img .inside-label { position: absolute; bottom: 8%; }
 
-body.ma-pozadi { background: #0f2549 var(--bg-mobil) center bottom / cover no-repeat fixed; }
-@media (min-width: 760px) { body.ma-pozadi { background-image: var(--bg-pc); } }
+/* Pozadí od grafika: pevná vrstva za vším (funguje i na iPhonu, kde background-attachment: fixed nejde) */
+body.ma-pozadi::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: #0f2549 var(--bg-mobil) center bottom / cover no-repeat;
+}
 body.ma-pozadi .moon, body.ma-pozadi .hills { display: none; }
+/* Na širokém displeji (počítač): PC verze pozadí. Dokud není, zůstane původní noční vzhled. */
+@media (min-aspect-ratio: 4/5) {
+  body.ma-pozadi:not(.ma-pozadi-pc)::before { display: none; }
+  body.ma-pozadi:not(.ma-pozadi-pc) .moon, body.ma-pozadi:not(.ma-pozadi-pc) .hills { display: block; }
+  body.ma-pozadi.ma-pozadi-pc::before { background-image: var(--bg-pc); }
+}
+
+/* Padající dárky a cukroví – za kalendářem, jen pár kousků */
+#padani { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; image-rendering: pixelated; }
 
 .deco-tree, .deco-char { position: fixed; bottom: 0; z-index: 0; pointer-events: none; }
 .deco-tree { left: 0; }

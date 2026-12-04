@@ -37,7 +37,8 @@ window.NASTAVENI = {
   // Až grafici dodají obrázky, nahraj je do složky assets a přepni tady na true.
   // Když obrázek chybí, zůstane náhradní vzhled.
   GRAFIKA: {
-    pozadi: false,        // assets/pozadi/pozadi_mobil.webp + pozadi_pc.webp
+    pozadi: true,         // assets/pozadi/pozadi_mobil.webp + pozadi_pc.webp (PC verze zatím chybí)
+    padani: true,         // assets/padani/*.png – padající dárky a cukroví přes pozadí
     postavicky: false,    // assets/pozadi/stromecek.png + postavicka.png
     policka: false,       // assets/policka/den01_dvirka.webp, den01_vnitrek.webp …
     den01_pexeso: false,  // assets/den01/rub.png, karta_01.png … karta_08.png
