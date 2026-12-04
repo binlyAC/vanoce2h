@@ -156,7 +156,13 @@ function hraKviz(body, ctx, konec, den) {
     zdroj = [...zdroj.slice(start), ...zdroj.slice(0, start)];
   }
   // víc než 5 otázek = každý hráč dostane náhodnou pětici (hůř se opisuje)
-  const otazky = (!ukazka && zdroj.length > 5 ? shuffle([...zdroj]) : zdroj).slice(0, 5);
+  // otázky s „vzdy: true“ dostane každý hráč, zbytek se doplní náhodně
+  let otazky = zdroj.slice(0, 5);
+  if (!ukazka && zdroj.length > 5) {
+    const vzdy = zdroj.filter((o) => !Array.isArray(o) && o.vzdy);
+    const ostatni = shuffle(zdroj.filter((o) => !vzdy.includes(o)));
+    otazky = shuffle([...vzdy, ...ostatni.slice(0, Math.max(0, 5 - vzdy.length))]);
+  }
   const zaOtazku = 100 / otazky.length;
   let i = 0, body_ = 0, locked = false;
 
@@ -172,6 +178,7 @@ function hraKviz(body, ctx, konec, den) {
       // { otazka, moznosti: [...], spravna: index } – pořadí zůstane (např. „všechny výše uvedené“)
       text = o.otazka;
       odpovedi = o.moznosti.map((x, k) => ({ t: x, ok: k === o.spravna }));
+      if (o.zamichat) odpovedi = shuffle(odpovedi);
     }
     body.innerHTML = `
       ${ukazka ? '<p class="ukazka-badge">Ukázkové otázky – budou nahrazeny</p>' : ''}

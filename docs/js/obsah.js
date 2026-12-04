@@ -48,7 +48,7 @@ window.DNY = {
 
   11: { typ: 'kviz', nazev: 'Zima a sníh', ikona: '❄️', otazky: [
     ['Co je to sněhová vločka?', 'Zmrzlá voda ve tvaru hvězdičky', 'Kus ledu z lednice', 'Bílý cukr, který spadl z nebe', 'Plastová dekorace z IKEA', 'Věc, kterou si dáváš do nápoje v létě'],
-    ['Proč je sníh bílý?', 'Protože odráží skoro všechno světlo', 'Protože se tak cítí', 'Jen tak do baga', 'Protože ho Santa namaloval', 'Protože se stydí'],
+    { otazka: 'Proč je sníh bílý?', spravna: 0, zamichat: true, vzdy: true, moznosti: ['Protože odráží skoro všechno světlo', 'Protože se tak cítí', 'Jen tak do baga', 'Protože ho Santa namaloval', 'Protože se stydí'] },
     ['Jaká teplota je obvykle potřeba, aby sněžilo?', 'Kolem 0 °C nebo méně', '100 °C (fakt ne)', '25 °C', 'Pokojová teplota', 'Taková ideální'],
     ['Co se stane, když sníh roztaje?', 'Změní se na vodu', 'Změní se na cukrovou vatu', 'Vznikne z něj hnědá kobra', 'Stane se z něj navždy ledová tříšť', 'Promění se v humus'],
     ['Jak se jmenuje slavná vánoční písnička o sněhu a saních?', 'Jingle Bells', 'Monday', 'Happy Birthday', 'Hannah Montana', 'Gangnam Style'],
