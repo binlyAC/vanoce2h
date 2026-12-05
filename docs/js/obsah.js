@@ -27,23 +27,24 @@ window.DNY = {
   6:  { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 1. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '1. díl',
     scena: [
-      ['d', 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu!'],
+      ['d', 'Ježíškovi vítr odfoukl z obláčku seznam dárků a roztrhal ho na kousky. Teď jsou rozházené po celém Česku!'],
+      ['d', 'Santa slíbil, že pomůže hledat. Má ale podmínku: chce zjistit, jestli jsou české Vánoce opravdu lepší než ty americké.'],
       ['d', 'Odpovídej podle českých tradic. Když vybereš americký zvyk, poradíš Ježíškovi jen napůl a dostaneš polovinu bodů.'],
-      ['v', 'Nad zasněženou vesnicí seděl na obláčku Ježíšek a smutně se díval do oken.'],
-      ['v', 'Dřív děti netrpělivě vyhlížely, co pro ně přichystá, ale teď jim tváře osvětlovaly jen mobily.'],
-      ['v', 'Ticho přerušily rolničky. Vedle obláčku zabrzdily sáně a z nich se vysoukal vousáč v červeném.'],
-      ['s', 'Ho ho ho! Zrovna letím z USA a pytel dárků už mám nachystaný. Já se už nemůžu dočkat, až všechno rozvezu!'],
-      ['j', 'Já to své nadělování v Česku chystám potichu… Jenže si toho skoro nikdo nevšímá.'],
-      ['v', 'Slétli k nejbližšímu domu. Z koupelny se ozvalo šplouchnutí a Santa zvědavě nakoukl dovnitř.'],
-      ['s', 'Já se chtěl jen podívat, a ten šupinatý nájemník mi zmáčel vousy!'],
-      ['j', 'Já bych na tvém místě kapra nerušil. Má vanu rád sám pro sebe.'],
-      ['v', 'V kuchyni zrovna chladly perníčky. Ježíšek si k nim spokojeně přivoněl a Santa vytáhl z kapsy pruhovanou cukrovou hůlku.'],
-      ['s', 'Já bez ní z USA neodlétám.']
+      ['v', 'Nad zasněženou vesnicí přistály se zvoněním sáně. Ježíšek už čekal na obláčku a nervózně si mnul ruce.'],
+      ['s', 'Ho ho ho! Tak kde jsi ten seznam ztratil? Mám GPS, osm sobů a skoro nulovou trpělivost.'],
+      ['j', 'Kdybych to věděl, nepotřeboval bych tě. Začneme v tomhle domě, svítí se tam.'],
+      ['v', 'Z koupelny se ozvalo šplouchnutí. Santa nakoukl dovnitř a rozzářil se.'],
+      ['s', 'Oni mají ve vaně rybu! To je jejich mazlíček? Pojmenuju ho Rudolf Druhý.'],
+      ['j', 'To je kapr. Moc si na něj nezvykej… Ale podívej, na kraji vany je přilepený kousek mého seznamu!'],
+      ['v', 'V kuchyni voněly plné plechovky cukroví. Santa se okamžitě začal rozhlížet po sklenici mléka.'],
+      ['s', 'Kde mi nechali sušenky a mléko? U nás je dostávám v každém domě.'],
+      ['j', 'Tady se cukroví peče už týdny dopředu a jí ho celá rodina. Ale jeden rohlíček ti dám, když mi pomůžeš hledat dál.'],
+      ['s', 'Dva rohlíčky. A plácneme si.']
     ],
     otazky: [
-      ['Kdo u nás nosí dárky?', ['Ježíšek', 1], ['Santa Claus', 0.5], ['Velikonoční zajíček', 0], ['Sněhulák', 0]],
-      ['Jaké zvíře se u nás před Vánoci tradičně nechává plavat ve vaně?', ['Kapr', 1], ['Husa', 0], ['Žába', 0], ['Tuleň', 0]],
-      ['Jaké dobroty se jí na Vánoce?', ['Vánoční perníčky', 1], ['Cukrová hůlka', 0.5], ['Velikonoční mazanec', 0], ['Lívance s borůvkami', 0]]
+      ['Kam se u nás tradičně dávají vánoční dárky?', ['Pod stromeček', 1], ['Do punčoch na krbu', 0.5], ['Za okno', 0], ['Pod polštář', 0]],
+      ['Co někteří lidé udělají s kaprem z vany, když ho nechtějí sníst?', ['Pustí ho zpátky do rybníka nebo řeky', 1], ['Nechají ho v akváriu až do jara', 0], ['Darují ho do zoo', 0], ['Pošlou ho Ježíškovi', 0]],
+      ['Které cukroví se peče z křehkého těsta a slepuje marmeládou?', ['Linecké', 1], ['Čokoládové cookies', 0.5], ['Vanilkové rohlíčky', 0], ['Kokosky', 0]]
     ]
   } },
 
@@ -82,21 +83,24 @@ window.DNY = {
   13: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 2. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '2. díl',
     scena: [
-      ['d', 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu!'],
+      ['d', 'Hledání pokračuje! Ježíšek se Santou už mají první kousek seznamu. Kde bude další?'],
       ['d', 'Odpovídej podle českých tradic. Když vybereš americký zvyk, poradíš Ježíškovi jen napůl a dostaneš polovinu bodů.'],
-      ['v', 'O týden později listoval Santa diářem.'],
-      ['s', 'Já mám nejvíc práce v noci, aby děti 25. prosince ráno našly plné punčochy.'],
-      ['j', 'Já to mám o kousek dřív. Jakmile 24. prosince vyjde první hvězda, musím být připravený.'],
-      ['v', 'Ve dveřích uviděli větvičku s bílými kuličkami. Zastavila se pod ní dvojice a dala si pusu.'],
-      ['s', 'Já tohle v USA vídám často.'],
-      ['j', 'Já si zase přeji, aby to jmelí přineslo domu štěstí.'],
-      ['v', 'Pak Ježíšek vzal ze stolu jablko a rozkrojil ho napříč.'],
-      ['j', 'Já jsem vždycky zvědavý, co o budoucím roce prozradí. Hvězdička! To bude dobrý rok.']
+      ['v', 'Byl večer 13. prosince. Santa si v jedné uličce zrovna zapisoval, kam všude musí ještě do Vánoc doletět.'],
+      ['v', 'Najednou se ze tmy vynořila postava v bílém s husím křídlem v ruce.'],
+      ['s', 'Duch! Ježíšku, tady straší! Schovej mě!'],
+      ['j', 'To není duch, to je Lucie. Dneska večer chodí po domech a kontroluje, jestli lidi uklidili a nelenoší.'],
+      ['v', 'Lucie si Santu přísně prohlédla, oprášila mu husím křídlem čepici a podala Ježíškovi kousek seznamu, který našla při úklidu.'],
+      ['s', 'Dobře, uznávám. Tohle je děsivější než všichni naši skřítci.'],
+      ['v', 'V okně nedalekého domu stála váza se suchými větvičkami.'],
+      ['s', 'Proč mají ve váze suché klacky? To jim nikdo nekoupil kytky?'],
+      ['j', 'To jsou třešňové větvičky. Řežou se 4. prosince, na svatou Barboru. Když do Vánoc rozkvetou, dívka se do roka vdá.'],
+      ['s', 'A kdy se tady vlastně rozbalují dárky? U nás až 25. ráno a děti kvůli tomu nemůžou celou noc spát.'],
+      ['j', 'Tady už 24. večer po večeři. Jakmile zazvoní zvoneček.']
     ],
     otazky: [
-      ['Kdy je Štědrý den?', ['24. prosince', 1], ['25. prosince', 0.5], ['6. prosince', 0], ['31. prosince', 0]],
-      ['K čemu podle tradice slouží jmelí?', ['Přináší do domu štěstí', 1], ['Líbají se pod ním zamilovaní', 0.5], ['Odhání čerty', 0], ['Krmí se jím sobi', 0]],
-      ['Který vánoční zvyk má prozradit, jaký bude příští rok?', ['Rozkrojení jablka', 1], ['Zdobení stromečku', 0], ['Pečení cukroví', 0], ['Psaní dopisu Ježíškovi', 0]]
+      ['Kdy se u nás rozbalují vánoční dárky?', ['Na Štědrý večer po večeři', 1], ['25. prosince ráno', 0.5], ['6. prosince ráno', 0], ['Na Silvestra o půlnoci', 0]],
+      ['Kdo chodí 13. prosince v bílém a hlídá, jestli lidé nelenoší?', ['Lucie', 1], ['Barborka', 0], ['Anděl', 0], ['Bílá paní', 0]],
+      ['Kdy se řežou třešňové větvičky, aby do Vánoc rozkvetly?', ['4. prosince na svatou Barboru', 1], ['Na Štědrý den ráno', 0], ['Na svatého Martina', 0], ['První adventní neděli', 0]]
     ]
   } },
 
@@ -138,21 +142,25 @@ window.DNY = {
   20: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 3. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '3. díl',
     scena: [
-      ['d', 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu!'],
+      ['d', 'Kousky seznamu se pomalu skládají dohromady. Chybí už jen poslední!'],
       ['d', 'Odpovídej podle českých tradic. Když vybereš americký zvyk, poradíš Ježíškovi jen napůl a dostaneš polovinu bodů.'],
-      ['v', 'Santovi zakručelo v břiše tak hlasitě, že se sobi lekli.'],
-      ['s', 'Já si představuju pořádného vypečeného krocana, jako mívají v USA.'],
-      ['j', 'Já se zase těším, až o Štědrém večeru zavoní řízek nebo kapr a vedle bude mísa bramborového salátu.'],
-      ['v', 'Na stěně visel kalendář. U 24. prosince stálo drobným písmem „Adam a Eva“.'],
-      ['j', 'Já jim nesmím zapomenout popřát.'],
-      ['v', 'Santa mezitím obrátil list zpátky.'],
-      ['s', 'Já tuhle 5. prosince večer málem narazil do čerta! Vedle něj šel anděl a vousatý pán s berlou.'],
-      ['j', 'Já Mikuláše dobře znám. Toho sis se mnou určitě nespletl.']
+      ['v', 'Na Štědrý den ráno Santovi hlasitě zakručelo v břiše.'],
+      ['s', 'Dáme si snídani? Nejlíp lívance se sirupem a k obědu pořádného krocana.'],
+      ['j', 'Kdo vydrží celý den nejíst, uvidí večer zlaté prasátko. Nechceš to zkusit?'],
+      ['s', 'Zlaté prasátko? Pro to vydržím cokoliv!'],
+      ['v', 'Vydržel přesně do oběda. Pak začal po očku pokukovat po sobím krmení.'],
+      ['v', 'Večer nahlédli do okna jednoho domu. Rodina zrovna prostírala stůl a jeden talíř zůstal prázdný.'],
+      ['s', 'Pro koho je ten talíř? Ještě někdo přijde?'],
+      ['j', 'Prostírá se pro nečekaného hosta, aby nikdo nebyl na Vánoce sám. A myslím, že dneska to budeš ty.'],
+      ['v', 'A opravdu. Hospodyně Santu zahlédla za oknem, pozvala ho dál a posadila ho k prázdnému talíři. Na stůl přišla polévka a smažený kapr s bramborovým salátem.'],
+      ['s', 'Tohle je lepší než krocan. Ale v Americe to nikomu neříkej. A kde je to zlaté prasátko?'],
+      ['j', 'To uvidí jen ten, kdo vydržel celý den. Ne ten, kdo okusoval sobí krmení.'],
+      ['v', 'Když Santa po večeři zvedl talíř, našel pod ním kapří šupinu pro štěstí… a poslední kousek seznamu!']
     ],
     otazky: [
-      ['Co se u nás tradičně jí na Štědrý večer?', ['Kapr nebo řízek s bramborovým salátem', 1], ['Pečený krocan', 0.5], ['Svíčková na smetaně', 0], ['Pizza', 0]],
-      ['Kdo má v kalendáři svátek 24. prosince?', ['Adam a Eva', 1], ['Štěpán', 0], ['Silvestr', 0], ['Mikuláš', 0]],
-      ['Kdo chodí 5. prosince večer s čertem a andělem?', ['Mikuláš', 1], ['Ježíšek', 0], ['Tři králové', 0], ['Duch Vánoc', 0]]
+      ['Co se tradičně jí na Štědrý večer?', ['Smažený kapr nebo řízek s bramborovým salátem', 1], ['Pečený krocan', 0.5], ['Svíčková na smetaně', 0], ['Pizza', 0]],
+      ['Co má podle pověry uvidět ten, kdo na Štědrý den vydrží nejíst?', ['Zlaté prasátko', 1], ['Betlémskou hvězdu', 0], ['Ježíška', 0], ['Svou budoucí lásku', 0]],
+      ['Proč se na Štědrý večer prostírá jeden talíř navíc?', ['Pro nečekaného hosta', 1], ['Pro Ježíška', 0], ['Pro kapra', 0], ['Na kosti a šupiny', 0]]
     ]
   } },
 
@@ -177,26 +185,35 @@ window.DNY = {
   24: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – finále', ikona: '🕯️', velky: true, pribeh: {
     dil: 'Finále',
     scena: [
-      ['v', 'Přišel Štědrý den a mnoho lidí stále hledělo do displejů.'],
-      ['s', 'Já jsem si myslel, že musím vyhrát. Teď ti chci raději pomoct.'],
-      ['j', 'Já tvou pomoc rád přijmu.'],
+      ['v', 'Seznam byl konečně celý. Jenže než se rodiny dojí, musí být všechny dárky pod stromečky.'],
+      ['j', 'Tolik domů za jeden večer… To nestihnu.'],
+      ['s', 'Na to máš mě. Mám osm sobů, rychlé sáně a za celý den jsem skoro nic nejedl, takže jsem lehčí.'],
+      ['v', 'Sáně se rozletěly nad zasněženou krajinou. Ježíšek nosil dárky pod stromečky a Santa hlídal, aby nikde nezazvonil zvoneček dřív.'],
+      ['v', 'V posledním domě pouštěly děti v umyvadle lodičky z ořechových skořápek se svíčkou.'],
+      ['s', 'Co to dělají? Závody?'],
+      ['j', 'Věští budoucnost. Čí lodička odpluje daleko od kraje, toho čeká dlouhá cesta. Komu zůstane u kraje, ten zůstane doma.'],
+      ['v', 'Santa si jednu lodičku pustil taky. Okamžitě odplula až na druhý konec umyvadla.'],
+      ['s', 'Vidíš? Dlouhá cesta. Stejně musím zpátky do Ameriky, tam na mě taky čekají.'],
+      ['v', 'Než odletěl, ukázal mu Ježíšek ještě jeden zvyk. Santa se postavil zády ke dveřím a hodil botou přes rameno. Bota dopadla špičkou ke dveřím.'],
+      ['j', 'Tak to tě letos čeká cesta z domu. Teda spíš let.'],
+      ['s', 'Uznávám, Ježíšku. Vaše Vánoce jsou tišší, ale mají víc kouzla. Příští rok ti se seznamem pomůžu zase.'],
       ['v', 'Vtom se mezi vločkami objevil Duch Vánoc.'],
-      ['d', 'Já znám někoho, kdo vám může pomoct. Pozorného hráče, kterému v příběhu neunikla žádná maličkost.'],
-      ['d', 'Každá správná odpověď rozsvítí jedno světýlko a vrátí lidem kousek vánoční nálady.']
+      ['d', 'Ještě jedna věc. Chci vědět, jestli si celý příběh pamatuje i náš hráč.'],
+      ['d', 'Každá správná odpověď rozsvítí jedno světýlko na stromečku.']
     ],
     otazky: [
-      ['Kdo Santovi v koupelně zmáčel vousy?', ['Kapr', 1], ['Sob Rudolf', 0], ['Kocour', 0], ['Pes', 0]],
-      ['Bez čeho Santa nikdy neodlétá z USA?', ['Bez cukrové hůlky', 1], ['Bez perníčků', 0], ['Bez mapy', 0], ['Bez deštníku', 0]],
-      ['Co našel Ježíšek v rozkrojeném jablku?', ['Hvězdičku', 1], ['Křížek', 0], ['Červíka', 0], ['Minci', 0]],
-      ['Na koho Santa málem narazil 5. prosince večer?', ['Na čerta', 1], ['Na sněhuláka', 0], ['Na Ducha Vánoc', 0], ['Na Ježíška', 0]],
-      ['Komu Ježíšek nesměl zapomenout popřát 24. prosince?', ['Adamovi a Evě', 1], ['Štěpánovi', 0], ['Mikulášovi', 0], ['Santovi', 0]]
+      ['Co Ježíškovi odfoukl vítr?', ['Seznam dárků', 1], ['Zvoneček', 0], ['Sáně', 0], ['Mapu Česka', 0]],
+      ['Jak chtěl Santa pojmenovat kapra ve vaně?', ['Rudolf Druhý', 1], ['Pepík', 0], ['Šupinka', 0], ['Mr. Fish', 0]],
+      ['Koho se Santa 13. prosince lekl?', ['Lucie', 1], ['Čerta', 0], ['Sněhuláka', 0], ['Skřítka', 0]],
+      ['Kde Santa našel poslední kousek seznamu?', ['Pod talířem pro nečekaného hosta', 1], ['Pod stromečkem', 0], ['Ve vaně u kapra', 0], ['V lodičce z ořechu', 0]],
+      ['Kam mířila špička Santovy boty?', ['Ke dveřím', 1], ['Ke stromečku', 0], ['Do kuchyně', 0], ['K oknu', 0]]
     ],
     svetla: true,
     zaver: [
-      ['v', 'S každou správnou odpovědí se rozzářilo jedno světýlko. Lidé začali zvedat oči, zdobit stromečky a povídat si.'],
-      ['v', 'Ježíšek se konečně usmál a Santa zvolal své nejhlasitější:'],
-      ['s', 'Ho ho ho!'],
-      ['v', 'Vánoční nálada byla zpátky.']
+      ['v', 'S každou správnou odpovědí se na stromečku rozsvítilo jedno světýlko.'],
+      ['v', 'Ve všech domech zazvonil zvoneček a pod stromečky čekaly dárky. Přesně podle seznamu.'],
+      ['j', 'Děkuju. Tobě i Santovi.'],
+      ['s', 'Ho ho ho! Veselé Vánoce!']
     ]
   } }
 };

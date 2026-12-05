@@ -134,7 +134,7 @@ const POPISY = {
   skritci: 'Ťukej na skřítky, kteří vykukují ze sněhu. Sněhuláky nech být! Máš 25 sekund.',
   rozdily: 'Najdi 7 rozdílů mezi dvěma obrázky. Máš 90 sekund, každý nalezený rozdíl je za body.',
   puzzle: 'Obrázek je rozstříhaný na 16 dílků. Ťukáním na dva dílky je prohazuj a poskládej obrázek. Čím rychleji, tím víc bodů. Máš 2 minuty.',
-  pribeh: 'Vánoční příběh o Ježíškovi a Santovi na pokračování. Přečti si další díl a pomoz Ježíškovi s otázkami. Česká odpověď je za plné body, americká za polovinu.'
+  pribeh: 'Vánoční příběh na pokračování: Ježíšek se Santou hledají ztracený seznam dárků. Projdi si další díl a pomoz Ježíškovi s otázkami. Česká odpověď je za plné body, americká za polovinu.'
 };
 
 function poznamkaNahledu(info) {
