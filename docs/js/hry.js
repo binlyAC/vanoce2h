@@ -839,6 +839,88 @@ function hraRozdily(body, ctx, konec) {
 
 
 /* =========================================================
+   DEN 15 – VÁNOČNÍ PUZZLE (prohazování dílků)
+   ========================================================= */
+function hraPuzzle(body, ctx, konec) {
+  const N = 4, VSECH = N * N, LIMIT = 120;
+  const OBR = 'assets/puzzle15.webp';
+  body.innerHTML = `
+    <div class="hud"><span>Čas <b class="t">${LIMIT}</b> s</span><span>Tahy <b class="s">0</b></span></div>
+    <div class="pz-wrap">
+      <div class="pz-grid"></div>
+      <div class="stage-msg"></div>
+    </div>
+    <div class="pz-nahled"><img src="${OBR}" alt="Náhled obrázku"><span>Takhle má obrázek vypadat</span></div>
+    <p class="hint">Ťukni na dva dílky a prohodí se. Poskládej celý obrázek.</p>`;
+  const grid = body.querySelector('.pz-grid');
+  const msg = body.querySelector('.stage-msg');
+  const tEl = body.querySelector('.t');
+  const sEl = body.querySelector('.s');
+
+  // poradi[pozice] = číslo dílku, který na pozici právě leží
+  let poradi;
+  do { poradi = shuffle([...Array(VSECH).keys()]); }
+  while (poradi.filter((d, i) => d === i).length > 2);
+  let vybrany = -1, tahy = 0, cas = 0, running = false, tid = null;
+
+  const bunky = poradi.map(() => el('button', 'pz-tile'));
+  bunky.forEach((b, pos) => {
+    b.type = 'button';
+    b.style.backgroundImage = `url("${OBR}")`;
+    b.addEventListener('click', () => klik(pos));
+    grid.appendChild(b);
+  });
+  function vykresli() {
+    bunky.forEach((b, pos) => {
+      const d = poradi[pos];
+      b.style.backgroundPosition = `${(d % N) / (N - 1) * 100}% ${Math.floor(d / N) / (N - 1) * 100}%`;
+      b.classList.toggle('ok', d === pos);
+      b.classList.toggle('vybrany', pos === vybrany);
+    });
+  }
+  const spravne = () => poradi.filter((d, i) => d === i).length;
+  function klik(pos) {
+    if (!running) return;
+    if (vybrany < 0) { vybrany = pos; vykresli(); return; }
+    if (vybrany === pos) { vybrany = -1; vykresli(); return; }
+    [poradi[vybrany], poradi[pos]] = [poradi[pos], poradi[vybrany]];
+    vybrany = -1;
+    tahy++;
+    sEl.textContent = tahy;
+    vykresli();
+    if (spravne() === VSECH) hotovo(true);
+  }
+  function hotovo(slozeno) {
+    running = false;
+    if (tid) ctx.stopInterval(tid);
+    grid.classList.add(slozeno ? 'hotovo' : 'konec');
+    msg.innerHTML = `<span class="cd">${slozeno ? 'Hotovo!' : 'Čas vypršel!'}</span>`;
+    // složeno: 100 bodů do 30 s, pak ubývá, ale nejmíň 50; nesloženo: podle správných dílků (max 40)
+    const body_ = slozeno ? clamp(Math.round(100 - Math.max(0, cas - 30)), 50, 100)
+                          : Math.round(spravne() / VSECH * 40);
+    ctx.timeout(() => konec(body_), 1400);
+  }
+  vykresli();
+
+  msg.innerHTML = '<span class="cd" style="font-size:1.2rem">Načítám obrázek…</span>';
+  const im = new Image();
+  im.onload = () => {
+    if (!ctx.alive) return;
+    countdown(msg, ctx, () => {
+      running = true;
+      tid = ctx.interval(() => {
+        cas++;
+        tEl.textContent = Math.max(0, LIMIT - cas);
+        if (cas >= LIMIT && running) hotovo(false);
+      }, 1000);
+    });
+  };
+  im.onerror = () => { msg.innerHTML = '<span class="cd" style="font-size:1.1rem">Obrázek se nepodařilo načíst.</span>'; };
+  im.src = OBR;
+}
+
+
+/* =========================================================
    PŘIPRAVUJEME – místo pro hry, které ještě nejsou hotové
    ========================================================= */
 function hraPripravujeme(body, ctx, konec, den) {
@@ -861,5 +943,6 @@ window.HRY = {
   koulovacka: hraKoulovacka,
   skritci: hraSkritci,
   rozdily: hraRozdily,
+  puzzle: hraPuzzle,
   pripravujeme: hraPripravujeme
 };

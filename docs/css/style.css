@@ -647,3 +647,21 @@ body.ma-pozadi footer, body.ma-pozadi .footer { text-shadow: 0 1px 6px rgba(0, 0
 .rz-miss { position: absolute; transform: translate(-50%, -50%); color: #ff4d5e; font-weight: 900; font-size: 1.6rem; text-shadow: 0 1px 4px #000; pointer-events: none; animation: rzMiss .7s ease-out forwards; }
 @keyframes rzMiss { to { opacity: 0; transform: translate(-50%, -90%); } }
 .rz-wrap .stage-msg .cd { text-shadow: 0 2px 10px rgba(0, 0, 0, .8); }
+
+/* ---------- Den 15: Vánoční puzzle ---------- */
+.pz-wrap { position: relative; display: flex; justify-content: center; }
+.pz-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  width: min(100%, calc(100svh - 330px), 380px); min-width: 240px; aspect-ratio: 1;
+  padding: 2px; border-radius: 12px; background: rgba(43, 26, 18, .25); box-shadow: 0 0 0 2px rgba(246, 200, 106, .5);
+}
+.pz-tile {
+  border: 0; padding: 0; border-radius: 4px; background-size: 400% 400%; cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; touch-action: manipulation;
+}
+.pz-tile.vybrany { transform: scale(.9); box-shadow: 0 0 0 3px #f6c86a, 0 0 14px #f6c86a; z-index: 1; }
+.pz-grid.hotovo { gap: 0; transition: gap .4s ease; }
+.pz-grid.hotovo .pz-tile { border-radius: 0; }
+.pz-grid.konec .pz-tile:not(.ok) { filter: grayscale(.7) brightness(.8); }
+.pz-nahled { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: .85rem; color: #7a6450; font-weight: 700; }
+.pz-nahled img { width: 44px; height: 44px; border-radius: 6px; box-shadow: 0 0 0 2px rgba(246, 200, 106, .6); }

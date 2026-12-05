@@ -71,7 +71,7 @@ window.DNY = {
     ['Který český region je nejvíce proslulý chovem vánočních kaprů?', 'Třeboňsko', 'Valašsko', 'Krkonoše', 'Chodsko']
   ] },
 
-  15: { typ: 'pripravujeme', nazev: 'Vánoční puzzle', ikona: '🧩', popis: 'Posuvné puzzle 3 × 3. Poskládej obrázek zimní vesnice.' },
+  15: { typ: 'hra', hra: 'puzzle', nazev: 'Vánoční puzzle', ikona: '🧩' },
 
   16: { typ: 'kviz', nazev: 'Videoherní kvíz', ikona: '🎮', otazky: [
     ['Která příšera v Minecraftu tiše syčí, než vybuchne?', 'Creeper', 'Enderman', 'Zombie', 'Skeleton'],

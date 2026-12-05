@@ -132,7 +132,8 @@ const POPISY = {
   darky: 'Pohybuj saněmi a chytej padající dárky. Pozor na uhlí! Máš 25 sekund.',
   koulovacka: 'Ťukej na dárky a trefuj je sněhovými koulemi. Zásah +10, prázdná rána −5. Máš 30 sekund.',
   skritci: 'Ťukej na skřítky, kteří vykukují ze sněhu. Sněhuláky nech být! Máš 25 sekund.',
-  rozdily: 'Najdi 7 rozdílů mezi dvěma obrázky. Máš 90 sekund, každý nalezený rozdíl je za body.'
+  rozdily: 'Najdi 7 rozdílů mezi dvěma obrázky. Máš 90 sekund, každý nalezený rozdíl je za body.',
+  puzzle: 'Obrázek je rozstříhaný na 16 dílků. Ťukáním na dva dílky je prohazuj a poskládej obrázek. Čím rychleji, tím víc bodů. Máš 2 minuty.'
 };
 
 function poznamkaNahledu(info) {
