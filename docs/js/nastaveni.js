@@ -50,7 +50,7 @@ window.NASTAVENI = {
     padani: true,         // assets/padani/*.png – padající dárky a cukroví přes pozadí
     postavicky: false,    // assets/pozadi/stromecek.png + postavicka.png
     policka: true,       // assets/policka/den01_dvirka.webp, den01_vnitrek.webp …
-    den01_pexeso: false,  // assets/den01/rub.png, karta_01.png … karta_08.png
+    den01_pexeso: true,   // assets/den01/rub.png, karta_01.png … karta_06.png, pozadi.webp
     den03_darky: true,   // assets/den03/sane.png, darek.png, bonbon.png, pernicek.png, hvezda.png, uhli.png
     den12_skritci: true  // assets/den12/skritek.png, snehulak.png, hvezda.png
   }

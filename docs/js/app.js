@@ -132,7 +132,7 @@ function otevriOkenko(den) {
 
 const POPISY = {
   kviz: 'Odpověz na 5 otázek. Za každou správnou odpověď získáš 20 bodů.',
-  pexeso: 'Najdi všech 8 dvojic. Čím méně tahů, tím víc bodů.',
+  pexeso: 'Najdi všechny dvojice karet. Čím méně tahů, tím víc bodů.',
   darky: 'Pohybuj saněmi a chytej padající dárky. Pozor na uhlí! Máš 25 sekund.',
   koulovacka: 'Ťukej na dárky a trefuj je sněhovými koulemi. Zásah +10, prázdná rána −5. Máš 30 sekund.',
   skritci: 'Ťukej na skřítky, kteří vykukují ze sněhu. Sněhuláky nech být! Máš 25 sekund.',

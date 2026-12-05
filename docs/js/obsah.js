@@ -14,7 +14,7 @@
    ========================================================= */
 
 window.DNY = {
-  1:  { typ: 'hra', hra: 'pexeso', nazev: 'Vánoční pexeso', ikona: '🃏', cekaGrafika: true },
+  1:  { typ: 'hra', hra: 'pexeso', nazev: 'Vánoční pexeso', ikona: '🃏' },
 
   2:  { typ: 'kviz', nazev: 'Advent a adventní věnec', ikona: '🕯️' },
 

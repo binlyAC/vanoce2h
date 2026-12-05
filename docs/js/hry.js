@@ -232,46 +232,52 @@ function hraKviz(body, ctx, konec, den) {
    ========================================================= */
 function hraPexeso(body, ctx, konec) {
   const g = NASTAVENI.GRAFIKA.den01_pexeso;
-  const ikony = ['🎄', '⛄', '🎁', '🔔', '🦌', '🍪', '⭐', '🧦'];
+  // s grafikou od grafika je 6 dvojic (karta_01 … karta_06), jinak 8 dvojic s emoji
+  const ikony = g ? ['🎄', '⛄', '🎁', '🔔', '⭐', '🍪'] : ['🎄', '⛄', '🎁', '🔔', '🦌', '🍪', '⭐', '🧦'];
   const balicek = shuffle([...ikony.keys(), ...ikony.keys()]);
+  const cesta = (idx) => 'assets/den01/karta_' + String(idx + 1).padStart(2, '0') + '.png';
   let prvni = null, lock = false, tahy = 0, nalezeno = 0;
 
   body.innerHTML = `
-    <div class="hud"><span>Tahy: <b class="mv">0</b></span><span>Dvojice: <b class="fd">0</b>/8</span></div>
-    <div class="memory"></div>`;
+    <div class="hud"><span>Tahy: <b class="mv">0</b></span><span>Dvojice: <b class="fd">0</b>/${ikony.length}</span></div>
+    <div class="memory${g ? ' memory-img' : ''}"></div>`;
   const grid = body.querySelector('.memory');
   const mvEl = body.querySelector('.mv');
   const fdEl = body.querySelector('.fd');
 
-  balicek.forEach((idx, i) => {
-    const karta = el('button', 'mcard', `
-      <div class="mcard-inner">
-        <div class="mface mback">${sprite('assets/den01/rub', '❄', g)}</div>
-        <div class="mface mfront">${sprite('assets/den01/karta_' + String(idx + 1).padStart(2, '0'), ikony[idx], g)}</div>
-      </div>`);
-    karta.dataset.par = idx;
-    karta.style.animationDelay = (i * 30) + 'ms';
-    karta.onclick = () => {
-      if (lock || karta.classList.contains('flipped')) return;
-      karta.classList.add('flipped');
-      if (!prvni) { prvni = karta; return; }
-      const a = prvni;
-      prvni = null;
-      tahy++;
-      mvEl.textContent = tahy;
-      if (a.dataset.par === karta.dataset.par) {
-        ctx.timeout(() => { a.classList.add('matched'); karta.classList.add('matched'); }, 250);
-        nalezeno++;
-        fdEl.textContent = nalezeno;
-        if (nalezeno === ikony.length) ctx.timeout(() => konec(clamp(100 - (tahy - 8) * 5, 20, 100)), 900);
-      } else {
-        lock = true;
-        ctx.timeout(() => { a.classList.remove('flipped'); karta.classList.remove('flipped'); lock = false; }, 800);
-      }
-    };
-    grid.appendChild(karta);
-  });
-  oziv(grid);
+  function postav() {
+    balicek.forEach((idx, i) => {
+      const karta = el('button', 'mcard', `
+        <div class="mcard-inner">
+          <div class="mface mback">${sprite('assets/den01/rub.png', '❄', g)}</div>
+          <div class="mface mfront">${sprite(cesta(idx), ikony[idx], g)}</div>
+        </div>`);
+      karta.dataset.par = idx;
+      karta.style.animationDelay = (i * 30) + 'ms';
+      karta.onclick = () => {
+        if (lock || karta.classList.contains('flipped')) return;
+        karta.classList.add('flipped');
+        if (!prvni) { prvni = karta; return; }
+        const a = prvni;
+        prvni = null;
+        tahy++;
+        mvEl.textContent = tahy;
+        if (a.dataset.par === karta.dataset.par) {
+          ctx.timeout(() => { a.classList.add('matched'); karta.classList.add('matched'); }, 250);
+          nalezeno++;
+          fdEl.textContent = nalezeno;
+          if (nalezeno === ikony.length) ctx.timeout(() => konec(clamp(100 - (tahy - ikony.length) * 5, 20, 100)), 900);
+        } else {
+          lock = true;
+          ctx.timeout(() => { a.classList.remove('flipped'); karta.classList.remove('flipped'); lock = false; }, 800);
+        }
+      };
+      grid.appendChild(karta);
+    });
+    oziv(grid);
+  }
+  if (g) poNacteni(Promise.all([zkusObrazek('assets/den01/rub.png'), ...ikony.map((_, i) => zkusObrazek(cesta(i)))]), ctx, postav);
+  else postav();
 }
 
 
