@@ -26,15 +26,19 @@ window.DNY = {
 
   6:  { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 1. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '1. díl',
-    duch: 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu! Odpovídej podle českých tradic. Když vybereš americký zvyk, poradil jsi Ježíškovi jen napůl a dostaneš polovinu bodů.',
-    odstavce: [
-      'Nad zasněženou vesnicí seděl na obláčku Ježíšek a smutně se díval do oken. Dřív děti netrpělivě vyhlížely, co pro ně přichystá, ale teď jim tváře osvětlovaly jen mobily.',
-      'Ticho přerušily rolničky. Vedle obláčku zabrzdily sáně a z nich se vysoukal vousáč v červeném.',
-      '„Ho ho ho! Zrovna letím z USA a pytel dárků už mám nachystaný. Já se už nemůžu dočkat, až všechno rozvezu!“',
-      '„Já to své nadělování v Česku chystám potichu,“ povzdechl si Ježíšek. „Jenže si toho skoro nikdo nevšímá.“',
-      'Slétli k nejbližšímu domu. Z koupelny se ozvalo šplouchnutí a Santa zvědavě nakoukl dovnitř. „Já se chtěl jen podívat, a ten šupinatý nájemník mi zmáčel vousy!“',
-      '„Já bych na tvém místě kapra nerušil,“ smál se Ježíšek. „Má vanu rád sám pro sebe.“',
-      'V kuchyni zrovna chladly perníčky. Ježíšek si k nim spokojeně přivoněl a Santa vytáhl z kapsy pruhovanou cukrovou hůlku. „Já bez ní z USA neodlétám.“'
+    scena: [
+      ['d', 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu!'],
+      ['d', 'Odpovídej podle českých tradic. Když vybereš americký zvyk, poradíš Ježíškovi jen napůl a dostaneš polovinu bodů.'],
+      ['v', 'Nad zasněženou vesnicí seděl na obláčku Ježíšek a smutně se díval do oken.'],
+      ['v', 'Dřív děti netrpělivě vyhlížely, co pro ně přichystá, ale teď jim tváře osvětlovaly jen mobily.'],
+      ['v', 'Ticho přerušily rolničky. Vedle obláčku zabrzdily sáně a z nich se vysoukal vousáč v červeném.'],
+      ['s', 'Ho ho ho! Zrovna letím z USA a pytel dárků už mám nachystaný. Já se už nemůžu dočkat, až všechno rozvezu!'],
+      ['j', 'Já to své nadělování v Česku chystám potichu… Jenže si toho skoro nikdo nevšímá.'],
+      ['v', 'Slétli k nejbližšímu domu. Z koupelny se ozvalo šplouchnutí a Santa zvědavě nakoukl dovnitř.'],
+      ['s', 'Já se chtěl jen podívat, a ten šupinatý nájemník mi zmáčel vousy!'],
+      ['j', 'Já bych na tvém místě kapra nerušil. Má vanu rád sám pro sebe.'],
+      ['v', 'V kuchyni zrovna chladly perníčky. Ježíšek si k nim spokojeně přivoněl a Santa vytáhl z kapsy pruhovanou cukrovou hůlku.'],
+      ['s', 'Já bez ní z USA neodlétám.']
     ],
     otazky: [
       ['Kdo u nás nosí dárky?', ['Ježíšek', 1], ['Santa Claus', 0.5], ['Velikonoční zajíček', 0], ['Sněhulák', 0]],
@@ -77,12 +81,17 @@ window.DNY = {
 
   13: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 2. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '2. díl',
-    duch: 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu! Odpovídej podle českých tradic. Když vybereš americký zvyk, poradil jsi Ježíškovi jen napůl a dostaneš polovinu bodů.',
-    odstavce: [
-      'O týden později listoval Santa diářem. „Já mám nejvíc práce v noci, aby děti 25. prosince ráno našly plné punčochy.“',
-      '„Já to mám o kousek dřív,“ odpověděl Ježíšek. „Jakmile 24. prosince vyjde první hvězda, musím být připravený.“',
-      'Ve dveřích uviděli větvičku s bílými kuličkami. Zastavila se pod ní dvojice a dala si pusu. „Já tohle v USA vídám často,“ mrkl Santa.',
-      '„Já si zase přeji, aby to jmelí přineslo domu štěstí,“ řekl Ježíšek. Pak vzal ze stolu jablko a rozkrojil ho napříč. „Já jsem vždycky zvědavý, co o budoucím roce prozradí. Hvězdička! To bude dobrý rok.“'
+    scena: [
+      ['d', 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu!'],
+      ['d', 'Odpovídej podle českých tradic. Když vybereš americký zvyk, poradíš Ježíškovi jen napůl a dostaneš polovinu bodů.'],
+      ['v', 'O týden později listoval Santa diářem.'],
+      ['s', 'Já mám nejvíc práce v noci, aby děti 25. prosince ráno našly plné punčochy.'],
+      ['j', 'Já to mám o kousek dřív. Jakmile 24. prosince vyjde první hvězda, musím být připravený.'],
+      ['v', 'Ve dveřích uviděli větvičku s bílými kuličkami. Zastavila se pod ní dvojice a dala si pusu.'],
+      ['s', 'Já tohle v USA vídám často.'],
+      ['j', 'Já si zase přeji, aby to jmelí přineslo domu štěstí.'],
+      ['v', 'Pak Ježíšek vzal ze stolu jablko a rozkrojil ho napříč.'],
+      ['j', 'Já jsem vždycky zvědavý, co o budoucím roce prozradí. Hvězdička! To bude dobrý rok.']
     ],
     otazky: [
       ['Kdy je Štědrý den?', ['24. prosince', 1], ['25. prosince', 0.5], ['6. prosince', 0], ['31. prosince', 0]],
@@ -128,13 +137,17 @@ window.DNY = {
 
   20: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 3. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '3. díl',
-    duch: 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu! Odpovídej podle českých tradic. Když vybereš americký zvyk, poradil jsi Ježíškovi jen napůl a dostaneš polovinu bodů.',
-    odstavce: [
-      'Santovi zakručelo v břiše tak hlasitě, že se sobi lekli. „Já si představuju pořádného vypečeného krocana, jako mívají v USA.“',
-      '„Já se zase těším, až o Štědrém večeru zavoní řízek nebo kapr a vedle bude mísa bramborového salátu,“ zasnil se Ježíšek.',
-      'Na stěně visel kalendář. U 24. prosince stálo drobným písmem „Adam a Eva“. „Já jim nesmím zapomenout popřát,“ poznamenal Ježíšek.',
-      'Santa mezitím obrátil list zpátky. „Já tuhle 5. prosince večer málem narazil do čerta! Vedle něj šel anděl a vousatý pán s berlou.“',
-      '„Já Mikuláše dobře znám,“ usmál se Ježíšek. „Toho sis se mnou určitě nespletl.“'
+    scena: [
+      ['d', 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu!'],
+      ['d', 'Odpovídej podle českých tradic. Když vybereš americký zvyk, poradíš Ježíškovi jen napůl a dostaneš polovinu bodů.'],
+      ['v', 'Santovi zakručelo v břiše tak hlasitě, že se sobi lekli.'],
+      ['s', 'Já si představuju pořádného vypečeného krocana, jako mívají v USA.'],
+      ['j', 'Já se zase těším, až o Štědrém večeru zavoní řízek nebo kapr a vedle bude mísa bramborového salátu.'],
+      ['v', 'Na stěně visel kalendář. U 24. prosince stálo drobným písmem „Adam a Eva“.'],
+      ['j', 'Já jim nesmím zapomenout popřát.'],
+      ['v', 'Santa mezitím obrátil list zpátky.'],
+      ['s', 'Já tuhle 5. prosince večer málem narazil do čerta! Vedle něj šel anděl a vousatý pán s berlou.'],
+      ['j', 'Já Mikuláše dobře znám. Toho sis se mnou určitě nespletl.']
     ],
     otazky: [
       ['Co se u nás tradičně jí na Štědrý večer?', ['Kapr nebo řízek s bramborovým salátem', 1], ['Pečený krocan', 0.5], ['Svíčková na smetaně', 0], ['Pizza', 0]],
@@ -163,12 +176,13 @@ window.DNY = {
 
   24: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – finále', ikona: '🕯️', velky: true, pribeh: {
     dil: 'Finále',
-    duch: 'Dnes potřebuju pozorného hráče, kterému v příběhu neunikla žádná maličkost. Každá správná odpověď rozsvítí jedno světýlko a vrátí lidem kousek vánoční nálady.',
-    odstavce: [
-      'Přišel Štědrý den a mnoho lidí stále hledělo do displejů.',
-      '„Já jsem si myslel, že musím vyhrát,“ přiznal Santa. „Teď ti chci raději pomoct.“',
-      '„Já tvou pomoc rád přijmu,“ řekl Ježíšek.',
-      'Vtom se mezi vločkami objevil Duch Vánoc. „Já znám někoho, kdo vám může pomoct. Pozorného hráče, kterému neunikla žádná maličkost.“'
+    scena: [
+      ['v', 'Přišel Štědrý den a mnoho lidí stále hledělo do displejů.'],
+      ['s', 'Já jsem si myslel, že musím vyhrát. Teď ti chci raději pomoct.'],
+      ['j', 'Já tvou pomoc rád přijmu.'],
+      ['v', 'Vtom se mezi vločkami objevil Duch Vánoc.'],
+      ['d', 'Já znám někoho, kdo vám může pomoct. Pozorného hráče, kterému v příběhu neunikla žádná maličkost.'],
+      ['d', 'Každá správná odpověď rozsvítí jedno světýlko a vrátí lidem kousek vánoční nálady.']
     ],
     otazky: [
       ['Kdo Santovi v koupelně zmáčel vousy?', ['Kapr', 1], ['Sob Rudolf', 0], ['Kocour', 0], ['Pes', 0]],
@@ -179,8 +193,10 @@ window.DNY = {
     ],
     svetla: true,
     zaver: [
-      'S každou správnou odpovědí se rozzářilo jedno světýlko. Lidé začali zvedat oči, zdobit stromečky a povídat si. Ježíšek se konečně usmál a Santa zvolal své nejhlasitější „Ho ho ho!“',
-      'Vánoční nálada byla zpátky.'
+      ['v', 'S každou správnou odpovědí se rozzářilo jedno světýlko. Lidé začali zvedat oči, zdobit stromečky a povídat si.'],
+      ['v', 'Ježíšek se konečně usmál a Santa zvolal své nejhlasitější:'],
+      ['s', 'Ho ho ho!'],
+      ['v', 'Vánoční nálada byla zpátky.']
     ]
   } }
 };

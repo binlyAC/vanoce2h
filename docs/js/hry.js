@@ -926,27 +926,68 @@ function hraPuzzle(body, ctx, konec) {
    ========================================================= */
 function hraPribeh(body, ctx, konec, den) {
   const p = DNY[den].pribeh;
-  const odst = (pole) => pole.map((t) => `<p class="${/^„/.test(t) ? 'pb-rec' : ''}">${esc(t)}</p>`).join('');
+  const KDO = { v: '', j: 'Ježíšek', s: 'Santa', d: 'Duch Vánoc' };
   const svetla = (n, sviti) => p.svetla
     ? `<div class="pb-svetla">${Array.from({ length: n }, (_, k) => `<span class="${k < sviti ? 'on' : ''}"></span>`).join('')}</div>` : '';
   let i = 0, soucet = 0, sviti = 0, locked = false;
 
-  function duch() {
+  /* Scéna po bublinách: klepnutí dopíše text, další klepnutí ukáže další bublinu */
+  function scena(repliky, nadpis, tlacitko, hotovo, hlava = '') {
     body.innerHTML = `
-      <div class="pb-duch">
-        <p class="pb-duch-jmeno">Duch Vánoc</p>
-        <p>${esc(p.duch)}</p>
-      </div>
-      <button class="btn btn-gold btn-block pb-dal" type="button">Číst příběh</button>`;
-    body.querySelector('.pb-dal').onclick = pribeh;
-  }
-  function pribeh() {
-    body.innerHTML = `
-      <div class="pb-text"><p class="pb-dil">${esc(p.dil)}</p>${odst(p.odstavce)}</div>
-      <button class="btn btn-gold btn-block pb-dal" type="button">Pomoct Ježíškovi</button>`;
-    body.querySelector('.pb-dal').onclick = () => { i = 0; otazka(); };
+      ${hlava}
+      <div class="pb-scena">
+        ${nadpis ? `<p class="pb-dil">${esc(nadpis)}</p>` : ''}
+        <div class="pb-log"></div>
+        <p class="pb-tap">Klepni pro pokračování ▸</p>
+      </div>`;
     body.scrollTop = 0;
+    const stage = body.querySelector('.pb-scena');
+    const log = body.querySelector('.pb-log');
+    const tap = body.querySelector('.pb-tap');
+    let r = 0, pise = null, cil = null, text = '';
+
+    function dopis() {
+      ctx.stopInterval(pise); pise = null;
+      cil.textContent = text;
+      tap.style.visibility = '';
+    }
+    function dalsi() {
+      if (pise) { dopis(); return; }
+      if (r >= repliky.length) return;
+      log.querySelectorAll('.pb-bub').forEach((b) => b.classList.add('stara'));
+      const [kdo, t] = repliky[r++];
+      const bub = el('div', `pb-bub pb-${kdo}`,
+        `${KDO[kdo] ? `<span class="pb-kdo">${KDO[kdo]}</span>` : ''}<p></p>`);
+      log.appendChild(bub);
+      cil = bub.querySelector('p'); text = t;
+      let n = 0;
+      tap.style.visibility = 'hidden';
+      pise = ctx.interval(() => {
+        n = Math.min(text.length, n + 1);
+        cil.textContent = text.slice(0, n);
+        if (n >= text.length) {
+          dopis();
+          if (r >= repliky.length) konecSceny();
+        }
+      }, 24);
+      bub.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    function konecSceny() {
+      tap.remove();
+      stage.onclick = null;
+      const btn = el('button', 'btn btn-gold btn-block pb-dal', esc(tlacitko));
+      btn.type = 'button';
+      btn.onclick = hotovo;
+      stage.after(btn);
+      btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    stage.onclick = () => {
+      if (pise) { dopis(); if (r >= repliky.length) konecSceny(); return; }
+      dalsi();
+    };
+    dalsi();
   }
+
   function otazka() {
     const [text, ...moznosti] = p.otazky[i];
     const odpovedi = shuffle(moznosti.map(([t, b]) => ({ t, b })));
@@ -957,6 +998,7 @@ function hraPribeh(body, ctx, konec, den) {
       <h3 class="q-text">${esc(text)}</h3>
       <div class="answers"></div>
       <p class="pb-pozn"></p>`;
+    body.scrollTop = 0;
     const wrap = body.querySelector('.answers');
     const pozn = body.querySelector('.pb-pozn');
     odpovedi.forEach((a, k) => {
@@ -992,13 +1034,9 @@ function hraPribeh(body, ctx, konec, den) {
   function zaver() {
     const vysledek = soucet / p.otazky.length * 100;
     if (!p.zaver) { konec(vysledek); return; }
-    body.innerHTML = `
-      ${svetla(p.otazky.length, sviti)}
-      <div class="pb-text">${odst(p.zaver)}</div>
-      <button class="btn btn-gold btn-block pb-dal" type="button">Dokončit</button>`;
-    body.querySelector('.pb-dal').onclick = () => konec(vysledek);
+    scena(p.zaver, '', 'Dokončit', () => konec(vysledek), svetla(p.otazky.length, sviti));
   }
-  duch();
+  scena(p.scena, '', 'Pomoct Ježíškovi', () => { i = 0; otazka(); });
 }
 
 
