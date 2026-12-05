@@ -287,7 +287,7 @@ function ukazPrihlaseni(rezim) {
   if (rezim) rezimFormulare = rezim;
   const reg = rezimFormulare === 'registrace';
   $('authTitle').textContent = reg ? 'Vítej v adventu!' : 'Vítej zpátky!';
-  $('authSub').textContent = reg ? 'Zaregistruj se a hraj o sladké odměny.' : 'Přihlas se a pokračuj ve hře.';
+  $('authSub').textContent = reg ? 'Zaregistruj se a hraj o ceny.' : 'Přihlas se a pokračuj ve hře.';
   document.querySelectorAll('.jen-registrace').forEach((x) => x.classList.toggle('hidden', !reg));
   $('regJmeno').required = reg;
   $('regPrijmeni').required = reg;
@@ -341,8 +341,8 @@ function prihlasenUI() {
   const ma = !!uzivatel;
   $('userBox').classList.toggle('hidden', !ma);
   $('greeting').textContent = ma
-    ? `Ahoj, ${uzivatel.jmeno}! Každý den na tebe za okénkem čeká kvíz nebo malá hra. Sbírej body a hraj o sladkou odměnu.`
-    : 'Každý den na tebe za okénkem čeká kvíz nebo malá hra. Nejlepší hráči dostanou na konci adventu sladkou odměnu.';
+    ? `Ahoj, ${uzivatel.jmeno}! Každý den na tebe za okénkem čeká kvíz nebo malá hra. Sbírej body a hraj o ceny.`
+    : 'Každý den na tebe za okénkem čeká kvíz nebo malá hra. Nejlepší hráči dostanou na konci adventu ceny.';
   obnovOkenka();
   aktualizujSkore(true);
 }
