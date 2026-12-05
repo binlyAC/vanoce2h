@@ -135,7 +135,15 @@ window.DNY = {
 
   17: { typ: 'pripravujeme', nazev: 'Pečeme cukroví', ikona: '🥣', popis: 'Suroviny se rozsvěcují jedna po druhé a ty musíš zopakovat jejich pořadí.' },
 
-  18: { typ: 'kviz', nazev: 'Zimní příroda a zvířata', ikona: '🦌' },
+  18: { typ: 'kviz', nazev: 'Zimní příroda a zvířata', ikona: '🦌', otazky: [
+    ['Které zvíře NEMÁ zimní spánek ani zimní klid?', 'Liška', 'Medvěd', 'Svišť', 'Jezevec'],
+    ['Který pták odlétá na zimu do teplých krajin?', 'Špaček obecný', 'Sojka obecná', 'Brhlík lesní', 'Sýkora koňadra'],
+    ['Který strom se NEpoužívá jako vánoční stromeček?', 'Modřín', 'Borovice', 'Smrk', 'Jedle'],
+    ['Jak se nazývají ledové krystalky, které se v mrazu tvoří na trávě?', 'Jinovatka', 'Sníh', 'Rampouch', 'Mlžina'],
+    ['Jak se odborně nazývá zimní spánek zvířat?', 'Hibernace', 'Emigrace', 'Deportace', 'Meditace'],
+    ['Který strom na zimu shazuje jehličí?', 'Modřín', 'Smrk', 'Borovice', 'Jedle'],
+    ['Který pták si v mrazu vyhrabává ve sněhu noru, aby se v ní ohřál?', 'Tetřev hlušec', 'Kos černý', 'Strakapoud velký', 'Sýkora modřinka']
+  ] },
 
   19: { typ: 'pripravujeme', nazev: 'Hledání v pokoji', ikona: '🛋️', popis: 'Najdi v obýváku se stromečkem 8 schovaných předmětů.' },
 
