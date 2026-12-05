@@ -921,6 +921,88 @@ function hraPuzzle(body, ctx, konec) {
 
 
 /* =========================================================
+   ADVENTNÍ NEDĚLE – PŘÍBĚH JEŽÍŠEK VS. SANTA + KVÍZ
+   (česká odpověď = plné body, americká = polovina)
+   ========================================================= */
+function hraPribeh(body, ctx, konec, den) {
+  const p = DNY[den].pribeh;
+  const odst = (pole) => pole.map((t) => `<p class="${/^„/.test(t) ? 'pb-rec' : ''}">${esc(t)}</p>`).join('');
+  const svetla = (n, sviti) => p.svetla
+    ? `<div class="pb-svetla">${Array.from({ length: n }, (_, k) => `<span class="${k < sviti ? 'on' : ''}"></span>`).join('')}</div>` : '';
+  let i = 0, soucet = 0, sviti = 0, locked = false;
+
+  function duch() {
+    body.innerHTML = `
+      <div class="pb-duch">
+        <p class="pb-duch-jmeno">Duch Vánoc</p>
+        <p>${esc(p.duch)}</p>
+      </div>
+      <button class="btn btn-gold btn-block pb-dal" type="button">Číst příběh</button>`;
+    body.querySelector('.pb-dal').onclick = pribeh;
+  }
+  function pribeh() {
+    body.innerHTML = `
+      <div class="pb-text"><p class="pb-dil">${esc(p.dil)}</p>${odst(p.odstavce)}</div>
+      <button class="btn btn-gold btn-block pb-dal" type="button">Pomoct Ježíškovi</button>`;
+    body.querySelector('.pb-dal').onclick = () => { i = 0; otazka(); };
+    body.scrollTop = 0;
+  }
+  function otazka() {
+    const [text, ...moznosti] = p.otazky[i];
+    const odpovedi = shuffle(moznosti.map(([t, b]) => ({ t, b })));
+    body.innerHTML = `
+      ${svetla(p.otazky.length, sviti)}
+      <div class="progress"><div style="width:${(i / p.otazky.length) * 100}%"></div></div>
+      <p class="q-count">Otázka ${i + 1} z ${p.otazky.length}</p>
+      <h3 class="q-text">${esc(text)}</h3>
+      <div class="answers"></div>
+      <p class="pb-pozn"></p>`;
+    const wrap = body.querySelector('.answers');
+    const pozn = body.querySelector('.pb-pozn');
+    odpovedi.forEach((a, k) => {
+      const b = el('button', 'answer', `<span class="answer-key">${'ABCDEF'[k]}</span><span>${esc(a.t)}</span>`);
+      b.style.animationDelay = (k * 70) + 'ms';
+      b.onclick = () => {
+        if (locked) return;
+        locked = true;
+        soucet += a.b;
+        const spravna = wrap.children[odpovedi.findIndex((x) => x.b === 1)];
+        if (a.b === 1) {
+          b.classList.add('right');
+          sviti++;
+          const sv = body.querySelectorAll('.pb-svetla span')[sviti - 1];
+          if (sv) sv.classList.add('on');
+        } else if (a.b > 0) {
+          b.classList.add('half');
+          spravna.classList.add('right');
+          pozn.textContent = 'Tohle je americký zvyk – Ježíškovi jsi poradil jen napůl. Polovina bodů.';
+        } else {
+          b.classList.add('wrong');
+          spravna.classList.add('right');
+        }
+        ctx.timeout(() => {
+          locked = false;
+          i++;
+          if (i < p.otazky.length) otazka(); else zaver();
+        }, a.b > 0 && a.b < 1 ? 2300 : 1200);
+      };
+      wrap.appendChild(b);
+    });
+  }
+  function zaver() {
+    const vysledek = soucet / p.otazky.length * 100;
+    if (!p.zaver) { konec(vysledek); return; }
+    body.innerHTML = `
+      ${svetla(p.otazky.length, sviti)}
+      <div class="pb-text">${odst(p.zaver)}</div>
+      <button class="btn btn-gold btn-block pb-dal" type="button">Dokončit</button>`;
+    body.querySelector('.pb-dal').onclick = () => konec(vysledek);
+  }
+  duch();
+}
+
+
+/* =========================================================
    PŘIPRAVUJEME – místo pro hry, které ještě nejsou hotové
    ========================================================= */
 function hraPripravujeme(body, ctx, konec, den) {
@@ -944,5 +1026,6 @@ window.HRY = {
   skritci: hraSkritci,
   rozdily: hraRozdily,
   puzzle: hraPuzzle,
+  pribeh: hraPribeh,
   pripravujeme: hraPripravujeme
 };

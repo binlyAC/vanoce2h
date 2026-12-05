@@ -24,7 +24,24 @@ window.DNY = {
 
   5:  { typ: 'pripravujeme', nazev: 'Mikulášova cesta', ikona: '🧭', popis: 'Bludiště: provedeš Mikuláše zasněženou vesnicí k domku, posbíráš jablka a ořechy a vyhneš se čertovi.' },
 
-  6:  { typ: 'pripravujeme', nazev: '2. adventní neděle', ikona: '🕯️', velky: true, nevymysleno: true },
+  6:  { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 1. díl', ikona: '🕯️', velky: true, pribeh: {
+    dil: '1. díl',
+    duch: 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu! Odpovídej podle českých tradic. Když vybereš americký zvyk, poradil jsi Ježíškovi jen napůl a dostaneš polovinu bodů.',
+    odstavce: [
+      'Nad zasněženou vesnicí seděl na obláčku Ježíšek a smutně se díval do oken. Dřív děti netrpělivě vyhlížely, co pro ně přichystá, ale teď jim tváře osvětlovaly jen mobily.',
+      'Ticho přerušily rolničky. Vedle obláčku zabrzdily sáně a z nich se vysoukal vousáč v červeném.',
+      '„Ho ho ho! Zrovna letím z USA a pytel dárků už mám nachystaný. Já se už nemůžu dočkat, až všechno rozvezu!“',
+      '„Já to své nadělování v Česku chystám potichu,“ povzdechl si Ježíšek. „Jenže si toho skoro nikdo nevšímá.“',
+      'Slétli k nejbližšímu domu. Z koupelny se ozvalo šplouchnutí a Santa zvědavě nakoukl dovnitř. „Já se chtěl jen podívat, a ten šupinatý nájemník mi zmáčel vousy!“',
+      '„Já bych na tvém místě kapra nerušil,“ smál se Ježíšek. „Má vanu rád sám pro sebe.“',
+      'V kuchyni zrovna chladly perníčky. Ježíšek si k nim spokojeně přivoněl a Santa vytáhl z kapsy pruhovanou cukrovou hůlku. „Já bez ní z USA neodlétám.“'
+    ],
+    otazky: [
+      ['Kdo u nás nosí dárky?', ['Ježíšek', 1], ['Santa Claus', 0.5], ['Velikonoční zajíček', 0], ['Sněhulák', 0]],
+      ['Jaké zvíře se u nás před Vánoci tradičně nechává plavat ve vaně?', ['Kapr', 1], ['Husa', 0], ['Žába', 0], ['Tuleň', 0]],
+      ['Jaké dobroty se jí na Vánoce?', ['Vánoční perníčky', 1], ['Cukrová hůlka', 0.5], ['Velikonoční mazanec', 0], ['Lívance s borůvkami', 0]]
+    ]
+  } },
 
   7:  { typ: 'kviz', nazev: 'Vánoční zvyky a pověry', ikona: '🍎', otazky: [
         ['Co znamená hvězdička z jadérek v rozkrojeném jablku?', 'Zdraví a štěstí pro celou rodinu', 'Výhru a bohatství', 'Brzkou svatbu', 'Dlouhou a tuhou zimu'],
@@ -58,7 +75,21 @@ window.DNY = {
 
   12: { typ: 'hra', hra: 'skritci', nazev: 'Chyť skřítka', ikona: '🧝', cekaGrafika: true },
 
-  13: { typ: 'pripravujeme', nazev: '3. adventní neděle', ikona: '🕯️', velky: true, nevymysleno: true },
+  13: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 2. díl', ikona: '🕯️', velky: true, pribeh: {
+    dil: '2. díl',
+    duch: 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu! Odpovídej podle českých tradic. Když vybereš americký zvyk, poradil jsi Ježíškovi jen napůl a dostaneš polovinu bodů.',
+    odstavce: [
+      'O týden později listoval Santa diářem. „Já mám nejvíc práce v noci, aby děti 25. prosince ráno našly plné punčochy.“',
+      '„Já to mám o kousek dřív,“ odpověděl Ježíšek. „Jakmile 24. prosince vyjde první hvězda, musím být připravený.“',
+      'Ve dveřích uviděli větvičku s bílými kuličkami. Zastavila se pod ní dvojice a dala si pusu. „Já tohle v USA vídám často,“ mrkl Santa.',
+      '„Já si zase přeji, aby to jmelí přineslo domu štěstí,“ řekl Ježíšek. Pak vzal ze stolu jablko a rozkrojil ho napříč. „Já jsem vždycky zvědavý, co o budoucím roce prozradí. Hvězdička! To bude dobrý rok.“'
+    ],
+    otazky: [
+      ['Kdy je Štědrý den?', ['24. prosince', 1], ['25. prosince', 0.5], ['6. prosince', 0], ['31. prosince', 0]],
+      ['K čemu podle tradice slouží jmelí?', ['Přináší do domu štěstí', 1], ['Líbají se pod ním zamilovaní', 0.5], ['Odhání čerty', 0], ['Krmí se jím sobi', 0]],
+      ['Který vánoční zvyk má prozradit, jaký bude příští rok?', ['Rozkrojení jablka', 1], ['Zdobení stromečku', 0], ['Pečení cukroví', 0], ['Psaní dopisu Ježíškovi', 0]]
+    ]
+  } },
 
   14: { typ: 'kviz', nazev: 'Cukroví a vánoční jídlo', ikona: '🍪', otazky: [
     ['Po kterém městě je pojmenované linecké cukroví?', 'Linec (Rakousko)', 'Lindava (Česko)', 'Lipsko (Německo)', 'Lince (Itálie)'],
@@ -95,7 +126,22 @@ window.DNY = {
 
   19: { typ: 'pripravujeme', nazev: 'Hledání v pokoji', ikona: '🛋️', popis: 'Najdi v obýváku se stromečkem 8 schovaných předmětů.' },
 
-  20: { typ: 'pripravujeme', nazev: '4. adventní neděle', ikona: '🕯️', velky: true, nevymysleno: true },
+  20: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 3. díl', ikona: '🕯️', velky: true, pribeh: {
+    dil: '3. díl',
+    duch: 'Ježíšek a Santa Claus soupeří, čí Vánoce jsou lepší – ty české, nebo americké. Pomoz Ježíškovi vrátit lidem vánoční náladu! Odpovídej podle českých tradic. Když vybereš americký zvyk, poradil jsi Ježíškovi jen napůl a dostaneš polovinu bodů.',
+    odstavce: [
+      'Santovi zakručelo v břiše tak hlasitě, že se sobi lekli. „Já si představuju pořádného vypečeného krocana, jako mívají v USA.“',
+      '„Já se zase těším, až o Štědrém večeru zavoní řízek nebo kapr a vedle bude mísa bramborového salátu,“ zasnil se Ježíšek.',
+      'Na stěně visel kalendář. U 24. prosince stálo drobným písmem „Adam a Eva“. „Já jim nesmím zapomenout popřát,“ poznamenal Ježíšek.',
+      'Santa mezitím obrátil list zpátky. „Já tuhle 5. prosince večer málem narazil do čerta! Vedle něj šel anděl a vousatý pán s berlou.“',
+      '„Já Mikuláše dobře znám,“ usmál se Ježíšek. „Toho sis se mnou určitě nespletl.“'
+    ],
+    otazky: [
+      ['Co se u nás tradičně jí na Štědrý večer?', ['Kapr nebo řízek s bramborovým salátem', 1], ['Pečený krocan', 0.5], ['Svíčková na smetaně', 0], ['Pizza', 0]],
+      ['Kdo má v kalendáři svátek 24. prosince?', ['Adam a Eva', 1], ['Štěpán', 0], ['Silvestr', 0], ['Mikuláš', 0]],
+      ['Kdo chodí 5. prosince večer s čertem a andělem?', ['Mikuláš', 1], ['Ježíšek', 0], ['Tři králové', 0], ['Duch Vánoc', 0]]
+    ]
+  } },
 
   21: { typ: 'kviz', nazev: 'Herní dárky pod stromeček', ikona: '🎧', otazky: [
         ['Kdy se víc hodí darovat herní předplatné (Game Pass, PS Plus) než jednu hru?', 'Když hráč rád zkouší různé hry', 'Když nemá žádné herní zařízení', 'Když chce jednu sběratelskou edici', 'Když potřebuje větší úložiště'],
@@ -115,7 +161,28 @@ window.DNY = {
     ['Které zvíře si dělá zásoby potravy na zimu a ukládá je do dutin nebo pod zem?', 'Veverka', 'Ježek', 'Liška', 'Srnec', 'Zajíc']
   ] },
 
-  24: { typ: 'pripravujeme', nazev: 'Štědrý den', ikona: '🎄', velky: true, nevymysleno: true }
+  24: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – finále', ikona: '🕯️', velky: true, pribeh: {
+    dil: 'Finále',
+    duch: 'Dnes potřebuju pozorného hráče, kterému v příběhu neunikla žádná maličkost. Každá správná odpověď rozsvítí jedno světýlko a vrátí lidem kousek vánoční nálady.',
+    odstavce: [
+      'Přišel Štědrý den a mnoho lidí stále hledělo do displejů.',
+      '„Já jsem si myslel, že musím vyhrát,“ přiznal Santa. „Teď ti chci raději pomoct.“',
+      '„Já tvou pomoc rád přijmu,“ řekl Ježíšek.',
+      'Vtom se mezi vločkami objevil Duch Vánoc. „Já znám někoho, kdo vám může pomoct. Pozorného hráče, kterému neunikla žádná maličkost.“'
+    ],
+    otazky: [
+      ['Kdo Santovi v koupelně zmáčel vousy?', ['Kapr', 1], ['Sob Rudolf', 0], ['Kocour', 0], ['Pes', 0]],
+      ['Bez čeho Santa nikdy neodlétá z USA?', ['Bez cukrové hůlky', 1], ['Bez perníčků', 0], ['Bez mapy', 0], ['Bez deštníku', 0]],
+      ['Co našel Ježíšek v rozkrojeném jablku?', ['Hvězdičku', 1], ['Křížek', 0], ['Červíka', 0], ['Minci', 0]],
+      ['Na koho Santa málem narazil 5. prosince večer?', ['Na čerta', 1], ['Na sněhuláka', 0], ['Na Ducha Vánoc', 0], ['Na Ježíška', 0]],
+      ['Komu Ježíšek nesměl zapomenout popřát 24. prosince?', ['Adamovi a Evě', 1], ['Štěpánovi', 0], ['Mikulášovi', 0], ['Santovi', 0]]
+    ],
+    svetla: true,
+    zaver: [
+      'S každou správnou odpovědí se rozzářilo jedno světýlko. Lidé začali zvedat oči, zdobit stromečky a povídat si. Ježíšek se konečně usmál a Santa zvolal své nejhlasitější „Ho ho ho!“',
+      'Vánoční nálada byla zpátky.'
+    ]
+  } }
 };
 
 

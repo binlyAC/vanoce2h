@@ -665,3 +665,25 @@ body.ma-pozadi footer, body.ma-pozadi .footer { text-shadow: 0 1px 6px rgba(0, 0
 .pz-grid.konec .pz-tile:not(.ok) { filter: grayscale(.7) brightness(.8); }
 .pz-nahled { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: .85rem; color: #7a6450; font-weight: 700; }
 .pz-nahled img { width: 44px; height: 44px; border-radius: 6px; box-shadow: 0 0 0 2px rgba(246, 200, 106, .6); }
+
+/* ---------- Adventní neděle: příběh Ježíšek vs. Santa ---------- */
+.pb-duch {
+  position: relative; margin: 4px 0 16px; padding: 16px 16px 14px; border-radius: 14px;
+  background: linear-gradient(160deg, #1b3263, #0f1f45); color: #e8ecf6; line-height: 1.5;
+  box-shadow: 0 0 0 2px rgba(246, 200, 106, .6), 0 8px 24px rgba(15, 31, 69, .35);
+}
+.pb-duch-jmeno { margin: 0 0 6px; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.1rem; color: #f6c86a; }
+.pb-duch p:last-child { margin: 0; }
+.pb-text { line-height: 1.6; font-size: 1.02rem; color: #3b2a20; }
+.pb-text p { margin: 0 0 12px; }
+.pb-text .pb-rec { padding-left: 12px; border-left: 3px solid rgba(246, 200, 106, .8); }
+.pb-dil { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.15rem; color: #8f1c26; }
+.pb-dal { margin-top: 6px; }
+.pb-pozn { min-height: 1.4em; margin: 10px 0 0; font-weight: 700; color: #b8741a; text-align: center; }
+.answer.half { background: #fff1d6; border-color: #e0a23a; }
+.answer.half .answer-key { background: #e0a23a; color: #fff; }
+.pb-svetla { display: flex; justify-content: center; gap: 12px; margin: 2px 0 12px; }
+.pb-svetla span { width: 18px; height: 24px; border-radius: 50% 50% 45% 45%; background: #8c8070; opacity: .45; transition: all .4s ease; }
+.pb-svetla span.on { opacity: 1; background: #f6c86a; box-shadow: 0 0 10px #f6c86a, 0 0 22px rgba(246, 200, 106, .7); }
+.pb-svetla span.on:nth-child(3n+1) { background: #ff6b6b; box-shadow: 0 0 10px #ff6b6b, 0 0 22px rgba(255, 107, 107, .7); }
+.pb-svetla span.on:nth-child(3n+2) { background: #6be09a; box-shadow: 0 0 10px #6be09a, 0 0 22px rgba(107, 224, 154, .7); }
