@@ -18,7 +18,7 @@ window.DNY = {
 
   2:  { typ: 'kviz', nazev: 'Advent a adventní věnec', ikona: '🕯️' },
 
-  3:  { typ: 'hra', hra: 'darky', nazev: 'Chytej dárky', ikona: '🎁', cekaGrafika: true },
+  3:  { typ: 'hra', hra: 'darky', nazev: 'Chytej dárky', ikona: '🎁' },
 
   4:  { typ: 'kviz', nazev: 'Svatá Barbora a Mikuláš', ikona: '🌸' },
 
@@ -78,7 +78,7 @@ window.DNY = {
     ['Proč se říká „bílé Vánoce“?', 'Když na Vánoce leží sníh', 'Nefunguje lanovka', 'Když si Ježíšek oblékne bílé ponožky', 'Sněží uvnitř', 'Když se všichni obléknou do bílého']
   ] },
 
-  12: { typ: 'hra', hra: 'skritci', nazev: 'Chyť skřítka', ikona: '🧝', cekaGrafika: true },
+  12: { typ: 'hra', hra: 'skritci', nazev: 'Chyť skřítka', ikona: '🧝' },
 
   13: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 2. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '2. díl',
@@ -133,7 +133,7 @@ window.DNY = {
     ['Kdo vytvořil původní hru Tetris?', 'Alexey Pajitnov', 'Shigeru Miyamoto', 'Hideo Kojima', 'Markus Persson']
   ] },
 
-  17: { typ: 'pripravujeme', nazev: 'Pečeme cukroví', ikona: '🥣', popis: 'Suroviny se rozsvěcují jedna po druhé a ty musíš zopakovat jejich pořadí.' },
+  17: { typ: 'hra', hra: 'cukrovi', nazev: 'Pečeme cukroví', ikona: '🥣' },
 
   18: { typ: 'kviz', nazev: 'Zimní příroda a zvířata', ikona: '🦌', otazky: [
     ['Které zvíře NEMÁ zimní spánek ani zimní klid?', 'Liška', 'Medvěd', 'Svišť', 'Jezevec'],

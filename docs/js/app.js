@@ -37,6 +37,8 @@ const VELIKOSTI = { 24: 'big', 6: 'wide', 13: 'wide', 20: 'wide', 1: 'tall', 15:
 const BARVY = ['c1', 'c2', 'c3', 'c4', 'c5'];
 const DEKORACE = ['❄', '✦', '❅', '★'];
 const dd = (den) => String(den).padStart(2, '0');
+// barva čísla v bílém kolečku na dvířkách od grafika (bez barvy = bílé číslo)
+const BARVY_CISEL = { 1: '#3158a7', 2: '#7f3158', 3: '#7f1d31', 4: '#a73131', 5: '#a73131', 6: '#3158a7', 8: '#a73131', 9: '#a73131', 10: '#a73131', 11: '#a73131', 12: '#3158a7', 13: '#1d7f58', 14: '#a73131', 17: '#1d7f58', 18: '#6c3144', 19: '#1d7f58', 20: '#a73131', 21: '#7f3158', 22: '#3158a7', 23: '#1d7f58' };
 
 // co u okénka ještě chybí (jen pro náhled)
 function stavDne(den) {
@@ -82,6 +84,8 @@ function nactiGrafikuPolicek() {
       const d = cell.querySelector('.door');
       d.style.backgroundImage = `url("${dvirka}")`;
       d.classList.add('has-img');
+      if (BARVY_CISEL[+den]) d.style.setProperty('--numc', BARVY_CISEL[+den]);
+      else d.classList.add('num-svetle');
     }
     const vnitrek = await zkusObrazek(`assets/policka/den${den}_vnitrek`);
     if (vnitrek) {
@@ -134,6 +138,7 @@ const POPISY = {
   skritci: 'Ťukej na skřítky, kteří vykukují ze sněhu. Sněhuláky nech být! Máš 25 sekund.',
   rozdily: 'Najdi 7 rozdílů mezi dvěma obrázky. Máš 90 sekund, každý nalezený rozdíl je za body.',
   puzzle: 'Obrázek je rozstříhaný na 16 dílků. Ťukáním na dva dílky je prohazuj a poskládej obrázek. Čím rychleji, tím víc bodů. Máš 2 minuty.',
+  cukrovi: 'Suroviny na cukroví se rozsvítí jedna po druhé. Zapamatuj si pořadí a zopakuj ho ťukáním. Každé kolo přibude jedna surovina. Máš dva životy.',
   pribeh: 'Vánoční příběh na pokračování: Ježíšek se Santou hledají ztracený seznam dárků. Projdi si další díl a pomoz Ježíškovi s otázkami. Česká odpověď je za plné body, americká za polovinu.'
 };
 

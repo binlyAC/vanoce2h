@@ -49,10 +49,10 @@ window.NASTAVENI = {
     pozadi: true,         // assets/pozadi/pozadi_mobil.webp + pozadi_pc.webp (PC verze zatím chybí)
     padani: true,         // assets/padani/*.png – padající dárky a cukroví přes pozadí
     postavicky: false,    // assets/pozadi/stromecek.png + postavicka.png
-    policka: false,       // assets/policka/den01_dvirka.webp, den01_vnitrek.webp …
+    policka: true,       // assets/policka/den01_dvirka.webp, den01_vnitrek.webp …
     den01_pexeso: false,  // assets/den01/rub.png, karta_01.png … karta_08.png
-    den03_darky: false,   // assets/den03/sane.png, darek.png, bonbon.png, pernicek.png, hvezda.png, uhli.png
-    den12_skritci: false  // assets/den12/skritek.png, snehulak.png, hvezda.png
+    den03_darky: true,   // assets/den03/sane.png, darek.png, bonbon.png, pernicek.png, hvezda.png, uhli.png
+    den12_skritci: true  // assets/den12/skritek.png, snehulak.png, hvezda.png
   }
 };
 

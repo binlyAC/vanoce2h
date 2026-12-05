@@ -454,7 +454,6 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .door.has-img { background: center / cover no-repeat; }
 .door.has-img::before, .door.has-img .deco, .door.has-img .knob, .door.has-img .bow { display: none; }
 .inside.has-img { background: center / cover no-repeat; }
-.inside.has-img .inside-icon { display: none; }
 .inside.has-img .inside-label { position: absolute; bottom: 8%; }
 
 /* Pozadí od grafika: pevná vrstva za vším (funguje i na iPhonu, kde background-attachment: fixed nejde) */
@@ -693,3 +692,43 @@ body.ma-pozadi footer, body.ma-pozadi .footer { text-shadow: 0 1px 6px rgba(0, 0
 .pb-svetla span.on { opacity: 1; background: #f6c86a; box-shadow: 0 0 10px #f6c86a, 0 0 22px rgba(246, 200, 106, .7); }
 .pb-svetla span.on:nth-child(3n+1) { background: #ff6b6b; box-shadow: 0 0 10px #ff6b6b, 0 0 22px rgba(255, 107, 107, .7); }
 .pb-svetla span.on:nth-child(3n+2) { background: #6be09a; box-shadow: 0 0 10px #6be09a, 0 0 22px rgba(107, 224, 154, .7); }
+
+/* ---------- Okénka od grafika: číslo v kolečku ---------- */
+.door.has-img { box-shadow: 0 6px 14px rgba(0, 0, 0, .35); }
+.door.has-img .num { color: var(--numc, #8f1c26); text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
+.door.has-img.num-svetle .num { color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, .55); }
+.big .door.has-img { align-items: flex-start; padding-top: 7%; }
+.big .door.has-img .num { font-size: calc(var(--cell) * .5); }
+.inside.has-img .inside-icon .pix { filter: drop-shadow(0 0 10px rgba(255, 220, 140, .55)); }
+
+/* ---------- Den 3 a 12: grafika od grafiků ---------- */
+.d3-stage { background: #0b1d3c url("../assets/den03/pozadi.webp") center bottom / cover no-repeat; }
+.d12-stage { background: #2f5f7a url("../assets/den12/pozadi.webp") center / cover no-repeat; }
+.d12-stage .holes { margin-top: 18%; }
+.hole.hole-img { border-radius: 0; overflow: visible; clip-path: inset(-70% -15% 0 -15%); background: none; box-shadow: none; }
+.hole.hole-img::before, .hole.hole-img::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 4%; height: 32%; pointer-events: none;
+  background: url("../assets/den12/dira.png") center / 100% 100% no-repeat; image-rendering: pixelated;
+}
+.hole.hole-img::before { z-index: 0; }
+.hole.hole-img::after { z-index: 2; clip-path: inset(50% 0 0 0); }
+.hole.hole-img .mole { z-index: 1; bottom: 20%; top: -10%; transform: translateY(140%); }
+.hole.hole-img.up .mole { transform: translateY(8%); }
+.hole.hole-img .sprite { position: absolute; inset: 0; display: block; }
+.hole.hole-img .sprite img { position: absolute; left: 15%; bottom: 0; width: 70%; height: 100%; object-fit: contain; object-position: center bottom; image-rendering: pixelated; filter: drop-shadow(0 0 1.5px rgba(30, 60, 100, .75)); }
+
+/* ---------- Den 17: Pečeme cukroví ---------- */
+.ck-stage { aspect-ratio: 900 / 1124; max-height: 62vh; margin: 0 auto; background: #b02828 url("../assets/den17/kuchyne.webp") center / cover no-repeat; }
+.ck-pole { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 4%; padding: 12% 5% 6%; }
+.ck-pole.ceka .ck-sur { cursor: default; }
+.ck-sur { position: relative; border: 0; padding: 6%; border-radius: 18px; background: rgba(255, 248, 230, .38); cursor: pointer; transition: transform .12s, background .15s; -webkit-tap-highlight-color: transparent; }
+.ck-sur:nth-child(n+4) { margin-top: 18%; }
+.ck-sur img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; pointer-events: none; transition: opacity .12s; }
+.ck-sur .ck-stin { opacity: .78; }
+.ck-sur .ck-barva { opacity: 0; }
+.ck-sur.on { transform: scale(1.1); background: rgba(255, 236, 170, .55); box-shadow: 0 0 24px rgba(255, 220, 130, .9); }
+.ck-sur.on .ck-barva { opacity: 1; }
+.ck-sur.on .ck-stin { opacity: 0; }
+.ck-sur.spatne { background: rgba(255, 80, 80, .55); }
+.ck-sur:active:not(.on) { transform: scale(.95); }
+.ck-info { position: absolute; left: 0; right: 0; top: 3%; text-align: center; font-weight: 900; font-size: 1.15rem; color: #fff8ec; text-shadow: 0 2px 6px rgba(0, 0, 0, .6); pointer-events: none; }

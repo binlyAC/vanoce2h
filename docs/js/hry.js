@@ -265,7 +265,7 @@ function hraPexeso(body, ctx, konec) {
 function hraDarky(body, ctx, konec) {
   body.innerHTML = `
     <div class="hud"><span>Čas <b class="t">25</b> s</span><span>${pix('darek1')} <b class="s">0</b></span></div>
-    <div class="stage"><canvas class="catch"></canvas><div class="stage-msg"></div></div>
+    <div class="stage${NASTAVENI.GRAFIKA.den03_darky ? ' d3-stage' : ''}"><canvas class="catch"></canvas><div class="stage-msg"></div></div>
     <p class="hint">Táhni prstem nebo myší. Na počítači můžeš použít i šipky.</p>`;
   const stage = body.querySelector('.stage');
   const msg = body.querySelector('.stage-msg');
@@ -658,7 +658,7 @@ function hraSkritci(body, ctx, konec) {
   const gr = NASTAVENI.GRAFIKA.den12_skritci;
   body.innerHTML = `
     <div class="hud"><span>Čas <b class="t">25</b> s</span><span>🧝 <b class="s">0</b></span></div>
-    <div class="stage holes-stage"><div class="holes"></div><div class="stage-msg"></div></div>
+    <div class="stage holes-stage${gr ? ' d12-stage' : ''}"><div class="holes"></div><div class="stage-msg"></div></div>
     <p class="hint">Skřítek +1 · Hvězda +3 · Sněhulák −2</p>`;
   const stage = body.querySelector('.stage');
   const msg = body.querySelector('.stage-msg');
@@ -673,7 +673,7 @@ function hraSkritci(body, ctx, konec) {
   let score = 0, time = 25, running = false, token = 0;
 
   const holes = Array.from({ length: 9 }, (_, i) => {
-    const h = el('div', 'hole');
+    const h = el('div', gr ? 'hole hole-img' : 'hole');
     const m = el('button', 'mole');
     m.setAttribute('aria-label', 'Díra ve sněhu');
     m.onclick = () => hit(i);
@@ -1043,6 +1043,96 @@ function hraPribeh(body, ctx, konec, den) {
 /* =========================================================
    PŘIPRAVUJEME – místo pro hry, které ještě nejsou hotové
    ========================================================= */
+/* =========================================================
+   DEN 17 – PEČEME CUKROVÍ (zapamatuj si pořadí surovin)
+   ========================================================= */
+function hraCukrovi(body, ctx, konec) {
+  const SUROVINY = [
+    { id: 'mouka', nazev: 'Mouka' }, { id: 'maslo', nazev: 'Máslo' }, { id: 'cukr', nazev: 'Cukr' },
+    { id: 'vejce', nazev: 'Vejce' }, { id: 'orechy', nazev: 'Ořechy' }, { id: 'skorice', nazev: 'Skořice' }
+  ];
+  const START = 3, CIL = 8;
+  body.innerHTML = `
+    <div class="hud"><span>Řada <b class="s">${START}</b></span><span>Životy <b class="z">❤❤</b></span></div>
+    <div class="stage ck-stage">
+      <div class="ck-pole"></div>
+      <div class="ck-info"></div>
+      <div class="stage-msg"></div>
+    </div>
+    <p class="hint">Suroviny se rozsvítí v určitém pořadí. Zapamatuj si ho a pak na ně ťukej ve stejném pořadí.</p>`;
+  const pole = body.querySelector('.ck-pole');
+  const info = body.querySelector('.ck-info');
+  const msg = body.querySelector('.stage-msg');
+  const sEl = body.querySelector('.s');
+  const zEl = body.querySelector('.z');
+  const dlazdice = SUROVINY.map((s, i) => {
+    const b = el('button', 'ck-sur', `<img class="ck-stin" src="assets/den17/${s.id}_stin.webp" alt="" draggable="false"><img class="ck-barva" src="assets/den17/${s.id}.webp" alt="" draggable="false">`);
+    b.type = 'button';
+    b.setAttribute('aria-label', s.nazev);
+    b.onclick = () => tuk(i);
+    pole.appendChild(b);
+    return b;
+  });
+
+  let rada = [], krok = 0, hraje = false, zivoty = 2, nejlepsi = 0;
+  const body100 = () => Math.round(clamp((nejlepsi - (START - 1)) / (CIL - START + 1), 0, 1) * 100);
+
+  function rozsvit(i, ms) {
+    const b = dlazdice[i];
+    b.classList.add('on');
+    ctx.timeout(() => b.classList.remove('on'), ms);
+  }
+  function prehraj() {
+    hraje = false;
+    krok = 0;
+    sEl.textContent = rada.length;
+    info.textContent = 'Dívej se…';
+    pole.classList.add('ceka');
+    const zap = Math.max(380, 650 - rada.length * 30), mezera = 220;
+    rada.forEach((idx, k) => ctx.timeout(() => rozsvit(idx, zap), 500 + k * (zap + mezera)));
+    ctx.timeout(() => {
+      hraje = true;
+      pole.classList.remove('ceka');
+      info.textContent = 'Tvoje řada!';
+    }, 500 + rada.length * (zap + mezera));
+  }
+  function konecHry() {
+    hraje = false;
+    pole.classList.add('ceka');
+    msg.innerHTML = `<span class="cd">${nejlepsi >= CIL ? 'Mistr cukrář!' : 'Konec!'}</span>`;
+    ctx.timeout(() => konec(body100()), 1300);
+  }
+  function tuk(i) {
+    if (!hraje) return;
+    rozsvit(i, 260);
+    if (i === rada[krok]) {
+      krok++;
+      if (krok === rada.length) {
+        hraje = false;
+        nejlepsi = rada.length;
+        info.textContent = 'Správně!';
+        floatText(pole, dlazdice[i], '✓', true);
+        if (rada.length >= CIL) { ctx.timeout(konecHry, 600); return; }
+        rada.push(randInt(0, SUROVINY.length - 1));
+        ctx.timeout(prehraj, 900);
+      }
+    } else {
+      hraje = false;
+      zivoty--;
+      zEl.textContent = '❤'.repeat(zivoty) || '–';
+      dlazdice[i].classList.add('spatne');
+      ctx.timeout(() => dlazdice[i].classList.remove('spatne'), 500);
+      shakeEl(pole);
+      if (zivoty <= 0) { ctx.timeout(konecHry, 600); return; }
+      info.textContent = 'Vedle! Ještě jednou…';
+      ctx.timeout(prehraj, 1300);
+    }
+  }
+  rada = Array.from({ length: START }, () => randInt(0, SUROVINY.length - 1));
+  pole.classList.add('ceka');
+  countdown(msg, ctx, prehraj);
+}
+
 function hraPripravujeme(body, ctx, konec, den) {
   const info = DNY[den];
   body.innerHTML = `
@@ -1065,5 +1155,6 @@ window.HRY = {
   rozdily: hraRozdily,
   puzzle: hraPuzzle,
   pribeh: hraPribeh,
+  cukrovi: hraCukrovi,
   pripravujeme: hraPripravujeme
 };
