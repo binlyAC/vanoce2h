@@ -305,7 +305,7 @@ function hraDarky(body, ctx, konec) {
     return TYPY[0];
   };
 
-  const player = { x: W / 2, w: 70, y: H - 40 };
+  const player = { x: W / 2, w: NASTAVENI.GRAFIKA.den03_darky ? 84 : 70, y: H - 40 };
   let target = W / 2;
   const items = [];
   const floats = [];
@@ -327,10 +327,11 @@ function hraDarky(body, ctx, konec) {
 
   function kresli(nazev, emoji, x, y, size) {
     const im = obrazky[nazev];
-    if (im && im.complete && im.naturalWidth && /^(darek\d|cukrovi_hul)$/.test(nazev)) {
+    if (im && im.complete && im.naturalWidth && (/^(darek\d|cukrovi_hul)$/.test(nazev) || NASTAVENI.GRAFIKA.den03_darky)) {
       // pixel art: ostré pixely, výška podle velikosti
       g.imageSmoothingEnabled = false;
-      const h = size * 1.25, w = h * im.naturalWidth / im.naturalHeight;
+      let h = size * 1.25, w = h * im.naturalWidth / im.naturalHeight;
+      if (w > size * 1.7) { w = size * 1.7; h = w * im.naturalHeight / im.naturalWidth; }
       g.drawImage(im, Math.round(x - w / 2), Math.round(y - h / 2), Math.round(w), Math.round(h));
       g.imageSmoothingEnabled = true;
       return;
@@ -383,13 +384,15 @@ function hraDarky(body, ctx, konec) {
     g.clearRect(0, 0, W, H);
     g.fillStyle = 'rgba(255,255,255,.7)';
     for (const f of flakes) { g.beginPath(); g.arc(f.x, f.y, f.r, 0, Math.PI * 2); g.fill(); }
-    g.fillStyle = 'rgba(255,255,255,.92)';
-    g.beginPath();
-    g.moveTo(0, H - 14);
-    g.quadraticCurveTo(W / 2, H - 32, W, H - 14);
-    g.lineTo(W, H);
-    g.lineTo(0, H);
-    g.fill();
+    if (!NASTAVENI.GRAFIKA.den03_darky) {
+      g.fillStyle = 'rgba(255,255,255,.92)';
+      g.beginPath();
+      g.moveTo(0, H - 14);
+      g.quadraticCurveTo(W / 2, H - 32, W, H - 14);
+      g.lineTo(W, H);
+      g.lineTo(0, H);
+      g.fill();
+    }
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     for (const it of items) { g.save(); g.translate(it.x, it.y); g.rotate(it.rot); kresli(it.n, it.t.e, 0, 0, 32); g.restore(); }
