@@ -39,7 +39,17 @@ function shakeEl(e) {
 }
 
 /* ----- obrázky od grafiků (s náhradou za emoji) ----- */
+const OBR_PAMET = new Map();   // zaklad -> Promise(cesta | null)
+const OBR_HOTOVE = new Map();  // zaklad -> cesta (už načtený obrázek)
 function zkusObrazek(zaklad) {
+  if (!OBR_PAMET.has(zaklad)) {
+    const p = zkusObrazekNacti(zaklad);
+    p.then((src) => { if (src) OBR_HOTOVE.set(zaklad, src); });
+    OBR_PAMET.set(zaklad, p);
+  }
+  return OBR_PAMET.get(zaklad);
+}
+function zkusObrazekNacti(zaklad) {
   // zkusí "zaklad.webp" a pak "zaklad.png", vrátí cestu, která existuje, nebo null
   const cesty = /\.(png|webp|jpg)$/.test(zaklad) ? [zaklad] : [zaklad + '.webp', zaklad + '.png'];
   return new Promise((ok) => {
@@ -69,6 +79,7 @@ const PIX_DNY = ['darek1', 'cukrovi_hul', 'darek2', 'ponozka', 'darek3'];
 const pixDne = (den) => PIX_DNY[den % PIX_DNY.length];
 
 function sprite(zaklad, emoji, zapnuto) {
+  if (zapnuto && OBR_HOTOVE.has(zaklad)) return `<span class="sprite"><img src="${OBR_HOTOVE.get(zaklad)}" alt="" draggable="false"></span>`;
   return `<span class="sprite" ${zapnuto ? `data-src="${zaklad}"` : ''}>${emoji}</span>`;
 }
 function oziv(container) {
@@ -76,6 +87,11 @@ function oziv(container) {
     const src = await zkusObrazek(s.dataset.src);
     if (src) s.innerHTML = `<img src="${src}" alt="" draggable="false">`;
   });
+}
+
+// spustí fn, až se načte grafika (nejdéle po 4 s), a jen pokud je hra pořád otevřená
+function poNacteni(slib, ctx, fn) {
+  Promise.race([slib, new Promise((ok) => setTimeout(ok, 4000))]).then(() => { if (ctx.alive) fn(); });
 }
 
 /* ----- ovládání časovačů ----- */
@@ -293,11 +309,16 @@ function hraDarky(body, ctx, konec) {
   // dárky a bonbony z pixelové grafiky (padající dárky) – než přijde vlastní grafika ke dni 3
   const varianty = { darek: ['darek1', 'darek2', 'darek3'], bonbon: ['cukrovi_hul'] };
   Object.values(varianty).flat().forEach((n) => { const im = new Image(); im.src = PIX[n]; obrazky[n] = im; });
+  let nacteno = Promise.resolve();
   if (NASTAVENI.GRAFIKA.den03_darky) {
-    ['sane', ...TYPY.map((t) => t.img)].forEach(async (n) => {
-      const src = await zkusObrazek('assets/den03/' + n);
-      if (src) { const im = new Image(); im.src = src; obrazky[n] = im; }
-    });
+    nacteno = Promise.all(['sane', ...TYPY.map((t) => t.img)].map(async (n) => {
+      const src = await zkusObrazek('assets/den03/' + n + '.png');
+      if (!src) return;
+      const im = new Image();
+      im.src = src;
+      try { await im.decode(); } catch (e) { /* nevadí */ }
+      obrazky[n] = im;
+    }));
   }
   const pick = () => {
     let r = Math.random() * TYPY.reduce((s, t) => s + t.w, 0);
@@ -403,7 +424,7 @@ function hraDarky(body, ctx, konec) {
   }
 
   ctx.loop((dt) => { update(dt); draw(); });
-  countdown(msg, ctx, () => {
+  poNacteni(nacteno, ctx, () => countdown(msg, ctx, () => {
     running = true;
     const tid = ctx.interval(() => {
       time--;
@@ -415,7 +436,7 @@ function hraDarky(body, ctx, konec) {
         ctx.timeout(() => konec(score * 4), 1000);
       }
     }, 1000);
-  });
+  }));
 }
 
 
@@ -669,10 +690,11 @@ function hraSkritci(body, ctx, konec) {
   const sEl = body.querySelector('.s');
   const holesEl = body.querySelector('.holes');
   const TYPY = {
-    skritek: { html: sprite('assets/den12/skritek', '🧝', gr), p: 1 },
-    hvezda: { html: sprite('assets/den12/hvezda', '⭐', gr), p: 3 },
-    snehulak: { html: sprite('assets/den12/snehulak', '⛄', gr), p: -2 }
+    skritek: { src: 'assets/den12/skritek.png', e: '🧝', p: 1 },
+    hvezda: { src: 'assets/den12/hvezda.png', e: '⭐', p: 3 },
+    snehulak: { src: 'assets/den12/snehulak.png', e: '⛄', p: -2 }
   };
+  const nacteno = gr ? Promise.all(Object.values(TYPY).map((t) => zkusObrazek(t.src)).concat(zkusObrazek('assets/den12/dira.png'))) : Promise.resolve();
   let score = 0, time = 25, running = false, token = 0;
 
   const holes = Array.from({ length: 9 }, (_, i) => {
@@ -705,7 +727,7 @@ function hraSkritci(body, ctx, konec) {
     const o = free[randInt(0, free.length - 1)];
     const r = Math.random();
     o.type = r < 0.1 ? TYPY.hvezda : r < 0.32 ? TYPY.snehulak : TYPY.skritek;
-    o.m.innerHTML = o.type.html;
+    o.m.innerHTML = sprite(o.type.src, o.type.e, gr);
     oziv(o.m);
     o.up = true;
     o.token = ++token;
@@ -724,7 +746,7 @@ function hraSkritci(body, ctx, konec) {
     ctx.timeout(scheduler, Math.max(420, 800 - (25 - time) * 14));
   }
 
-  countdown(msg, ctx, () => {
+  poNacteni(nacteno, ctx, () => countdown(msg, ctx, () => {
     running = true;
     scheduler();
     const tid = ctx.interval(() => {
@@ -738,7 +760,7 @@ function hraSkritci(body, ctx, konec) {
         ctx.timeout(() => konec(score * 5), 1000);
       }
     }, 1000);
-  });
+  }));
 }
 
 
@@ -1133,7 +1155,8 @@ function hraCukrovi(body, ctx, konec) {
   }
   rada = Array.from({ length: START }, () => randInt(0, SUROVINY.length - 1));
   pole.classList.add('ceka');
-  countdown(msg, ctx, prehraj);
+  const nacteno = Promise.all(SUROVINY.flatMap((x) => [zkusObrazek(`assets/den17/${x.id}.webp`), zkusObrazek(`assets/den17/${x.id}_stin.webp`)]));
+  poNacteni(nacteno, ctx, () => countdown(msg, ctx, prehraj));
 }
 
 function hraPripravujeme(body, ctx, konec, den) {
