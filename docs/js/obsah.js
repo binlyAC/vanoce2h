@@ -16,13 +16,33 @@
 window.DNY = {
   1:  { typ: 'hra', hra: 'pexeso', nazev: 'Vánoční pexeso', ikona: '🃏' },
 
-  2:  { typ: 'kviz', nazev: 'Advent a adventní věnec', ikona: '🕯️' },
+  2:  { typ: 'kviz', nazev: 'Advent a adventní věnec', ikona: '🕯️', otazky: [
+    ['Kolik svíček bývá na tradičním adventním věnci?', '4', '3', '5', '7'],
+    ['Co znamená slovo advent (z latinského adventus)?', 'Příchod', 'Čekání', 'Světlo', 'Půst'],
+    ['Kdy začíná advent?', 'Čtvrtou neděli před Štědrým dnem', '1. prosince', 'Na svatého Mikuláše', 'Na svatého Martina'],
+    ['Jak se lidově říká čtvrté, poslední adventní neděli?', 'Zlatá', 'Stříbrná', 'Bronzová', 'Železná'],
+    ['Kterou adventní neděli se lidově říká bronzová?', 'Druhou', 'První', 'Třetí', 'Čtvrtou'],
+    ['Jakou barvu má v katolické tradici svíčka, která se zapaluje třetí adventní neděli?', 'Růžovou', 'Zlatou', 'Bílou', 'Zelenou'],
+    ['V které zemi vznikl první adventní věnec?', 'V Německu', 'V Itálii', 'Ve Francii', 'V Rakousku'],
+    ['Jak se jmenují ranní adventní mše, které se konají ještě za tmy?', 'Roráty', 'Půlnoční', 'Koledy', 'Litanie'],
+    ['Čím býval advent dříve kromě čekání na Vánoce?', 'Obdobím půstu', 'Obdobím plesů', 'Obdobím sklizně', 'Obdobím her a karnevalů']
+  ] },
 
   3:  { typ: 'hra', hra: 'darky', nazev: 'Chytej dárky', ikona: '🎁' },
 
-  4:  { typ: 'kviz', nazev: 'Svatá Barbora a Mikuláš', ikona: '🌸' },
+  4:  { typ: 'kviz', nazev: 'Svatá Barbora a Mikuláš', ikona: '🌸', otazky: [
+    ['Kdy má svátek svatá Barbora?', '4. prosince', '6. prosince', '13. prosince', '1. prosince'],
+    ['Co se podle tradice řeže na svatou Barboru?', 'Třešňové větvičky', 'Jmelí', 'Smrkové větve', 'Vrbové proutky'],
+    ['Co podle pověry znamená, když barborka do Štědrého dne rozkvete?', 'Svobodná dívka se do roka vdá', 'Budou bílé Vánoce', 'Rodina zbohatne', 'Přijde tuhá zima'],
+    ['Čí patronkou je svatá Barbora?', 'Horníků', 'Rybářů', 'Kuchařů', 'Lékařů'],
+    ['Kdy večer chodí Mikuláš s čertem a andělem po domech?', '5. prosince', '4. prosince', '13. prosince', '23. prosince'],
+    ['Kým byl skutečný svatý Mikuláš?', 'Biskupem v maloasijské Myře', 'Římským císařem', 'Českým knížetem', 'Mnichem z Prahy'],
+    ['Co tradičně dostanou od Mikuláše zlobivé děti?', 'Uhlí a brambory', 'Sušené švestky', 'Hrách a čočku', 'Prázdný pytel'],
+    ['Čím čert při mikulášské obchůzce chřestí?', 'Řetězem', 'Zvonečkem', 'Klíči', 'Hrncem'],
+    ['Ze kterého světce vznikla postava Santa Clause?', 'Ze svatého Mikuláše', 'Ze svatého Václava', 'Ze svatého Štěpána', 'Ze svatého Martina']
+  ] },
 
-  5:  { typ: 'pripravujeme', nazev: 'Mikulášova cesta', ikona: '🧭', popis: 'Bludiště: provedeš Mikuláše zasněženou vesnicí k domku, posbíráš jablka a ořechy a vyhneš se čertovi.' },
+  5:  { typ: 'hra', hra: 'mikulas', nazev: 'Mikulášova cesta', ikona: '🛷' },
 
   6:  { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 1. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '1. díl',
@@ -145,7 +165,7 @@ window.DNY = {
     ['Který pták si v mrazu vyhrabává ve sněhu noru, aby se v ní ohřál?', 'Tetřev hlušec', 'Kos černý', 'Strakapoud velký', 'Sýkora modřinka']
   ] },
 
-  19: { typ: 'pripravujeme', nazev: 'Hledání v pokoji', ikona: '🛋️', popis: 'Najdi v obýváku se stromečkem 8 schovaných předmětů.' },
+  19: { typ: 'hra', hra: 'koulovacka', nazev: 'Sněhová střelnice pro mistry', ikona: '🎯', tezsi: true },
 
   20: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 3. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '3. díl',
@@ -180,7 +200,7 @@ window.DNY = {
         ['Proč zjistit, jakou verzi PS5 má obdarovaný, než mu koupíš hru na disku?', 'Digital Edition bez mechaniky disky nepřehraje', 'Starší PS5 hrají jen stažené hry', 'Disky fungují jen bez internetu', 'Každá verze má jiný tvar krabičky']
       ] },
 
-  22: { typ: 'pripravujeme', nazev: 'Sáňkování', ikona: '🛷', popis: 'Jedeš na saních z kopce, ťuknutím skáčeš přes překážky a sbíráš hvězdy.' },
+  22: { typ: 'hra', hra: 'sankovani', nazev: 'Sáňkování', ikona: '🛷' },
 
   23: { typ: 'kviz', nazev: 'Velký finálový kvíz', ikona: '🏆', otazky: [
     ['Které postavičky jezdí na snowboardu na zasněžené trati Mount Wario v Mario Kart 8 Deluxe?', 'Shy Guy', 'Luigi', 'Toad', 'Yoshi', 'Bowser'],

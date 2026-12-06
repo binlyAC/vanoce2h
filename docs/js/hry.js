@@ -453,7 +453,8 @@ const DAREK_ROZMERY = [[76,84],[68,84],[64,84],[75,84],[80,84],[74,84],[67,84],[
 const DARKY_8 = DAREK_ROZMERY.map(([w, h], i) => ({ w, h, src: `assets/den08/darek_${String(i + 1).padStart(2, '0')}.png`, colors: null }));
 const KOULOVACKA_MAX = 300; // tolik bodů ve hře = plných 100 bodů v kalendáři
 
-function hraKoulovacka(body, ctx, konec) {
+function hraKoulovacka(body, ctx, konec, den) {
+  const TEZKA = !!(DNY[den] && DNY[den].tezsi);
   const SNOW = '<svg class="sb-ico" viewBox="0 0 9 9"><path d="M4 0h1v9H4zM0 4h9v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM5 5h1v1H5zM6 6h1v1H6zM7 7h1v1H7zM7 1h1v1H7zM6 2h1v1H6zM5 3h1v1H5zM3 5h1v1H3zM2 6h1v1H2zM1 7h1v1H1z"/></svg>';
   body.innerHTML = `
     <div class="sb">
@@ -469,7 +470,7 @@ function hraKoulovacka(body, ctx, konec) {
           <div class="sb-msg"></div>
         </div>
       </div>
-      <p class="hint">Ťukej na dárky. Zásah +10, prázdná rána −5.</p>
+      <p class="hint">${TEZKA ? 'Dárky rychle mizí a jsou menší! Zásah +10, prázdná rána −5.' : 'Ťukej na dárky. Zásah +10, prázdná rána −5.'}</p>
     </div>`;
   const $ = (c) => body.querySelector(c);
   const cabinet = $('.sb-cabinet'), game = $('.sb-game'), msg = $('.sb-msg'), timeCell = $('.sb-time-cell');
@@ -607,14 +608,22 @@ function hraKoulovacka(body, ctx, konec) {
     return { x: 45 + Math.random() * (w - 90), y: 55 + Math.random() * (h - 150) };
   }
   function spawnGift() {
-    if (!playing || gifts.length >= 9) return;
+    if (!playing || gifts.length >= (TEZKA ? 5 : 9)) return;
     const d = DARKY_8[Math.floor(Math.random() * DARKY_8.length)];
     const g = document.createElement('img');
     g.className = 'sb-gift'; g.src = d.src; g.draggable = false; g._d = d;
-    const m = game.clientWidth <= 420 ? .8 : .95;
+    const m = (game.clientWidth <= 420 ? .8 : .95) * (TEZKA ? .72 : 1);
     g.style.width = d.w * m + 'px'; g.style.height = d.h * m + 'px';
     const p = randomPosition(); g.style.left = p.x + 'px'; g.style.top = p.y + 'px';
     game.appendChild(g); gifts.push(g);
+    if (TEZKA) {
+      // v těžké verzi dárek po chvíli zmizí a objeví se jinde
+      ctx.timeout(() => {
+        if (!g.isConnected || !playing) return;
+        g.remove(); gifts = gifts.filter((x) => x !== g);
+        spawnGift();
+      }, rand(1100, 1800));
+    }
   }
   function pop(x, y, good) {
     const e = el('div', 'sb-pop ' + (good ? 'sb-good' : 'sb-bad'), good ? '+10' : '-5');
@@ -662,7 +671,7 @@ function hraKoulovacka(body, ctx, konec) {
     updateStats();
     msg.classList.remove('sb-hidden');
     msg.innerHTML = `<h4>${SNOW}Konec hry!${SNOW}</h4><p>Výsledek: <b>${score}</b> · Zásahy: <b>${hits}</b></p>`;
-    ctx.timeout(() => konec(Math.round(score / KOULOVACKA_MAX * 100)), 1600);
+    ctx.timeout(() => konec(Math.round(score / (KOULOVACKA_MAX * (TEZKA ? 0.75 : 1)) * 100)), 1600);
   }
 
   resize();
@@ -670,13 +679,13 @@ function hraKoulovacka(body, ctx, konec) {
   countdown(msg, ctx, () => {
     msg.classList.add('sb-hidden');
     playing = true;
-    for (let i = 0; i < 5; i++) spawnGift();
+    for (let i = 0; i < (TEZKA ? 3 : 5); i++) spawnGift();
     const tid = ctx.interval(() => {
       if (!playing) return;
       time--; updateStats();
       if (time <= 0) { ctx.stopInterval(tid); finishGame(); }
     }, 1000);
-    ctx.interval(() => { if (gifts.length < 7) spawnGift(); }, 1100);
+    ctx.interval(() => { if (gifts.length < (TEZKA ? 4 : 7)) spawnGift(); }, TEZKA ? 800 : 1100);
   }, 'sb-cd');
 }
 
@@ -1075,6 +1084,209 @@ function hraPribeh(body, ctx, konec, den) {
    PŘIPRAVUJEME – místo pro hry, které ještě nejsou hotové
    ========================================================= */
 /* =========================================================
+   DEN 5 A 22 – JÍZDA NA SANÍCH
+   rezim 'let'  (den 5):  sáně letí nocí, táhni nahoru/dolů, sbírej nadílku, vyhni se uhlí
+   rezim 'skok' (den 22): sáně jedou po sněhu, ťukni = skok přes sněhuláky, sbírej hvězdy a dárky
+   ========================================================= */
+function hraSane(body, ctx, konec, rezim) {
+  const LET = rezim === 'let';
+  const CAS = LET ? 30 : 35;
+  body.innerHTML = `
+    <div class="hud"><span>Čas <b class="t">${CAS}</b> s</span>${LET ? '' : '<span>Životy <b class="z">❤❤❤</b></span>'}<span>${pix('darek2')} <b class="s">0</b></span></div>
+    <div class="stage ${LET ? 'd3-stage d5-stage' : 'd12-stage'}"><canvas class="sane-cv"></canvas><div class="stage-msg"></div></div>
+    <p class="hint">${LET ? 'Táhni prstem nahoru a dolů (nebo šipky). Sbírej nadílku, uhlí ber −2.' : 'Ťukni (nebo mezerník) a sáně skočí. Přeskakuj sněhuláky, sbírej dárky a hvězdy.'}</p>`;
+  const stage = body.querySelector('.stage');
+  const msg = body.querySelector('.stage-msg');
+  const tEl = body.querySelector('.t');
+  const sEl = body.querySelector('.s');
+  const zEl = body.querySelector('.z');
+  const cv = body.querySelector('canvas');
+  const g = cv.getContext('2d');
+  const W = stage.clientWidth;
+  const H = Math.round(Math.min(400, W * 0.95));
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; cv.style.width = '100%';
+  cv.style.touchAction = 'none';
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // obrázky: vlastní grafika ze dne 3 a 12 + pixelové dárky
+  const CESTY = {
+    sane: 'assets/den03/sane.png', darek: 'assets/den03/darek.png', bonbon: 'assets/den03/bonbon.png',
+    pernicek: 'assets/den03/pernicek.png', hvezda3: 'assets/den03/hvezda.png', uhli: 'assets/den03/uhli.png',
+    snehulak: 'assets/den12/snehulak.png', hvezda12: 'assets/den12/hvezda.png'
+  };
+  const obr = {};
+  ['darek1', 'darek2', 'darek3', 'cukrovi_hul'].forEach((n) => { const im = new Image(); im.src = PIX[n]; obr[n] = im; });
+  const nacteno = Promise.all(Object.entries(CESTY).map(async ([n, c]) => {
+    const src = await zkusObrazek(c);
+    if (!src) return;
+    const im = new Image(); im.src = src;
+    try { await im.decode(); } catch (e) { /* nevadí */ }
+    obr[n] = im;
+  }));
+  function kresli(n, emoji, x, y, h) {
+    const im = obr[n];
+    if (im && im.complete && im.naturalWidth) {
+      let w = h * im.naturalWidth / im.naturalHeight;
+      g.imageSmoothingEnabled = false;
+      g.drawImage(im, Math.round(x - w / 2), Math.round(y - h / 2), Math.round(w), Math.round(h));
+      g.imageSmoothingEnabled = true;
+      return w;
+    }
+    g.font = Math.round(h * 0.9) + 'px serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(emoji, x, y);
+    return h;
+  }
+
+  const ZEM = H - 34;                 // úroveň sněhu (skok)
+  const hrac = { x: W * 0.22, y: LET ? H / 2 : ZEM - 16, vy: 0, cil: H / 2, naZemi: true, nezr: 0 };
+  const veci = [], floats = [];
+  const vlocky = Array.from({ length: 36 }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(0.8, 2.2), v: rand(0.4, 1) }));
+  const hrbolky = Array.from({ length: 14 }, (_, i) => ({ x: i * (W / 12), r: rand(10, 26) }));
+  let score = 0, cas = CAS, bezi = false, spawnT = 0.6, rychlost = LET ? 170 : 210, zivoty = 3, konecHry = false;
+  const klavesy = {};
+
+  const DOBRE_LET = [
+    { n: 'darek', e: '🎁', p: 1, w: 5, var: ['darek', 'darek1', 'darek2', 'darek3'] },
+    { n: 'bonbon', e: '🍬', p: 1, w: 3, var: ['bonbon', 'cukrovi_hul'] },
+    { n: 'pernicek', e: '🍪', p: 1, w: 3 },
+    { n: 'hvezda3', e: '⭐', p: 3, w: 1 },
+    { n: 'uhli', e: '🪨', p: -2, w: 4 }
+  ];
+  const vyber = (seznam) => {
+    let r = Math.random() * seznam.reduce((s, t) => s + t.w, 0);
+    for (const t of seznam) { if ((r -= t.w) < 0) return t; }
+    return seznam[0];
+  };
+
+  function spawn() {
+    if (LET) {
+      const t = vyber(DOBRE_LET);
+      const n = t.var ? t.var[randInt(0, t.var.length - 1)] : t.n;
+      veci.push({ t, n, x: W + 30, y: rand(34, H - 34), h: t.p < 0 ? 30 : 34, bob: rand(0, 6) });
+    } else {
+      const r = Math.random();
+      if (r < 0.62) {
+        veci.push({ t: { p: 'X', e: '⛄' }, n: 'snehulak', x: W + 30, y: ZEM - 22, h: 50, prekazka: true });
+        if (Math.random() < 0.55) veci.push({ t: { p: 3, e: '⭐' }, n: 'hvezda12', x: W + 30, y: ZEM - 118, h: 30 });
+      } else {
+        const k = ['darek1', 'darek2', 'darek3'][randInt(0, 2)];
+        veci.push({ t: { p: 1, e: '🎁' }, n: k, x: W + 30, y: ZEM - (Math.random() < 0.5 ? 18 : 70), h: 30 });
+        if (Math.random() < 0.5) veci.push({ t: { p: 1, e: '🎁' }, n: k, x: W + 70, y: ZEM - 18, h: 30 });
+      }
+    }
+  }
+
+  // ovládání
+  const nastavY = (clientY) => {
+    const r = cv.getBoundingClientRect();
+    hrac.cil = clamp((clientY - r.top) * (H / r.height), 26, H - 26);
+  };
+  const skok = () => { if (bezi && hrac.naZemi) { hrac.vy = -560; hrac.naZemi = false; } };
+  cv.addEventListener('pointerdown', (e) => {
+    if (LET) { nastavY(e.clientY); try { cv.setPointerCapture(e.pointerId); } catch (err) { /* nic */ } } else skok();
+  });
+  cv.addEventListener('pointermove', (e) => { if (LET && (e.pointerType === 'mouse' || e.buttons)) nastavY(e.clientY); });
+  const kd = (e) => {
+    if (['ArrowUp', 'ArrowDown', ' '].includes(e.key)) e.preventDefault();
+    klavesy[e.key] = true;
+    if (!LET && (e.key === ' ' || e.key === 'ArrowUp')) skok();
+  };
+  const ku = (e) => { klavesy[e.key] = false; };
+  window.addEventListener('keydown', kd);
+  window.addEventListener('keyup', ku);
+  ctx.onDispose(() => { window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); });
+
+  function plovak(x, y, text, dobre) { floats.push({ x, y, text, c: dobre ? '#ffd23f' : '#ff6b6b', life: 0.8 }); }
+
+  function update(dt) {
+    for (const f of vlocky) { f.x -= rychlost * f.v * 0.25 * dt; f.y += 18 * f.v * dt; if (f.x < -4) f.x = W + 4; if (f.y > H) f.y = -4; }
+    for (let i = floats.length - 1; i >= 0; i--) { floats[i].y -= 40 * dt; if ((floats[i].life -= dt) <= 0) floats.splice(i, 1); }
+    if (!bezi) return;
+    rychlost += (LET ? 3 : 4) * dt;
+    if (LET) {
+      if (klavesy.ArrowUp) hrac.cil = Math.max(26, hrac.cil - 300 * dt);
+      if (klavesy.ArrowDown) hrac.cil = Math.min(H - 26, hrac.cil + 300 * dt);
+      hrac.y += (hrac.cil - hrac.y) * Math.min(1, dt * 9);
+    } else {
+      hrac.vy += 1500 * dt; hrac.y += hrac.vy * dt;
+      if (hrac.y >= ZEM - 16) { hrac.y = ZEM - 16; hrac.vy = 0; hrac.naZemi = true; }
+      for (const b of hrbolky) { b.x -= rychlost * dt; if (b.x < -40) b.x += W + 80; }
+    }
+    hrac.nezr = Math.max(0, hrac.nezr - dt);
+    spawnT -= dt;
+    if (spawnT <= 0) { spawn(); spawnT = LET ? rand(0.42, 0.7) : rand(1.0, 1.6) * 210 / rychlost * 1.15; }
+    for (let i = veci.length - 1; i >= 0; i--) {
+      const v = veci[i];
+      v.x -= rychlost * dt;
+      if (LET) v.y += Math.sin(performance.now() / 300 + v.bob) * 12 * dt;
+      if (v.x < -50) { veci.splice(i, 1); continue; }
+      const dx = Math.abs(v.x - hrac.x), dy = Math.abs(v.y - hrac.y);
+      if (v.prekazka) {
+        if (dx < 26 && dy < 26 && hrac.nezr <= 0) {
+          zivoty--; hrac.nezr = 1.2;
+          zEl.textContent = '❤'.repeat(Math.max(0, zivoty)) || '–';
+          plovak(hrac.x, hrac.y - 30, 'Au!', false);
+          shakeEl(stage);
+          if (zivoty <= 0) { konecHry = true; dokonci(); return; }
+        }
+      } else if (dx < 34 && dy < 28) {
+        veci.splice(i, 1);
+        score = Math.max(0, score + v.t.p);
+        sEl.textContent = score;
+        plovak(v.x, v.y, (v.t.p > 0 ? '+' : '') + v.t.p, v.t.p > 0);
+        if (v.t.p < 0) shakeEl(stage);
+      }
+    }
+  }
+
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,.75)';
+    for (const f of vlocky) { g.beginPath(); g.arc(f.x, f.y, f.r, 0, Math.PI * 2); g.fill(); }
+    if (!LET) {
+      g.fillStyle = '#f4f9ff';
+      g.fillRect(0, ZEM, W, H - ZEM);
+      g.fillStyle = '#dbe9f6';
+      for (const b of hrbolky) { g.beginPath(); g.ellipse(b.x, ZEM + 2, b.r, 5, 0, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = '#b9d2ea'; g.fillRect(0, ZEM, W, 2);
+    }
+    for (const v of veci) kresli(v.n, v.t.e, v.x, v.y, v.h);
+    if (!(hrac.nezr > 0 && Math.floor(hrac.nezr * 10) % 2)) {
+      g.save();
+      g.translate(hrac.x, hrac.y);
+      g.rotate(LET ? clamp((hrac.cil - hrac.y) / 300, -0.25, 0.25) : (hrac.naZemi ? 0.06 : clamp(hrac.vy / 1800, -0.3, 0.3)));
+      kresli('sane', '🛷', 0, 0, 40);
+      g.restore();
+    }
+    g.font = '900 20px Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const f of floats) { g.globalAlpha = Math.max(0, f.life / 0.8); g.fillStyle = f.c; g.fillText(f.text, f.x, f.y); }
+    g.globalAlpha = 1;
+  }
+
+  function dokonci() {
+    if (!bezi) return;
+    bezi = false;
+    msg.innerHTML = `<span class="cd">${konecHry ? 'Bum!' : 'Konec!'}</span>`;
+    const body100 = LET ? score * 3 : score * 2.5;
+    ctx.timeout(() => konec(clamp(Math.round(body100), 0, 100)), 1100);
+  }
+
+  ctx.loop((dt) => { update(dt); draw(); });
+  poNacteni(nacteno, ctx, () => countdown(msg, ctx, () => {
+    bezi = true;
+    const tid = ctx.interval(() => {
+      if (!bezi) { ctx.stopInterval(tid); return; }
+      cas--; tEl.textContent = cas;
+      if (cas <= 0) { ctx.stopInterval(tid); dokonci(); }
+    }, 1000);
+  }));
+}
+function hraMikulas(body, ctx, konec) { hraSane(body, ctx, konec, 'let'); }
+function hraSankovani(body, ctx, konec) { hraSane(body, ctx, konec, 'skok'); }
+
+
+/* =========================================================
    DEN 17 – PEČEME CUKROVÍ (zapamatuj si pořadí surovin)
    ========================================================= */
 function hraCukrovi(body, ctx, konec) {
@@ -1188,5 +1400,7 @@ window.HRY = {
   puzzle: hraPuzzle,
   pribeh: hraPribeh,
   cukrovi: hraCukrovi,
+  mikulas: hraMikulas,
+  sankovani: hraSankovani,
   pripravujeme: hraPripravujeme
 };

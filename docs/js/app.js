@@ -135,6 +135,8 @@ const POPISY = {
   pexeso: 'Najdi všechny dvojice karet. Čím méně tahů, tím víc bodů.',
   darky: 'Pohybuj saněmi a chytej padající dárky. Pozor na uhlí! Máš 25 sekund.',
   koulovacka: 'Ťukej na dárky a trefuj je sněhovými koulemi. Zásah +10, prázdná rána −5. Máš 30 sekund.',
+  mikulas: 'Pomoz Mikulášovi rozvézt nadílku. Veď sáně nočním nebem, sbírej dárky a sladkosti a vyhýbej se uhlí. Máš 30 sekund.',
+  sankovani: 'Jedeš na saních po zasněžené pláni. Ťuknutím skáčeš přes sněhuláky a sbíráš dárky a hvězdy. Máš 3 životy a 35 sekund.',
   skritci: 'Ťukej na skřítky, kteří vykukují ze sněhu. Sněhuláky nech být! Máš 25 sekund.',
   rozdily: 'Najdi 7 rozdílů mezi dvěma obrázky. Máš 90 sekund, každý nalezený rozdíl je za body.',
   puzzle: 'Obrázek je rozstříhaný na 16 dílků. Ťukáním na dva dílky je prohazuj a poskládej obrázek. Čím rychleji, tím víc bodů. Máš 2 minuty.',
@@ -157,7 +159,7 @@ function ukazUvod() {
   const klic = info.typ === 'hra' ? info.hra : info.typ;
   const popis = info.typ === 'pripravujeme'
     ? (info.nevymysleno ? 'Překvapení se teprve chystá.' : info.popis || '')
-    : POPISY[klic];
+    : (info.tezsi && klic === 'koulovacka' ? 'Těžší verze střelnice: dárky jsou menší a po chvíli zmizí. Zásah +10, prázdná rána −5. Máš 30 sekund.' : POPISY[klic]);
   const rec = vysledky[den];
   const muzeHrat = !rec || NASTAVENI.HRAT_ZNOVU;
   current.faze = 'uvod';
