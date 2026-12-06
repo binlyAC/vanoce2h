@@ -363,8 +363,8 @@ function prihlasenUI() {
   const ma = !!uzivatel;
   $('userBox').classList.toggle('hidden', !ma);
   $('greeting').textContent = ma
-    ? `Ahoj, ${uzivatel.jmeno}! Každý den na tebe za okénkem čeká kvíz nebo malá hra. Sbírej body a hraj o ceny.`
-    : 'Každý den na tebe za okénkem čeká kvíz nebo malá hra. Nejlepší hráči dostanou na konci adventu ceny.';
+    ? `Ahoj, ${uzivatel.jmeno}! Každý den jedno okénko s kvízem nebo hrou.`
+    : 'Každý den jedno okénko s kvízem nebo hrou. Nejlepší hráči vyhrají ceny.';
   obnovOkenka();
   aktualizujSkore(true);
 }
