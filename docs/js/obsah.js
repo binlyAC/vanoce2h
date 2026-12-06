@@ -42,7 +42,7 @@ window.DNY = {
     ['Ze kterého světce vznikla postava Santa Clause?', 'Ze svatého Mikuláše', 'Ze svatého Václava', 'Ze svatého Štěpána', 'Ze svatého Martina']
   ] },
 
-  5:  { typ: 'hra', hra: 'mikulas', nazev: 'Mikulášův noční let', ikona: '🛷' },
+  5:  { typ: 'hra', hra: 'mikulas', nazev: 'Noční let', ikona: '🛷' },
 
   6:  { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 1. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '1. díl',
