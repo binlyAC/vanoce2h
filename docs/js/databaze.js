@@ -133,6 +133,7 @@ function supabaseDB() {
 
   function prelozChybu(error) {
     const m = (error && error.message || '').toLowerCase();
+    if ((error && error.status === 429) || m.includes('rate limit')) return new ChybaDB('limit', 'Teď se přihlašuje hodně lidí najednou. Počkej prosím minutu a zkus to znovu.');
     if (m.includes('already registered')) return new ChybaDB('email_existuje', 'Tenhle e-mail už je zaregistrovaný. Zkus se přihlásit.');
     if (m.includes('invalid login')) return new ChybaDB('spatne_udaje', 'Špatný e-mail nebo heslo.');
     if (m.includes('email not confirmed')) return new ChybaDB('nepotvrzeno', 'Nejdřív potvrď e-mail přes odkaz, který ti přišel.');
