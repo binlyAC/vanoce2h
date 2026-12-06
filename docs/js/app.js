@@ -802,6 +802,8 @@ function confetti() {
 
   // web ještě není spuštěný a návštěvník nemá kód testera → jen zamčený kalendář a pole na kód
   // vanoce2h.fun/#admin → pole na kód pro admin / testovací vstup
+  // (#admin dopsané k už otevřené stránce ji jinak znovu nenačte)
+  window.addEventListener('hashchange', () => { if (location.hash === '#admin' && !NASTAVENI.TESTER) location.reload(); });
   if (!NASTAVENI.TESTER && (NASTAVENI.PRED_SPUSTENIM || location.hash === '#admin')) {
     postavKalendar();
     ukazZamek(NASTAVENI.PRED_SPUSTENIM ? null : 'admin');

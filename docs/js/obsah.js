@@ -115,7 +115,7 @@ window.DNY = {
       ['s', 'Proč mají ve váze suché klacky? To jim nikdo nekoupil kytky?'],
       ['j', 'To jsou třešňové větvičky. Řežou se 4. prosince, na svatou Barboru. Když do Vánoc rozkvetou, dívka se do roka vdá.'],
       ['s', 'A kdy se tady vlastně rozbalují dárky? U nás až 25. ráno a děti kvůli tomu nemůžou celou noc spát.'],
-      ['j', 'Tady už 24. večer po večeři. Jakmile zazvoní zvoneček.']
+      ['j', 'Tady už 24. večer po večeři, jakmile zazvoní zvoneček.']
     ],
     otazky: [
       ['Kdy se u nás rozbalují vánoční dárky?', ['Na Štědrý večer po večeři', 1], ['25. prosince ráno', 0.5], ['6. prosince ráno', 0], ['Na Silvestra o půlnoci', 0]],
@@ -217,7 +217,7 @@ window.DNY = {
       ['j', 'Tolik domů za jeden večer… To nestihnu.'],
       ['s', 'Na to máš mě. Mám osm sobů, rychlé sáně a za celý den jsem skoro nic nejedl, takže jsem lehčí.'],
       ['v', 'Sáně se rozletěly nad zasněženou krajinou. Ježíšek nosil dárky pod stromečky a Santa hlídal, aby nikde nezazvonil zvoneček dřív.'],
-      ['v', 'V posledním domě pouštěly děti v umyvadle lodičky z ořechových skořápek se svíčkou.'],
+      ['v', 'V posledním domě pouštěly děti v umyvadle lodičky z ořechových skořápek se svíčkami.'],
       ['s', 'Co to dělají? Závody?'],
       ['j', 'Věští budoucnost. Čí lodička odpluje daleko od kraje, toho čeká dlouhá cesta. Komu zůstane u kraje, ten zůstane doma.'],
       ['v', 'Santa si jednu lodičku pustil taky. Okamžitě odplula až na druhý konec umyvadla.'],
