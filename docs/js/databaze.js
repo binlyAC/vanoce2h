@@ -126,6 +126,11 @@ function supabaseDB() {
     return { id: user.id, email: user.email, jmeno: data.jmeno, prijmeni: data.prijmeni };
   }
 
+  // požadavek, který do daného času neodpoví, bereme jako chybu (jinak by web čekal donekonečna)
+  function sLimitem(slib, ms) {
+    return Promise.race([slib, new Promise((_, chyba) => setTimeout(() => chyba(new ChybaDB('timeout', 'Spojení s databází je pomalé.')), ms))]);
+  }
+
   function prelozChybu(error) {
     const m = (error && error.message || '').toLowerCase();
     if (m.includes('already registered')) return new ChybaDB('email_existuje', 'Tenhle e-mail už je zaregistrovaný. Zkus se přihlásit.');
@@ -141,7 +146,10 @@ function supabaseDB() {
     typ: 'supabase',
     async start() {
       await nactiKnihovnu();
-      sb = window.supabase.createClient(NASTAVENI.SUPABASE_URL, NASTAVENI.SUPABASE_KLIC);
+      // vlastní „zámek“: výchozí zámek přes navigator.locks se v Safari občas zasekne a požadavek nikdy neodejde
+      sb = window.supabase.createClient(NASTAVENI.SUPABASE_URL, NASTAVENI.SUPABASE_KLIC, {
+        auth: { lock: async (nazev, cekani, fn) => fn() }
+      });
       const { data } = await sb.auth.getSession();
       uzivatel = data.session ? await profil(data.session.user) : null;
       return uzivatel;
@@ -172,9 +180,27 @@ function supabaseDB() {
       return out;
     },
     async ulozVysledek(den, body) {
-      const { error } = await sb.from('vysledky').insert({ user_id: uzivatel.id, den, body });
-      if (error) throw prelozChybu(error);
-      return { body };
+      if (!uzivatel) throw new ChybaDB('neprihlasen', 'Nejsi přihlášený. Obnov stránku a přihlas se.');
+      let posledni = null;
+      // až 3 pokusy – na mobilu občas vypadne síť nebo se požadavek zasekne
+      for (let pokus = 0; pokus < 3; pokus++) {
+        try {
+          const { error } = await sLimitem(sb.from('vysledky').insert({ user_id: uzivatel.id, den, body }), 8000);
+          if (!error) return { body };
+          if (error.code === '23505') {
+            // výsledek už v databázi je (třeba se uložil, ale nepřišla odpověď) → vrátíme ten uložený
+            const { data } = await sLimitem(sb.from('vysledky').select('body').eq('user_id', uzivatel.id).eq('den', den).maybeSingle(), 8000);
+            return { body: data ? data.body : body };
+          }
+          posledni = prelozChybu(error);
+          if (error.code === '42501') throw posledni;
+        } catch (e) {
+          if (e.kod === 'zamceno') throw e;
+          posledni = e instanceof ChybaDB ? e : new ChybaDB('offline', 'Nepodařilo se spojit s databází.');
+        }
+        if (pokus < 2) await new Promise((ok) => setTimeout(ok, 1000 * (pokus + 1)));
+      }
+      throw posledni || new ChybaDB('neznama', 'Výsledek se nepodařilo uložit.');
     },
     async zebricek(pocet = 3) {
       const { data, error } = await sb.rpc('zebricek', { pocet });

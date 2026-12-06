@@ -979,7 +979,7 @@ function hraPribeh(body, ctx, konec, den) {
       <div class="pb-scena">
         ${nadpis ? `<p class="pb-dil">${esc(nadpis)}</p>` : ''}
         <div class="pb-log"></div>
-        <p class="pb-tap">Klepni pro pokračování ▸</p>
+        <p class="pb-tap">Ťukni pro pokračování ▸</p>
       </div>`;
     body.scrollTop = 0;
     const stage = body.querySelector('.pb-scena');
@@ -1058,7 +1058,7 @@ function hraPribeh(body, ctx, konec, den) {
         } else if (a.b > 0) {
           b.classList.add('half');
           spravna.classList.add('right');
-          pozn.textContent = 'Tohle je americký zvyk – Ježíškovi jsi poradil jen napůl. Polovina bodů.';
+          pozn.textContent = 'Tohle je americký zvyk, takže je za něj jen polovina bodů.';
         } else {
           b.classList.add('wrong');
           spravna.classList.add('right');
@@ -1095,7 +1095,7 @@ function hraSane(body, ctx, konec, rezim) {
   body.innerHTML = `
     <div class="hud"><span>Čas <b class="t">${CAS}</b> s</span>${LET ? '' : '<span>Životy <b class="z">❤❤❤</b></span>'}<span>${pix('darek2')} <b class="s">0</b></span></div>
     <div class="stage ${LET ? 'd3-stage d5-stage' : 'd12-stage'}"><canvas class="sane-cv"></canvas><div class="stage-msg"></div></div>
-    <p class="hint">${LET ? 'Táhni prstem nahoru a dolů (nebo šipky). Sbírej nadílku, uhlí ber −2.' : 'Ťukni (nebo mezerník) a sáně skočí. Přeskakuj sněhuláky, sbírej dárky a hvězdy.'}</p>`;
+    <p class="hint">${LET ? 'Táhni prstem nahoru a dolů (na počítači šipkami). Sbírej nadílku, za uhlí je −2.' : 'Ťukni (na počítači mezerník) a sáně skočí. Přeskakuj sněhuláky, sbírej dárky a hvězdy.'}</p>`;
   const stage = body.querySelector('.stage');
   const msg = body.querySelector('.stage-msg');
   const tEl = body.querySelector('.t');

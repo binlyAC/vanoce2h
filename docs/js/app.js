@@ -176,6 +176,19 @@ function ukazUvod() {
     ? (info.nevymysleno ? 'Překvapení se teprve chystá.' : info.popis || '')
     : (info.tezsi && POPISY_TEZSI[klic]) || POPISY[klic];
   const rec = vysledky[den];
+  const neulozeno = !rec ? neulozeneBody(den) : null;
+  if (neulozeno !== null && !NASTAVENI.HRAT_ZNOVU) {
+    // hra je dohraná, jen se výsledek ještě neuložil → nabídnout uložení, ne nové hraní
+    current.faze = 'vysledek';
+    $('gameBody').innerHTML = `
+      <div class="intro">
+        <div class="intro-icon">${pix(pixDne(den))}</div>
+        <p class="intro-desc">Tohle okénko už máš dohrané za <b>${bodu(neulozeno)}</b>, jen se výsledek ještě neuložil.</p>
+        <p class="result-total" id="resultTotal"><button class="btn btn-gold btn-block" id="ulozZnovuBtn">Uložit výsledek</button></p>
+      </div>`;
+    $('ulozZnovuBtn').onclick = () => ulozAZobraz(den, neulozeno);
+    return;
+  }
   const muzeHrat = !rec || NASTAVENI.HRAT_ZNOVU;
   current.faze = 'uvod';
   $('gameBody').innerHTML = `
@@ -183,7 +196,7 @@ function ukazUvod() {
       <div class="intro-icon">${pix(pixDne(den))}</div>
       <p class="intro-desc">${popis}</p>
       ${poznamkaNahledu(info)}
-      ${rec ? `<p class="intro-best">Tvůj výsledek: <b>${rec.body} bodů</b></p>` : ''}
+      ${rec ? `<p class="intro-best">Tvůj výsledek: <b>${bodu(rec.body)}</b></p>` : ''}
       <button class="btn btn-gold btn-block ${muzeHrat ? 'pulse' : ''}" id="playBtn" ${muzeHrat ? '' : 'disabled'}>
         ${rec ? (NASTAVENI.HRAT_ZNOVU ? 'Hrát znovu ↻' : 'Už odehráno ✓') : 'Hrát ▶'}
       </button>
@@ -219,51 +232,85 @@ async function dokonciHru(body) {
   current.faze = 'vysledek';
   const zprava = body >= 90 ? 'Fantastické!' : body >= 60 ? 'Skvělá práce!' : body >= 30 ? 'Dobrý výkon!' : 'Nevadí, příště to vyjde!';
   const obrazek = body >= 90 ? 'darek2' : body >= 60 ? 'darek1' : body >= 30 ? 'cukrovi_hul' : 'ponozka';
+  // výsledek si hned zapamatujeme v telefonu – kdyby se uložení nepovedlo, zkusí se znovu se stejnými body
+  oznacRozehrano(den, true, body);
   $('gameBody').innerHTML = `
     <div class="result">
       <div class="result-pix">${pix(obrazek)}</div>
       <p class="result-msg">${zprava}</p>
-      <div class="result-points"><span id="resultNum">0</span><small>bodů</small></div>
+      <div class="result-points"><span id="resultNum">0</span><small>${slovoBody(body)}</small></div>
       <p class="result-total" id="resultTotal">Ukládám…</p>
       <div class="result-actions">
         ${NASTAVENI.HRAT_ZNOVU ? '<button class="btn btn-ghost" id="againBtn">Hrát znovu ↻</button>' : ''}
         <button class="btn btn-gold" id="backBtn">Zpět do kalendáře</button>
       </div>
     </div>`;
-  countUp($('resultNum'), 0, body, 900);
-  if (body > 0) confetti();
   $('backBtn').onclick = zavriOkenko;
   const again = $('againBtn');
   if (again) again.onclick = spustHru;
-
   try {
-    const ulozeno = await DB.ulozVysledek(den, body);
+    countUp($('resultNum'), 0, body, 900);
+    if (body > 0) confetti();
+  } catch (e) { $('resultNum').textContent = body; }
+  await ulozAZobraz(den, body);
+}
+
+// uloží výsledek a ukáže celkové skóre; při chybě nabídne další pokus
+const ukladani = {};
+async function ulozAZobraz(den, body) {
+  // píšeme jen do okna stejného dne (mezitím mohl hráč otevřít jiné okénko)
+  const vypis = () => (current && current.den === den ? $('resultTotal') : null);
+  if (vypis()) vypis().textContent = 'Ukládám…';
+  try {
+    if (!ukladani[den]) ukladani[den] = DB.ulozVysledek(den, body).finally(() => { delete ukladani[den]; });
+    const ulozeno = await ukladani[den];
     oznacRozehrano(den, false);
     vysledky[den] = { body: ulozeno.body };
     obnovOkenka();
     aktualizujSkore();
-    $('resultTotal').innerHTML = `Celkem máš <b>${celkem()}</b> bodů`;
+    if (vypis()) vypis().innerHTML = `Uloženo ✓ · Celkem máš <b>${celkem()}</b> ${slovoBody(celkem())}`;
+    return true;
   } catch (e) {
-    $('resultTotal').innerHTML = `<span class="form-error">${esc(e.message || 'Výsledek se nepodařilo uložit.')}</span>`;
+    if (vysledky[den]) {
+      if (vypis()) vypis().innerHTML = `Uloženo ✓ · Celkem máš <b>${celkem()}</b> ${slovoBody(celkem())}`;
+      return true;
+    }
+    if (vypis()) {
+      vypis().innerHTML = `<span class="form-error">Výsledek se zatím nepodařilo uložit. Zkontroluj internet a zkus to znovu.</span>
+        <button class="btn btn-gold btn-block" id="ulozZnovuBtn" style="margin-top:10px">Uložit výsledek</button>`;
+      $('ulozZnovuBtn').onclick = () => ulozAZobraz(den, body);
+    }
+    return false;
   }
 }
 
 // rozehraná hra se pamatuje i po zavření stránky – nejde ji tak zkusit znovu
+// záznam je {den, body}: body = null znamená hru přerušenou v půlce (uloží se 0),
+// číslo znamená dohranou hru, jejíž výsledek se ještě nepodařilo uložit
 const klicRozehrano = () => 'vanoce2h_rozehrano_' + (uzivatel ? uzivatel.id : '');
-function nactiRozehrano() { try { return JSON.parse(localStorage.getItem(klicRozehrano())) || []; } catch (e) { return []; } }
-function oznacRozehrano(den, ano) {
-  const seznam = nactiRozehrano().filter((d) => d !== den);
-  if (ano) seznam.push(den);
+function nactiRozehrano() {
+  try {
+    const s = JSON.parse(localStorage.getItem(klicRozehrano())) || [];
+    return s.map((x) => (typeof x === 'object' && x) ? x : { den: Number(x), body: null });
+  } catch (e) { return []; }
+}
+function oznacRozehrano(den, ano, body) {
+  const seznam = nactiRozehrano().filter((x) => x.den !== den);
+  if (ano) seznam.push({ den, body: body === undefined ? null : body });
   try { localStorage.setItem(klicRozehrano(), JSON.stringify(seznam)); } catch (e) { /* nic */ }
 }
+const neulozeneBody = (den) => { const z = nactiRozehrano().find((x) => x.den === den); return z && z.body !== null ? z.body : null; };
 async function dokonciRozehrane() {
-  for (const den of nactiRozehrano()) {
+  for (const { den, body } of nactiRozehrano()) {
     if (vysledky[den]) { oznacRozehrano(den, false); continue; }
     try {
-      const u = await DB.ulozVysledek(den, 0);
+      const u = await DB.ulozVysledek(den, body === null ? 0 : body);
       vysledky[den] = { body: u.body };
-    } catch (e) { /* už uložené */ }
-    oznacRozehrano(den, false);
+      oznacRozehrano(den, false);
+    } catch (e) {
+      // dohraná hra zůstane v seznamu a zkusí se uložit příště; přerušená se zahodí
+      if (body === null) oznacRozehrano(den, false);
+    }
   }
 }
 
@@ -377,6 +424,7 @@ function initMenu() {
     $('menuName').textContent = uzivatel ? `${uzivatel.jmeno} ${uzivatel.prijmeni}` : '';
     $('menuEmail').textContent = uzivatel ? uzivatel.email : '';
     $('statScore').textContent = celkem();
+    $('statScore').nextElementSibling.textContent = slovoBody(celkem()) + ' celkem';
     $('statDays').textContent = `${Object.keys(vysledky).length}/24`;
     pripraveno = false;
     reset.classList.remove('confirm');
@@ -479,7 +527,7 @@ async function ukazStupne(nahled) {
         <div class="podium-who">
           <span class="podium-medal">${medaile[i]}</span>
           <span class="podium-name">${esc(jmenoNaStupnich(h))}</span>
-          <span class="podium-points">${h ? h.body + ' bodů' : ''}</span>
+          <span class="podium-points">${h ? bodu(h.body) : ''}</span>
         </div>
         <div class="podium-block"><span>${i + 1}</span></div>
       </div>`;
@@ -545,6 +593,9 @@ function countUp(node, from, to, ms) {
 }
 
 const celkem = () => Object.values(vysledky).reduce((s, v) => s + (v.body || 0), 0);
+// správný tvar: 1 bod, 2–4 body, 0 a 5+ bodů
+const slovoBody = (n) => (n === 1 ? 'bod' : n >= 2 && n <= 4 ? 'body' : 'bodů');
+const bodu = (n) => `${n} ${slovoBody(n)}`;
 let zobrazeneSkore = 0;
 function aktualizujSkore(hned) {
   const total = celkem();
@@ -555,6 +606,8 @@ function aktualizujSkore(hned) {
     shakeEl($('scorePill'));
   }
   zobrazeneSkore = total;
+  const jednotka = $('scorePill').querySelector('small');
+  if (jednotka) jednotka.textContent = slovoBody(total);
 }
 
 function initOkna() {

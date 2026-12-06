@@ -19,7 +19,7 @@ window.DNY = {
   2:  { typ: 'kviz', nazev: 'Advent a adventní věnec', ikona: '🕯️', otazky: [
     ['Kolik svíček bývá na tradičním adventním věnci?', '4', '3', '5', '7'],
     ['Co znamená slovo advent (z latinského adventus)?', 'Příchod', 'Čekání', 'Světlo', 'Půst'],
-    ['Kdy začíná advent?', 'Čtvrtou neděli před Štědrým dnem', '1. prosince', 'Na svatého Mikuláše', 'Na svatého Martina'],
+    ['Kdy začíná advent?', 'Čtvrtou neděli před Vánoci', '1. prosince', 'Na svatého Mikuláše', 'Na svatého Martina'],
     ['Jak se lidově říká čtvrté, poslední adventní neděli?', 'Zlatá', 'Stříbrná', 'Bronzová', 'Železná'],
     ['Kterou adventní neděli se lidově říká bronzová?', 'Druhou', 'První', 'Třetí', 'Čtvrtou'],
     ['Jakou barvu má v katolické tradici svíčka, která se zapaluje třetí adventní neděli?', 'Růžovou', 'Zlatou', 'Bílou', 'Zelenou'],
@@ -150,7 +150,7 @@ window.DNY = {
     ['Jaká slavná věta se objevuje ve hře Portal?', 'The cake is a lie', 'The cake is alive', 'The cake is missing', 'The cake is mine'],
     ['Která role posádky v Among Us může lézt do ventilačních šachet?', 'Engineer', 'Scientist', 'Guardian Angel', 'Tracker'],
     ['Kdo získá Triforce odvahy v sérii The Legend of Zelda?', 'Link', 'Zelda', 'Ganondorf', 'Impa'],
-    ['Kdo vytvořil původní hru Tetris?', 'Alexey Pajitnov', 'Shigeru Miyamoto', 'Hideo Kojima', 'Markus Persson']
+    ['Kdo vytvořil původní hru Tetris?', 'Alexej Pažitnov', 'Shigeru Miyamoto', 'Hideo Kojima', 'Markus Persson']
   ] },
 
   17: { typ: 'hra', hra: 'cukrovi', nazev: 'Pečeme cukroví', ikona: '🥣' },
