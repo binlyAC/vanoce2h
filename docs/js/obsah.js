@@ -200,7 +200,7 @@ window.DNY = {
         ['Proč zjistit, jakou verzi PS5 má obdarovaný, než mu koupíš hru na disku?', 'Digital Edition bez mechaniky disky nepřehraje', 'Starší PS5 hrají jen stažené hry', 'Disky fungují jen bez internetu', 'Každá verze má jiný tvar krabičky']
       ] },
 
-  22: { typ: 'hra', hra: 'skritci', nazev: 'Návrat skřítků', ikona: '🧝', tezsi: true },
+  22: { typ: 'hra', hra: 'sankovani', nazev: 'Sáňkování', ikona: '🛷' },
 
   23: { typ: 'kviz', nazev: 'Velký finálový kvíz', ikona: '🏆', otazky: [
     ['Které postavičky jezdí na snowboardu na zasněžené trati Mount Wario v Mario Kart 8 Deluxe?', 'Shy Guy', 'Luigi', 'Toad', 'Yoshi', 'Bowser'],
