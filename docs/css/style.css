@@ -827,3 +827,5 @@ body.ma-pozadi footer, body.ma-pozadi .footer { text-shadow: 0 1px 6px rgba(0, 0
 .leave-title, .pb-dil, .pb-d .pb-kdo { font-family: inherit; }
 .leave-title, .pb-dil { color: #b3202c; }
 .footer { display: none; }
+.podium-note { display: inline-block; margin-top: 28px; padding: 12px 22px; border-radius: 14px; color: #fff; font-size: 1.25rem; font-weight: 900; background: rgba(0, 0, 0, .55); }
+.podium .hero-kicker { letter-spacing: 0; text-transform: none; font-size: 1rem; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
