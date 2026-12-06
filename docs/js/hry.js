@@ -439,7 +439,8 @@ function hraDarky(body, ctx, konec) {
         ctx.stopInterval(tid);
         running = false;
         msg.innerHTML = '<span class="cd">Konec!</span>';
-        ctx.timeout(() => konec(score * 4), 1000);
+        // ~45 herních bodů (skoro všechno chycené) = 100 bodů v kalendáři
+        ctx.timeout(() => konec(Math.round(score * 2.2)), 1000);
       }
     }, 1000);
   }));
@@ -451,7 +452,7 @@ function hraDarky(body, ctx, konec) {
    ========================================================= */
 const DAREK_ROZMERY = [[76,84],[68,84],[64,84],[75,84],[80,84],[74,84],[67,84],[71,84],[77,84],[74,84],[76,84],[80,84],[77,84],[72,84],[70,84],[75,84],[84,83],[73,84],[66,84],[81,84],[75,84],[71,84],[76,84],[74,84],[73,84],[70,84],[71,84],[69,84]];
 const DARKY_8 = DAREK_ROZMERY.map(([w, h], i) => ({ w, h, src: `assets/den08/darek_${String(i + 1).padStart(2, '0')}.png`, colors: null }));
-const KOULOVACKA_MAX = 300; // tolik bodů ve hře = plných 100 bodů v kalendáři
+const KOULOVACKA_MAX = 800; // tolik bodů ve hře (80 zásahů) = plných 100 bodů v kalendáři
 
 function hraKoulovacka(body, ctx, konec, den) {
   const TEZKA = !!(DNY[den] && DNY[den].tezsi);
@@ -773,7 +774,8 @@ function hraSkritci(body, ctx, konec, den) {
         running = false;
         holes.forEach((o) => { o.up = false; o.h.classList.remove('up'); });
         msg.innerHTML = '<span class="cd">Konec!</span>';
-        ctx.timeout(() => konec(score * (TEZKA ? 6 : 5)), 1000);
+        // dokonalý hráč nasbírá kolem 50 bodů → 100 bodů v kalendáři jen za téměř bezchybnou hru
+        ctx.timeout(() => konec(Math.round(score * 2.1)), 1000);
       }
     }, 1000);
   }));
@@ -833,7 +835,9 @@ function hraRozdily(body, ctx, konec) {
     running = false;
     if (tid) ctx.stopInterval(tid);
     msg.innerHTML = `<span class="cd">${nalezene.size === VSECH ? 'Všechny!' : 'Konec!'}</span>`;
-    ctx.timeout(() => konec(Math.round(nalezene.size / VSECH * 100)), 1100);
+    // 70 bodů za nalezené rozdíly, zbytek za rychlost (jen když najdeš všechny)
+    const zaCas = nalezene.size === VSECH ? Math.round(30 * Math.max(0, time) / 90) : 0;
+    ctx.timeout(() => konec(Math.round(nalezene.size / VSECH * 70) + zaCas), 1100);
   }
   pics.forEach((p) => {
     p.addEventListener('pointerdown', (e) => {
@@ -936,9 +940,9 @@ function hraPuzzle(body, ctx, konec) {
     if (tid) ctx.stopInterval(tid);
     grid.classList.add(slozeno ? 'hotovo' : 'konec');
     msg.innerHTML = `<span class="cd">${slozeno ? 'Hotovo!' : 'Čas vypršel!'}</span>`;
-    // složeno: 100 bodů do 30 s, pak ubývá, ale nejmíň 50; nesloženo: podle správných dílků (max 40)
-    const body_ = slozeno ? clamp(Math.round(100 - Math.max(0, cas - 30)), 50, 100)
-                          : Math.round(spravne() / VSECH * 40);
+    // složeno: 100 bodů do 25 s, pak ubývá, ale nejmíň 40; nesloženo: podle správných dílků (max 35)
+    const body_ = slozeno ? clamp(Math.round(100 - Math.max(0, cas - 25)), 40, 100)
+                          : Math.round(spravne() / VSECH * 35);
     ctx.timeout(() => konec(body_), 1400);
   }
   vykresli();
@@ -1269,7 +1273,7 @@ function hraSane(body, ctx, konec, rezim) {
     if (!bezi) return;
     bezi = false;
     msg.innerHTML = `<span class="cd">${konecHry ? 'Bum!' : 'Konec!'}</span>`;
-    const body100 = LET ? score * 3 : score * 2.5;
+    const body100 = LET ? score * 2.4 : score * 2.5;
     ctx.timeout(() => konec(clamp(Math.round(body100), 0, 100)), 1100);
   }
 
@@ -1295,7 +1299,7 @@ function hraCukrovi(body, ctx, konec) {
     { id: 'mouka', nazev: 'Mouka' }, { id: 'maslo', nazev: 'Máslo' }, { id: 'cukr', nazev: 'Cukr' },
     { id: 'vejce', nazev: 'Vejce' }, { id: 'orechy', nazev: 'Ořechy' }, { id: 'skorice', nazev: 'Skořice' }
   ];
-  const START = 3, CIL = 8;
+  const START = 3, CIL = 10;
   body.innerHTML = `
     <div class="hud"><span>Řada <b class="s">${START}</b></span><span>Životy <b class="z">❤❤</b></span></div>
     <div class="stage ck-stage">

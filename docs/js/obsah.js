@@ -70,7 +70,7 @@ window.DNY = {
 
   7:  { typ: 'kviz', nazev: 'Vánoční zvyky a pověry', ikona: '🍎', otazky: [
         ['Co znamená hvězdička z jadérek v rozkrojeném jablku?', 'Zdraví a štěstí pro celou rodinu', 'Výhru a bohatství', 'Brzkou svatbu', 'Dlouhou a tuhou zimu'],
-        ['Proč nesmí nikdo vstát od štědrovečerní večeře, dokud všichni nedojí?', 'Kdo vstane první, příští Vánoce se nedožije', 'Ježíšek by nenadělil dárky', 'Neurodilo by se obilí', 'Celý rok by se v domě hádali'],
+        ['Proč nesmí nikdo vstát od štědrovečerní večeře, dokud všichni nedojedí?', 'Kdo vstane první, příští Vánoce se nedožije', 'Ježíšek by nenadělil dárky', 'Neurodilo by se obilí', 'Celý rok by se v domě hádali'],
         ['Jak má dívka hodit střevícem, aby zjistila, jestli se vdá?', 'Zády ke dveřím přes rameno', 'Pravou rukou přes práh', 'Z okna na dvůr', 'Roztočit ho na stole'],
         ['Co na Štědrý den podle pověr nosilo smůlu?', 'Praní a věšení prádla', 'Kapří šupina pod talířem', 'Zpívání koled u stromečku', 'Svázání nohou stolu provazem'],
         ['Co musí člověk splnit, aby uviděl zlaté prasátko?', 'Celý Štědrý den do večeře nejíst', 'O půlnoci sníst celou vánočku', 'Třikrát obejít kostel pozpátku', 'Schovat minci pod talíř']
@@ -213,7 +213,7 @@ window.DNY = {
   24: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – finále', ikona: '🕯️', velky: true, pribeh: {
     dil: 'Finále',
     scena: [
-      ['v', 'Seznam byl konečně celý. Jenže než se rodiny dojí, musí být všechny dárky pod stromečky.'],
+      ['v', 'Seznam byl konečně celý. Jenže než rodiny dojedí štědrovečerní večeři, musí být všechny dárky pod stromečky.'],
       ['j', 'Tolik domů za jeden večer… To nestihnu.'],
       ['s', 'Na to máš mě. Mám osm sobů, rychlé sáně a za celý den jsem skoro nic nejedl, takže jsem lehčí.'],
       ['v', 'Sáně se rozletěly nad zasněženou krajinou. Ježíšek nosil dárky pod stromečky a Santa hlídal, aby nikde nezazvonil zvoneček dřív.'],

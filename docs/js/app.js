@@ -153,9 +153,9 @@ const POPISY = {
   mikulas: 'Pomoz Mikulášovi rozvézt nadílku. Veď sáně nočním nebem, sbírej dárky a sladkosti a vyhýbej se uhlí. Máš 30 sekund.',
   sankovani: 'Jedeš na saních po zasněžené pláni. Ťuknutím skáčeš přes sněhuláky a sbíráš dárky a hvězdy. Máš 3 životy a 35 sekund.',
   skritci: 'Ťukej na skřítky, kteří vykukují ze sněhu. Sněhuláky nech být! Máš 25 sekund.',
-  rozdily: 'Najdi 7 rozdílů mezi dvěma obrázky. Máš 90 sekund, každý nalezený rozdíl je za body.',
+  rozdily: 'Najdi 7 rozdílů mezi dvěma obrázky. Máš 90 sekund. Body dostaneš za každý nalezený rozdíl, a když najdeš všechny, ještě navíc za rychlost.',
   puzzle: 'Obrázek je rozstříhaný na 16 dílků. Ťukáním na dva dílky je prohazuj a poskládej obrázek. Čím rychleji, tím víc bodů. Máš 2 minuty.',
-  cukrovi: 'Suroviny na cukroví se rozsvítí jedna po druhé. Zapamatuj si pořadí a zopakuj ho ťukáním. Každé kolo přibude jedna surovina. Máš dva životy.',
+  cukrovi: 'Suroviny na cukroví se rozsvítí jedna po druhé. Zapamatuj si pořadí a zopakuj ho ťukáním. Každé kolo přibude jedna surovina. Máš dva životy a plný počet bodů dostaneš za 10 surovin v řadě.',
   pribeh: 'Vánoční příběh na pokračování: Ježíšek se Santou hledají ztracený seznam dárků. Projdi si další díl a pomoz Ježíškovi s otázkami. Česká odpověď je za plné body, americká za polovinu.'
 };
 
