@@ -17,17 +17,18 @@ window.NASTAVENI = {
   // true  = web ještě NENÍ spuštěný: registrace je pozastavená, místo ní se ukáže
   //         „Brzy otevíráme“ s polem na kód pro testery
   // false = OSTRÉ SPUŠTĚNÍ: normální registrace a přihlášení
-  PRED_SPUSTENIM: true,
+  PRED_SPUSTENIM: false,
 
-  // Kód pro testery: pustí do testovací verze (vše odemčené, hry jdou hrát znovu,
-  // výsledky se ukládají jen v telefonu testera, ne do soutěže)
+  // Admin / testovací vstup: otevři vanoce2h.fun/#admin a zadej tenhle kód.
+  // Pak je vše odemčené, hry jdou hrát znovu a body se ukládají jen v tom
+  // zařízení – do databáze ani na stupně vítězů se nic nepočítá.
   KOD_TESTERU: 'tester333',
 
   // Náhled: na okénkách a v oknech her označí, co ještě chybí (otázky, hry, grafika)
-  OZNACIT_CO_CHYBI: true,
+  OZNACIT_CO_CHYBI: false,
 
-  // Od tohoto dne se místo kalendáře ukážou jen stupně vítězů
-  VYSLEDKY_OD: '2026-12-25',
+  // Od této chvíle (český čas) se místo kalendáře ukážou jen stupně vítězů
+  VYSLEDKY_OD: '2026-12-25T12:00',
 
   // ---- DATABÁZE (Supabase) ----
   // Dokud jsou tyhle dvě hodnoty prázdné, ukládá se všechno jen do prohlížeče (test).

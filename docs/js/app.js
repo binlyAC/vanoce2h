@@ -18,6 +18,12 @@ function dnesPraha() {
   return { y: g('year'), m: g('month'), d: g('day') };
 }
 function datumText(t) { return `${t.y}-${String(t.m).padStart(2, '0')}-${String(t.d).padStart(2, '0')}`; }
+// teď v Praze jako text „2026-12-25T12:00“ (dá se porovnávat s NASTAVENI.VYSLEDKY_OD)
+function casPrahaText() {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const g = (t) => p.find((x) => x.type === t).value;
+  return `${g('year')}-${g('month')}-${g('day')}T${g('hour')}:${g('minute')}`;
+}
 
 function jeOdemceno(den) {
   if (NASTAVENI.TESTOVACI_REZIM) return true;
@@ -28,7 +34,11 @@ function jeOdemceno(den) {
 const jeNahledVysledku = () => location.hash === '#vysledky';
 function jeCasVysledku() {
   if (jeNahledVysledku()) return true;
-  return datumText(dnesPraha()) >= NASTAVENI.VYSLEDKY_OD;
+  return casPrahaText() >= NASTAVENI.VYSLEDKY_OD;
+}
+// soutěž skončila (po 24. 12.), ale výsledky se ještě nevyhlásily
+function jePoSoutezi() {
+  return datumText(dnesPraha()) > `${NASTAVENI.ROK}-12-24`;
 }
 
 /* ===== KALENDÁŘ ===== */
@@ -405,13 +415,23 @@ function initMenu() {
     konec.classList.remove('hidden');
     konec.onclick = () => {
       try { localStorage.removeItem('v2h_tester'); } catch (e) { /* nic */ }
-      location.reload();
+      location.replace(location.pathname);
     };
   }
 }
 
 /* ===== PŘED SPUŠTĚNÍM: ZÁMEK S KÓDEM PRO TESTERY ===== */
-function ukazZamek() {
+function ukazZamek(rezim) {
+  if (rezim === 'admin') {
+    $('zamekForm').querySelector('h2').textContent = 'Admin vstup';
+    $('zamekForm').querySelector('.muted').textContent = 'Testovací účet: vše odemčené a body se nikam nepočítají.';
+    $('zamekForm').querySelector('.field').firstChild.textContent = 'Kód';
+  } else if (rezim === 'konec') {
+    $('zamekForm').querySelector('h2').textContent = 'Advent skončil!';
+    $('zamekForm').querySelector('.muted').textContent = 'Děkujeme, že jsi hrál(a) s námi. Výsledky vyhlásíme 25. 12. ve 12:00, tak se sem vrať.';
+    $('zamekForm').querySelector('.field').classList.add('hidden');
+    $('zamekForm').querySelector('button').classList.add('hidden');
+  }
   showOverlay('zamekOverlay');
   const form = $('zamekForm');
   form.onsubmit = (e) => {
@@ -429,7 +449,7 @@ function ukazZamek() {
 
 async function prihlasTestera() {
   // tester nemusí nic vyplňovat – v prohlížeči se mu založí účet „Tester“
-  const udaje = { jmeno: 'Tester', prijmeni: '', email: 'tester@vanoce2h.fun', heslo: 'tester' };
+  const udaje = { jmeno: 'Admin', prijmeni: '', email: 'tester@vanoce2h.fun', heslo: 'tester' };
   try { return await DB.registrace(udaje); } catch (e) { return DB.prihlaseni(udaje); }
 }
 
@@ -728,9 +748,16 @@ function confetti() {
   if (jeCasVysledku()) { ukazStupne(); return; }
 
   // web ještě není spuštěný a návštěvník nemá kód testera → jen zamčený kalendář a pole na kód
-  if (NASTAVENI.PRED_SPUSTENIM && !NASTAVENI.TESTER) {
+  // vanoce2h.fun/#admin → pole na kód pro admin / testovací vstup
+  if (!NASTAVENI.TESTER && (NASTAVENI.PRED_SPUSTENIM || location.hash === '#admin')) {
     postavKalendar();
-    ukazZamek();
+    ukazZamek(NASTAVENI.PRED_SPUSTENIM ? null : 'admin');
+    return;
+  }
+  // po 24. 12. se už nehraje, jen se čeká na vyhlášení
+  if (!NASTAVENI.TESTER && jePoSoutezi()) {
+    postavKalendar();
+    ukazZamek('konec');
     return;
   }
   if (NASTAVENI.TESTER && !uzivatel) {
@@ -738,7 +765,7 @@ function confetti() {
   }
 
   $('testBadge').classList.toggle('hidden', !NASTAVENI.TESTOVACI_REZIM);
-  if (NASTAVENI.TESTER) $('testBadge').textContent = 'TESTOVACÍ VERZE · vše odemčené · výsledky se ukládají jen v tomto zařízení';
+  if (NASTAVENI.TESTER) $('testBadge').textContent = 'ADMIN · vše odemčené · body se nikam nepočítají';
   $('legenda').classList.toggle('hidden', !NASTAVENI.OZNACIT_CO_CHYBI);
   initUcty();
   initMenu();
