@@ -829,3 +829,6 @@ body.ma-pozadi footer, body.ma-pozadi .footer { text-shadow: 0 1px 6px rgba(0, 0
 .footer { display: none; }
 .podium-note { display: inline-block; margin-top: 28px; padding: 12px 22px; border-radius: 14px; color: #fff; font-size: 1.25rem; font-weight: 900; background: rgba(0, 0, 0, .55); }
 .podium .hero-kicker { letter-spacing: 0; text-transform: none; font-size: 1rem; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+/* pravidla hry v úvodu – výrazný rámeček */
+.intro-desc { margin: 0 0 18px; padding: 14px 16px; border: 2px solid #f0c9cd; border-radius: 14px; color: #222; font-size: 1.05rem; font-weight: 700; line-height: 1.5; text-align: left; background: #fff5f5; }
+.intro-desc::before { content: 'Jak se hraje'; display: block; margin-bottom: 4px; color: #b3202c; font-size: .8rem; font-weight: 900; }
