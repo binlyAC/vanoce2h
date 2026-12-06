@@ -42,7 +42,7 @@ window.DNY = {
     ['Ze kterého světce vznikla postava Santa Clause?', 'Ze svatého Mikuláše', 'Ze svatého Václava', 'Ze svatého Štěpána', 'Ze svatého Martina']
   ] },
 
-  5:  { typ: 'hra', hra: 'mikulas', nazev: 'Mikulášova cesta', ikona: '🛷' },
+  5:  { typ: 'hra', hra: 'mikulas', nazev: 'Mikulášův noční let', ikona: '🛷' },
 
   6:  { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 1. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '1. díl',
@@ -165,7 +165,7 @@ window.DNY = {
     ['Který pták si v mrazu vyhrabává ve sněhu noru, aby se v ní ohřál?', 'Tetřev hlušec', 'Kos černý', 'Strakapoud velký', 'Sýkora modřinka']
   ] },
 
-  19: { typ: 'hra', hra: 'koulovacka', nazev: 'Sněhová střelnice pro mistry', ikona: '🎯', tezsi: true },
+  19: { typ: 'hra', hra: 'koulovacka', nazev: 'Mistrovská střelnice', ikona: '🎯', tezsi: true },
 
   20: { typ: 'hra', hra: 'pribeh', nazev: 'Ježíšek vs. Santa – 3. díl', ikona: '🕯️', velky: true, pribeh: {
     dil: '3. díl',
@@ -200,7 +200,7 @@ window.DNY = {
         ['Proč zjistit, jakou verzi PS5 má obdarovaný, než mu koupíš hru na disku?', 'Digital Edition bez mechaniky disky nepřehraje', 'Starší PS5 hrají jen stažené hry', 'Disky fungují jen bez internetu', 'Každá verze má jiný tvar krabičky']
       ] },
 
-  22: { typ: 'hra', hra: 'sankovani', nazev: 'Sáňkování', ikona: '🛷' },
+  22: { typ: 'hra', hra: 'skritci', nazev: 'Návrat skřítků', ikona: '🧝', tezsi: true },
 
   23: { typ: 'kviz', nazev: 'Velký finálový kvíz', ikona: '🏆', otazky: [
     ['Které postavičky jezdí na snowboardu na zasněžené trati Mount Wario v Mario Kart 8 Deluxe?', 'Shy Guy', 'Luigi', 'Toad', 'Yoshi', 'Bowser'],

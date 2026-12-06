@@ -693,12 +693,13 @@ function hraKoulovacka(body, ctx, konec, den) {
 /* =========================================================
    DEN 12 – CHYŤ SKŘÍTKA
    ========================================================= */
-function hraSkritci(body, ctx, konec) {
+function hraSkritci(body, ctx, konec, den) {
   const gr = NASTAVENI.GRAFIKA.den12_skritci;
+  const TEZKA = !!(DNY[den] && DNY[den].tezsi);
   body.innerHTML = `
     <div class="hud"><span>Čas <b class="t">25</b> s</span><span>🧝 <b class="s">0</b></span></div>
     <div class="stage holes-stage${gr ? ' d12-stage' : ''}"><div class="holes"></div><div class="stage-msg"></div></div>
-    <p class="hint">Skřítek +1 · Hvězda +3 · Sněhulák −2</p>`;
+    <p class="hint">Skřítek +1 · Hvězda +3 · Sněhulák −2${TEZKA ? ' · Tentokrát jsou rychlejší!' : ''}</p>`;
   const stage = body.querySelector('.stage');
   const msg = body.querySelector('.stage-msg');
   const tEl = body.querySelector('.t');
@@ -741,14 +742,14 @@ function hraSkritci(body, ctx, konec) {
     if (!free.length) return;
     const o = free[randInt(0, free.length - 1)];
     const r = Math.random();
-    o.type = r < 0.1 ? TYPY.hvezda : r < 0.32 ? TYPY.snehulak : TYPY.skritek;
+    o.type = r < 0.1 ? TYPY.hvezda : r < (TEZKA ? 0.42 : 0.32) ? TYPY.snehulak : TYPY.skritek;
     o.m.innerHTML = sprite(o.type.src, o.type.e, gr);
     oziv(o.m);
     o.up = true;
     o.token = ++token;
     o.h.classList.add('up');
     const myToken = o.token;
-    const stay = Math.max(550, 1100 - (25 - time) * 22);
+    const stay = TEZKA ? Math.max(400, 780 - (25 - time) * 16) : Math.max(550, 1100 - (25 - time) * 22);
     ctx.timeout(() => {
       if (o.up && o.token === myToken) { o.up = false; o.h.classList.remove('up'); }
     }, stay);
@@ -757,8 +758,8 @@ function hraSkritci(body, ctx, konec) {
   function scheduler() {
     if (!running) return;
     popOne();
-    if (Math.random() < 0.35) ctx.timeout(popOne, 150);
-    ctx.timeout(scheduler, Math.max(420, 800 - (25 - time) * 14));
+    if (Math.random() < (TEZKA ? 0.5 : 0.35)) ctx.timeout(popOne, 150);
+    ctx.timeout(scheduler, TEZKA ? Math.max(330, 620 - (25 - time) * 12) : Math.max(420, 800 - (25 - time) * 14));
   }
 
   poNacteni(nacteno, ctx, () => countdown(msg, ctx, () => {
@@ -772,7 +773,7 @@ function hraSkritci(body, ctx, konec) {
         running = false;
         holes.forEach((o) => { o.up = false; o.h.classList.remove('up'); });
         msg.innerHTML = '<span class="cd">Konec!</span>';
-        ctx.timeout(() => konec(score * 5), 1000);
+        ctx.timeout(() => konec(score * (TEZKA ? 6 : 5)), 1000);
       }
     }, 1000);
   }));

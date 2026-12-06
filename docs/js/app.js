@@ -130,6 +130,11 @@ function otevriOkenko(den) {
   showOverlay('gameOverlay');
 }
 
+// popisy těžších verzí her (den má v obsah.js tezsi: true)
+const POPISY_TEZSI = {
+  koulovacka: 'Těžší verze střelnice: dárky jsou menší a po chvíli zmizí. Zásah +10, prázdná rána −5. Máš 30 sekund.',
+  skritci: 'Skřítci jsou zpátky a jsou rychlejší! Ťukej na ně, než zalezou, a sněhuláky nech být. Máš 25 sekund.'
+};
 const POPISY = {
   kviz: 'Odpověz na 5 otázek. Za každou správnou odpověď získáš 20 bodů.',
   pexeso: 'Najdi všechny dvojice karet. Čím méně tahů, tím víc bodů.',
@@ -159,7 +164,7 @@ function ukazUvod() {
   const klic = info.typ === 'hra' ? info.hra : info.typ;
   const popis = info.typ === 'pripravujeme'
     ? (info.nevymysleno ? 'Překvapení se teprve chystá.' : info.popis || '')
-    : (info.tezsi && klic === 'koulovacka' ? 'Těžší verze střelnice: dárky jsou menší a po chvíli zmizí. Zásah +10, prázdná rána −5. Máš 30 sekund.' : POPISY[klic]);
+    : (info.tezsi && POPISY_TEZSI[klic]) || POPISY[klic];
   const rec = vysledky[den];
   const muzeHrat = !rec || NASTAVENI.HRAT_ZNOVU;
   current.faze = 'uvod';
